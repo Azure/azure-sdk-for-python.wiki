@@ -8,11 +8,9 @@
 ## Docs
 
 ### ReadTheDocs
-
-- Trigger rebuild of readthedocs.org
-
+- Update the version and release strings here at doc\conf.py
+- Trigger rebuild of readthedocs.org.  This should happen as part of a push, but if not you can post using the below:
 ```
-TODO: double check this
 curl -X POST http://azure-sdk-for-python.readthedocs.org
 ```
 
@@ -54,4 +52,8 @@ password = <yourpassword>
 ## Web Platform Installer
 
 TODO
+
+## Publicity
+- News Item for PyTools
+- Post to python-announce-list@python.org
 

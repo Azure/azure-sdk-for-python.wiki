@@ -11,7 +11,7 @@
 
 ## Releases
 
-- Create a new release
+- Create a new release [https://github.com/Azure/azure-sdk-for-python/releases](https://github.com/Azure/azure-sdk-for-python/releases)
 
 ## Python Package Index
 

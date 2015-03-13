@@ -7,11 +7,28 @@
 
 ## Docs
 
+### ReadTheDocs
+
 - Trigger rebuild of readthedocs.org
+
+```
+TODO: double check this
+http://azure-sdk-for-python.readthedocs.org
+```
+
+### PTVS Documentation
+
+Check if the following page needs an update: [http://pytools.codeplex.com/wikipage?title=AzureSDK](http://pytools.codeplex.com/wikipage?title=AzureSDK)
+
+### Azure Documentation
+
+[http://azure.microsoft.com/en-us/develop/python/](http://azure.microsoft.com/en-us/develop/python/)
 
 ## Releases
 
-- Create a new release [https://github.com/Azure/azure-sdk-for-python/releases](https://github.com/Azure/azure-sdk-for-python/releases)
+[https://github.com/Azure/azure-sdk-for-python/releases](https://github.com/Azure/azure-sdk-for-python/releases)
+
+- Create a new release, set the contents to the change log entry for the new version.
 
 ## Python Package Index
 
@@ -33,14 +50,6 @@ password = <yourpassword>
 ### Production
 
 - `python setup.py sdist upload`
-
-## PTVS Documentation
-
-Check if the following page needs an update: [http://pytools.codeplex.com/wikipage?title=AzureSDK](http://pytools.codeplex.com/wikipage?title=AzureSDK)
-
-## Azure Documentation
-
-[http://azure.microsoft.com/en-us/develop/python/](http://azure.microsoft.com/en-us/develop/python/)
 
 ## Web Platform Installer
 

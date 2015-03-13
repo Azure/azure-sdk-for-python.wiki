@@ -13,7 +13,7 @@
 
 ```
 TODO: double check this
-http://azure-sdk-for-python.readthedocs.org
+curl -X POST http://azure-sdk-for-python.readthedocs.org
 ```
 
 ### PTVS Documentation

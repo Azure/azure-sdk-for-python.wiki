@@ -3,12 +3,12 @@
 - Update version in `setup.py`
 - Update version in `azure/__init__.py`
 - Update `changelog.txt`
+- Update `doc\conf.py` strings for version and release
 
 
 ## Docs
 
 ### ReadTheDocs
-- Update the version and release strings here at doc\conf.py
 - Trigger rebuild of readthedocs.org.  This should happen as part of a push, but if not you can post using the below:
 ```
 curl -X POST http://azure-sdk-for-python.readthedocs.org

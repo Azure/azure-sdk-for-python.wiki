@@ -16,7 +16,7 @@ curl -X POST http://azure-sdk-for-python.readthedocs.org
 
 ### PTVS Documentation
 
-Check if the following page needs an update: [http://pytools.codeplex.com/wikipage?title=AzureSDK](http://pytools.codeplex.com/wikipage?title=AzureSDK)
+Check if the following page needs an update: [https://github.com/Microsoft/PTVS/wiki/AzureSDK](https://github.com/Microsoft/PTVS/wiki/AzureSDK)
 
 ### Azure Documentation
 

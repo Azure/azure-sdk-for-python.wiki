@@ -30,7 +30,7 @@ Check if the following page needs an update: [https://github.com/Microsoft/PTVS/
 
 ## Python Package Index
 
-Once you've uploaded to PyPI, there's no way to overwrite the package in case of problems, you'll need to increment the version number. To make sure everything works fine, upload and then test installing from the test server first.
+Once you've uploaded to PyPI, there's no way to overwrite the package. In case of problems, you'll need to increment the version number. To make sure everything works fine, upload and then test installing from the test server first. Make sure you install the dependencies manually, as they won't be present on the test server.
 
 ### Test server
 
@@ -43,7 +43,7 @@ username = <yourusername>
 password = <yourpassword>
 ```
 - `python setup.py sdist upload -r test`
-- `pip install azure -i https://testpypi.python.org/pypi`
+- `pip install azure -i https://testpypi.python.org/pypi --no-deps`
 
 ### Production
 

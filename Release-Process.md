@@ -98,16 +98,16 @@ c:\python34\scripts\twine upload -r test dist\*.zip
 c:\python34\scripts\twine upload -r test dist\wheelhouse\*.whl
 ```
 
-To install from the test server:
-```
-pip install azure -i https://testpypi.python.org/pypi
-```
-
 Make sure you already have the non-azure dependencies installed, otherwise they may not be found on the test server.  Don't install using `--no-deps`, now that the azure package is a bundle of several azure packages, we want to test installation of all of them.
 ```
 pip install python-dateutil
 pip install requests
 pip install futures (needed on python 2.x only)
+
+```
+To install from the test server:
+```
+pip install azure -i https://testpypi.python.org/pypi
 ```
 
 ### Production

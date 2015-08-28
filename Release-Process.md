@@ -30,7 +30,6 @@ Several packages (non-bundle and non-nspkg) expose a __version__ attribute.
 - \azure-mgmt-storage\azure\mgmt\storage\__init__.py
 - \azure-servicebus\azure\servicebus\constants.py
 - \azure-servicemanagement-legacy\azure\servicemanagement\constants.py
-```
 
 The documentation configuration has two strings for version and release
 - doc\conf.py

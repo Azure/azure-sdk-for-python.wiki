@@ -77,6 +77,8 @@ To build all the packages:
 
 This will create the source distribution files in the `/dist` folder and the wheel files in the `/dist/wheelhouse` folder.
 
+If you get an general error when creating the wheel, make sure that your `setup.py` files don't have a Unicode BOM.
+
 ## Python Package Index
 
 Once you've uploaded to PyPI, there's no way to overwrite the package. In case of problems, you'll need to increment the version number. To make sure everything works fine, upload and then test installing from the test server first. Make sure you install the dependencies manually, as they won't be present on the test server.

@@ -24,7 +24,7 @@ The setup.py for every package has a version.
 /azure-servicemanagement-legacy/setup.py
 ```
 
-Several packages (non-bundle and non-nspkg) expose a __version__ attribute.
+Several packages (non-bundle and non-nspkg) expose a `__version__` attribute.
 ```
 /azure-common/azure/common/__init__.py
 /azure-mgmt-common/azure/mgmt/common/__init__.py

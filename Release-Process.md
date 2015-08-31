@@ -165,6 +165,7 @@ To build:
 To test:
 - Copy bin/WebProductList.xml to test machine
 - Change WebPI primary feed to the full path to that file
+- Install **Microsoft Azure SDK for Python 2.7** and **Microsoft Azure SDK for Python 3.4**
 
 To reset:
 

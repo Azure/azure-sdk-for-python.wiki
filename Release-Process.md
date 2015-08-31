@@ -142,7 +142,14 @@ pip install azure
 
 ## Web Platform Installer
 
-TODO
+Get access to http://webpi.codeplex.com/ (ask Chris Sfanos) and fork the repo.
+
+Make the following changes:
+- Update date and version in Src/Python/WebProductList_Python.xml
+- Update date and version in Src/azuresdk/AzureSDK_Partners/WebProductList_AzureSDK_Partners.xml
+
+To build:
+- Run `Tools/build.cmd`
 
 ## Publicity
 - News Item for PyTools

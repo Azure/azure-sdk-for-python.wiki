@@ -89,6 +89,15 @@ If you get an general error when creating the wheel, make sure that your `setup.
 
 Once you've uploaded to PyPI, there's no way to overwrite the package. In case of problems, you'll need to increment the version number. To make sure everything works fine, upload and then test installing from the test server first. Make sure you install the dependencies manually, as they won't be present on the test server.
 
+### Pip Cache
+
+Beware of the pip cache!  If you see a message like this while testing installation of the package you've uploaded to pip:
+```
+Using cached azure_storage-0.20.0-py2.py3-none-any.whl
+```
+
+Then delete the %localappdata%/pip folder and test again.
+
 ### Test server
 
 - Create an account for the test server

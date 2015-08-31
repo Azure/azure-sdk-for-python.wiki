@@ -166,6 +166,15 @@ To test:
 - Copy bin/WebProductList.xml to test machine
 - Change WebPI primary feed to the full path to that file
 
+To reset:
+
+If you get stuck with an error when WebPI start because the custom feed can't be loaded, you can reset everything with this command.
+
+Run from admin command prompt, from `%programfiles%\microsoft\web platform installer`.
+```
+webplatforminstaller.exe /reset
+```
+
 ## Publicity
 - News Item for PyTools
 - Post to python-announce-list@python.org

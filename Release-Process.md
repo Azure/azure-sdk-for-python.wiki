@@ -144,9 +144,20 @@ pip install azure
 
 Get access to http://webpi.codeplex.com/ (ask Chris Sfanos) and fork the repo.
 
-Make the following changes:
-- Update date and version in Src/Python/WebProductList_Python.xml for entries with productId PythonAzure27 and PythonAzure34
-- Update date and version in Src/azuresdk/AzureSDK_Partners/WebProductList_AzureSDK_Partners.xml for entries with productId AzurePython27SDK and AzurePython34SDK
+Update :
+
+- In Src/Python/WebProductList_Python.xml, find the `entry` elements with `productId` PythonAzure27 and PythonAzure34
+  - Update `version` element
+  - Update `published` element
+  - Update `updated` element
+  - Update version in discoveryHint section
+  - Update version in installer section
+
+
+- In Src/azuresdk/AzureSDK_Partners/WebProductList_AzureSDK_Partners.xml, find the `entry` elements with `productId` AzurePython27SDK and AzurePython34SDK:
+  - Update `version` element
+  - Update `published` element
+  - Update `updated` element
 
 To build:
 - Run Tools/build.cmd

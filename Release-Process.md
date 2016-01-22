@@ -2,7 +2,8 @@
 
 Update the version in the following files. Note that there may be multiple instances of the version in each of the files.
 
-The README.rst for the bundle packages have the exact version of the packages they are bundling.
+The README.rst for the bundle packages have the exact version of the packages they are bundling. Change the text AND the links.
+
 ```
 /azure/README.rst
 /azure-mgmt/README.rst
@@ -23,6 +24,7 @@ The setup.py for every package has a version.
 /azure-servicebus/setup.py
 /azure-servicemanagement-legacy/setup.py
 ```
+Do NOT forget the `install_requires` list.
 
 Several packages (non-bundle and non-nspkg) expose a `__version__` attribute.
 ```
@@ -48,7 +50,7 @@ The changelog should be updated with new features, bug fixes, and contributor li
 
 ## Tests
 
-The test recordings include the version number in the User-Agent header of each request. You may be able to find/replace those, or you may have to create new recordings.
+The test recordings include the version number in the User-Agent header of each request, but this header is not required for the tests to pass. You _may_ want to find/replace those, or you may have to create new recordings.
 
 In any case, make sure that the tests succeed in playback mode after you've incremented the version.
 
@@ -68,11 +70,6 @@ Check if the following page needs an update: [https://github.com/Microsoft/PTVS/
 
 [http://azure.microsoft.com/en-us/develop/python/](http://azure.microsoft.com/en-us/develop/python/)
 
-## Releases
-
-[https://github.com/Azure/azure-sdk-for-python/releases](https://github.com/Azure/azure-sdk-for-python/releases)
-
-- Create a new release, set the contents to the change log entry for the new version.
 
 ## Build
 
@@ -84,6 +81,10 @@ To build all the packages:
 This will create the source distribution files in the `/dist` folder and the wheel files in the `/dist/wheelhouse` folder.
 
 If you get an general error when creating the wheel, make sure that your `setup.py` files don't have a Unicode BOM.
+
+This script currently requires Python 3.4 and `wheel` to work.
+
+You have to erase every `zip` and `whl` which are not modified by this release or you will get an error from Pypi.
 
 ## Python Package Index
 
@@ -129,6 +130,14 @@ pip install azure -i https://testpypi.python.org/pypi
 
 ### Production
 
+- Update .pypirc:
+```
+[pypi]
+repository = https://pypi.python.org/pypi
+username = <yourusername>
+password = <yourpassword>
+```
+
 To upload to production:
 ```
 c:\python34\scripts\twine upload dist\*.zip
@@ -139,6 +148,14 @@ To install from production:
 ```
 pip install azure
 ```
+
+## Releases
+
+[https://github.com/Azure/azure-sdk-for-python/releases](https://github.com/Azure/azure-sdk-for-python/releases)
+
+- Create a new release, set the contents to the change log entry for the new version.
+- As the `release` button send a notification to our customers, push it only when the new packages are in Pypi.
+
 
 ## Web Platform Installer
 
@@ -180,3 +197,5 @@ webplatforminstaller.exe /reset
 - News Item for PyTools
 - Post to python-announce-list@python.org
 
+
+***

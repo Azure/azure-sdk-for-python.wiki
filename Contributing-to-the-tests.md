@@ -23,11 +23,11 @@ For ASM legacy tests, you *have* to authenticate using AAD user/password
 
    **You must NOT activate Multi-Factor Authentication**
 
-3. Got to Settings - Administrators
+3. Go to Settings - Administrators
 4. Click on *Add* and enter the email of the new user. Check the checkbox of the subscription you want to test with this user.
 5. Login to Azure Portal with this new user to change the temporary password to a new one. You will not be able to use the temporary password for OAuth login.
 
-You know are able to log in Python using OAuth. You can test with this code using the [adal](https://pypi.python.org/pypi/adal/):
+You are now able to log in Python using OAuth. You can test with this code using [adal](https://pypi.python.org/pypi/adal/):
 ```python
 import adal
 adal.acquire_token_with_username_password(
@@ -41,7 +41,7 @@ adal.acquire_token_with_username_password(
 
 Follow this detailed link: https://azure.microsoft.com/en-us/documentation/articles/resource-group-create-service-principal-portal/
 
-You know are able to log in Python using OAuth. You can test with this code using the [adal](https://pypi.python.org/pypi/adal/):
+You are now able to log in Python using OAuth. You can test with this code using [adal](https://pypi.python.org/pypi/adal/):
 ```python
 import adal
 adal.acquire_token_with_client_credentials(

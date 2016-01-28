@@ -53,4 +53,38 @@ adal.acquire_token_with_client_credentials(
 
 # Using the Azure Python SDK framework
 
-In progress...
+Tests are currently located in three folders:
+* azure-mgmt/tests
+* azure-servicebus/tests
+* azure-servicemanagement-legacy/tests
+
+These folders are designed the same:
+- A `testsettings_local.json` : Recording configuration file
+- A `mgmt_settings_fake.py`   : Azure mock configuration file
+- A `mgmt_settings_real.py`   : Azure real configuration file (not in the repository)
+- A `<libtype>_testcase.py`   : Common code of the tests
+- Several `test_<file>.py`    : Test files themselves
+
+The `testsettings_local.json` must have this form:
+```json
+{
+    "mode" : "Playback"
+}
+```
+Valid values are:
+* Playback : Use the recordings on disk to test (i.e. offline mock mode). Use configuration from `mgmt_settings_fake.py`
+* Live     : Connect directly to azure. Use configuration from `mgmt_settings_real.py`
+* Record   : Connect directly to azure and record HTTP queries/answers. Use configuration from `mgmt_settings_real.py`
+
+The recordings are saved in the `recordings` subfolder.
+
+The `mgmt_settings_real.py` should start from a copy of `mgmt_settings_fake.py`. Then, you change every fake settings by your actual settings.
+**`mgmt_settings_real.py` is not intended to be committed since it contains your actual credentials. This file is added in the .gitignore for that purpose**
+
+To be able to be recorded, each test must have the `@record` decorator:
+```python
+@record
+def test_usage(self):
+    usages = list(self.compute_client.usage.list(self.region))
+    self.assertGreater(len(usages), 0)
+```

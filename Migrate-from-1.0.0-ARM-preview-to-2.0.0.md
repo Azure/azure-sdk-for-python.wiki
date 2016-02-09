@@ -39,7 +39,7 @@ As a direct consequence, `status` and `provisioning_state` are no longer availab
 
 ## Models
 
-* Models are now in subpackage `models`. Enums are in a subpackage `models.enums`
+* Models are now in subpackage `models`.
 * All the *Ip* part in a class name (e.g. IpAddress) are now uppercase (e.g. IPAddress)
 * `OSDisk.virtual_hard_disk` -> `OSDisk.vhd`
 * `GenericResourceExtended.name` -> `GenericResourceExtended.resource_type`

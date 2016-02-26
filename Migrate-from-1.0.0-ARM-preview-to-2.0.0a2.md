@@ -1,12 +1,10 @@
-**This article should change before the actual 2.0.0 release.**
-
 The 1.0.0 version contains a preview version of the ARM library. Since the 2.0.0 is based on a new code generator, there are a few modifications to consider.
 This article is not for you if you use ASM legacy or service bus.
 
 # Authentication
 `azure.mgmt.common.SubscriptionCloudCredentials` is replaced by two classes:
-* `msrestazure.azure_active_directory.UserPassCredentials`
-* `msrestazure.azure_active_directory.ServicePrincipalCredentials`
+* `azure.common.credentials.UserPassCredentials`
+* `azure.common.credentials..ServicePrincipalCredentials`
 
 # Class creation
 For instance, for the compute service, replace this:

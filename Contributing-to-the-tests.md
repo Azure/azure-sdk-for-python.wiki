@@ -27,13 +27,12 @@ For ASM legacy tests, you *have* to authenticate using AAD user/password
 4. Click on *Add* and enter the email of the new user. Check the checkbox of the subscription you want to test with this user.
 5. Login to Azure Portal with this new user to change the temporary password to a new one. You will not be able to use the temporary password for OAuth login.
 
-You are now able to log in Python using OAuth. You can test with this code using [adal](https://pypi.python.org/pypi/adal/):
+You are now able to log in Python using OAuth. You can test with this code:
 ```python
-import adal
-adal.acquire_token_with_username_password(
-    'https://login.microsoftonline.com/common/', # Do not change
-    'user@domain.com',                           # Your new user
-    'my_smart_password',                         # Your password
+from azure.common.credentials import UserPassCredentials
+credentials = UserPassCredentials(
+    'user@domain.com',     # Your new user
+    'my_smart_password',   # Your password
 )
 ```
 
@@ -41,13 +40,22 @@ adal.acquire_token_with_username_password(
 
 Follow this detailed link: https://azure.microsoft.com/en-us/documentation/articles/resource-group-create-service-principal-portal/
 
-You are now able to log in Python using OAuth. You can test with this code using [adal](https://pypi.python.org/pypi/adal/):
+At this point, you must have:
+
+* Your client id. Found in the "client id" box in the "Configure" page of your application in the Azure portal
+* Your secret key. Generated when you have created the application. You cannot show the key after creation.
+  If you've lost the current key, you must create a new one in the "Configure" page of your application.
+* You AD tenant id. It's an UUID (e.g. ABCDEFGH-1234-ABCD-1234-ABCDEFGHIJKL) which point to the AD containing your application.
+  You will found it in the URL when you are in the Azure portal in your AD, or in the "view endpoints" in any of the given url.
+
+You are now able to log in Python using OAuth. You can test with this code:
 ```python
-import adal
-adal.acquire_token_with_client_credentials(
-    'https://login.microsoftonline.com/ABCDEFGH-1234-ABCD-1234-ABCDEFGHIJKL/', # Your OAuth 2.0 Token Endpoint for this app
-    'ABCDEFGH-1234-ABCD-1234-ABCDEFGHIJKL',                                    # Your client id
-    'generatedkey',                                                            # Your authentication key
+from azure.common.credentials import ServicePrincipalCredentials
+
+credentials = ServicePrincipalCredentials(
+    client_id =  'ABCDEFGH-1234-ABCD-1234-ABCDEFGHIJKL',
+    secret = 'XXXXXXXXXXXXXXXXXXXXXXXX',
+    tenant = 'ABCDEFGH-1234-ABCD-1234-ABCDEFGHIJKL'
 )
 ```
 

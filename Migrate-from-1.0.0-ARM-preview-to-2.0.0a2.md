@@ -4,7 +4,7 @@ This article is not for you if you use ASM legacy or service bus.
 # Authentication
 `azure.mgmt.common.SubscriptionCloudCredentials` is replaced by two classes:
 * `azure.common.credentials.UserPassCredentials`
-* `azure.common.credentials..ServicePrincipalCredentials`
+* `azure.common.credentials.ServicePrincipalCredentials`
 
 # Class creation
 For instance, for the compute service, replace this:
@@ -29,7 +29,7 @@ As a direct consequence, `status` and `provisioning_state` are no longer availab
 # Renaming
 
 ## Exceptions
-`azure.common.AzureHttpError` -> `msrestazure.azure_exceptions.CloudError`
+`azure.common.AzureHttpError` -> `azure.common.exceptions.CloudError`
 
 ## Attribute of clients
 `client.credentials.subscription_id` -> `client.config.subscription_id`

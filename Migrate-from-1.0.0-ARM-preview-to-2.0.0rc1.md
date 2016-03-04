@@ -43,3 +43,6 @@ As a direct consequence, `status` and `provisioning_state` are no longer availab
 * `GenericResourceExtended.name` -> `GenericResourceExtended.resource_type`
 * When you create a deployment fron a template, the template has to be given as a dict object instead of a string
 
+# Logging
+
+If you need the log of the lower level libraries (HTTP requests, etc.), you can configure the 'msrest' logger.

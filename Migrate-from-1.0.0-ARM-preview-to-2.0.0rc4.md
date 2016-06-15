@@ -14,10 +14,8 @@ service = ComputeManagementClient(credentials)
 by
 ```python
 service = ComputeManagementClient(
-    ComputeManagementClientConfiguration(
-        credentials,
-        subscription_id
-    )
+    credentials,
+    subscription_id
 ) 
 ```
 

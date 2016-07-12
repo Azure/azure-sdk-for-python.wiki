@@ -50,6 +50,8 @@ In any case, make sure that the tests succeed in playback mode after you've incr
 ## Docs
 
 ### ReadTheDocs
+- Regenerate the technical documentation. Go to the `doc` folder and launch the `generate_doc.py`.
+
 - Trigger rebuild of readthedocs.org.  This should happen as part of a push, but if not you can post using the below:
 ```
 curl -X POST http://azure-sdk-for-python.readthedocs.org

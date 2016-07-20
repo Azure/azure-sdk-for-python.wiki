@@ -36,7 +36,7 @@ credentials = UserPassCredentials(
 )
 ```
 
-### Get a token with Active Directory application and service principal
+## Get a token with Active Directory application and service principal
 
 Follow this detailed link: https://azure.microsoft.com/en-us/documentation/articles/resource-group-create-service-principal-portal/
 

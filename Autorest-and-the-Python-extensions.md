@@ -43,6 +43,25 @@ The package where you plan to put the code, used only for cross-reference in the
 :rtype: :class:`UsagePaged <foo.bar.models.UsagePaged>`
 ```
 
+## Modeler
+Allows to merge several Swagger files into one client. If you want to do that, you have to call with:
+```
+-m Composite
+```
+And to give in input a file like this:
+```json
+{
+  "info": {
+    "title": "ComputeManagementClient",
+    "description": "Composite Swagger for Compute Client"
+  },
+  "documents": [
+    "./arm-compute/2016-03-30/swagger/compute.json",
+    "./arm-compute/2016-03-30/swagger/containerService.json"
+  ]
+}
+```
+
 ## OutputDirectory / o
 By default generates into the "Generated" folder in the curren directory. You can change this behaviour.
 

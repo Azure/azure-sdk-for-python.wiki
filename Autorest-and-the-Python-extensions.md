@@ -76,3 +76,8 @@ Change the `__version__` attribute of the generated package. This is also used i
 
 ## PayloadFlatteningThreshold / ft
 
+In case your RestApi needs a complexe payload, this tells Autorest to flatten parameters in the method signature instead of create a complex class.
+
+This parameter is actually a threshold based  of the number of parameter. If `ft` is a high value, your method signature will grow in number of parameters. If `ft` is low, you will have a complex class (or a dict) to instanciate even for one parameter only.
+
+Typical value is 2.

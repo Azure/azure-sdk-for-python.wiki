@@ -6,6 +6,8 @@ Autorest release can be found on Nuget: https://www.myget.org/gallery/autorest
 
 Source code is on Github: https://github.com/Azure/autorest/
 
+For Python, I currently suggest the nightly build.
+
 # Autorest options
 
 Typical command line to generate Python is:

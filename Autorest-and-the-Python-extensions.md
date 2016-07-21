@@ -18,10 +18,12 @@ AutoRest.exe -i swagger.json -g Python
 The following sections describe the available options and how this impact the Python code.
 
 ## CodeGenerator / g
-Specify the code generator to use. For Python, there is two generator `Python` and `Azure.Python`. `Azure.Python` should not be used for something else than Azure ARM RestAPI.
+Specify the code generator to use. For Python, there is two generators `Python` and `Azure.Python`. `Azure.Python` should not be used for something else than Azure ARM RestAPI.
 
 ## AddCredentials
-Use this parameter if your RestApi requires authentication to add the necessary classes in your `__init__` methods
+Use this parameter if your RestApi requires authentication to add the necessary classes in your `__init__` methods:
+
+    -AddCredentials true
 
 ## ClientName / name
 Will change the name of the client class to instantiate:
@@ -34,7 +36,9 @@ client = Foo(credentials, parameters)
 ```
 
 ## Header
-Change the license information at the beginning of the generated file. Usual predefined value is MICROSOFT_MIT_NO_VERSION.
+Change the license information at the beginning of the generated file. Usual predefined value is MICROSOFT_MIT_NO_VERSION:
+
+    -Header MICROSOFT_MIT_NO_VERSION
 
 ## Input / i
 The Swagger file to generate
@@ -44,6 +48,8 @@ The package where you plan to put the code, used only for cross-reference in the
 ```python
 :rtype: :class:`UsagePaged <foo.bar.models.UsagePaged>`
 ```
+
+Autorest Python does *not* create recursive packages. If your namespace is more by one level, you will have the manually creates the intermediary sub-packages.
 
 ## Modeler
 Allows to merge several Swagger files into one client. If you want to do that, you have to call with:
@@ -78,8 +84,8 @@ Change the `__version__` attribute of the generated package. This is also used i
 
 ## PayloadFlatteningThreshold / ft
 
-In case your RestApi needs a complexe payload, this tells Autorest to flatten parameters in the method signature instead of create a complex class.
+In case your RestApi needs a complex payload, this tells Autorest to flatten parameters in the method signature instead of create a complex class.
 
-This parameter is actually a threshold based  of the number of parameter. If `ft` is a high value, your method signature will grow in number of parameters. If `ft` is low, you will have a complex class (or a dict) to instanciate even for one parameter only.
+This parameter is actually a threshold based of the number of parameters. If `ft` is a high value, your method signature will grow in number of parameters. If `ft` is low, you will have a complex class (or a dict) to instantiate even for one parameter only.
 
 Typical value is 2.

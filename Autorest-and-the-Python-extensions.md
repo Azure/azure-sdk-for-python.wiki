@@ -1,6 +1,19 @@
 This page explains how to use Autorest to generate Python code from a Swagger file.
 
+# Autorest availability
+
+Autorest release can be found on Nuget: https://www.myget.org/gallery/autorest
+
+Source code is on Github: https://github.com/Azure/autorest/
+
 # Autorest options
+
+Typical command line to generate Python is:
+```bash
+AutoRest.exe -i swagger.json -g Python
+```
+
+The following sections describe the available options and how this impact the Python code.
 
 ## CodeGenerator / g
 Specify the code generator to use. For Python, there is two generator `Python` and `Azure.Python`. `Azure.Python` should not be used for something else than Azure ARM RestAPI.

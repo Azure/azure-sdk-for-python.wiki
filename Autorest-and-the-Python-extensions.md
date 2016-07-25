@@ -8,6 +8,15 @@ Source code is on Github: https://github.com/Azure/autorest/
 
 For Python, I currently suggest the nightly build.
 
+## Ubuntu 
+
+Add repo from here
+http://www.mono-project.com/docs/getting-started/install/linux
+
+    sudo apt-get install mono-complete
+
+DNVM/DNX is not needed to execute Autorest for Python.
+
 # Autorest options
 
 Typical command line to generate Python is:

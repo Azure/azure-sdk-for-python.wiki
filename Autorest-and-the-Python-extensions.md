@@ -53,7 +53,7 @@ Change the license information at the beginning of the generated file. Usual pre
 The Swagger file to generate
 
 ## Namespace / n
-The package where you plan to put the code, used only for cross-reference in the Docstring. For instance, if you plan to release the generated code under the foo.bar package, use `-n foo.bar` to have correct Docstring content:
+The package where you plan to put the code, used *only* for cross-reference in the Docstring (i.e. no code difference). For instance, if you plan to release the generated code under the foo.bar package, use `-n foo.bar` to have correct Docstring content:
 ```python
 :rtype: :class:`UsagePaged <foo.bar.models.UsagePaged>`
 ```
@@ -80,7 +80,7 @@ And to give in input a file like this:
 ```
 
 ## OutputDirectory / o
-By default generates into the "Generated" folder in the curren directory. You can change this behaviour.
+By default generates into the "Generated" folder in the current directory.
 
 ## OutputFileName
 Not supported by any Python extensions. Will fail the call to Autorest.
@@ -89,7 +89,7 @@ Not supported by any Python extensions. Will fail the call to Autorest.
 Not supported by any Python extensions. Will be ignored silently.
 
 ## PackageVersion / pv
-Change the `__version__` attribute of the generated package. This is also used inside the UserAgent. This is *NOT* send to the RestApi as parameter or something else.
+Change the `__version__` attribute of the generated package and the `setup.py`. This is also used inside the UserAgent. This is *NOT* sent to the RestApi as parameter or something else.
 
 ## PayloadFlatteningThreshold / ft
 

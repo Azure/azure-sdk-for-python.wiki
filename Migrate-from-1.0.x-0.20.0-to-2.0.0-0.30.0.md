@@ -1,5 +1,10 @@
 The 1.0.0 version contains a preview version of the ARM library. Since the 2.0.0 is based on a new code generator, there are a few modifications to consider.
-This article is not for you if you use ASM legacy or service bus.
+
+This article is for management only, if you used the following packages in their 0.20.0 versions:
+- azure-mgmt-resource
+- azure-mgmt-compute
+- azure-mgmt-network
+- azure-mgmt-storage
 
 # Authentication
 `azure.mgmt.common.SubscriptionCloudCredentials` is replaced by two classes:

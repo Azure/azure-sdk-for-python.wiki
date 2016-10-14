@@ -29,7 +29,7 @@ Note: the parameter to use for "-p" is the project name in your `swagger_to_sdk.
 # Create a new package
 
 - First, create a new branch (let's assume here "new_package_fabric"). Add your new Swagger in the configuration.
-- Install [cookiecutter](https://github.com/audreyr/cookiecutter) (you will need python to do so)
+- Install [cookiecutter](https://github.com/audreyr/cookiecutter) (you will need python to do so) or learn how to use the Docker container [here.](https://hub.docker.com/r/cookiecutter/cookiecutter/)
 - Use cookiecutter to create an empty package with this [template.](https://github.com/Azure/azure-sdk-for-python/tree/master/cookiecutter-swagger-package)
 - Commit this new package to your branch
 - Call the script specifying your already existing branch:

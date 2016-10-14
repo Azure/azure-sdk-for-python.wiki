@@ -20,6 +20,12 @@ Even if this tutorial is focusing in Python, this can be easily adapted to any l
 
 Note: the parameter to use for "-p" is the project name in your `swagger_to_sdk.json` file. Note that this option is using "startswith", so "-p resource" will generate project "resource.features" + "resource.locks" etc.
 
+# Update a SDK with a new APIVersion on an existing package
+
+- First, create a new branch (let's assume here "new_package_fabric"). Update your configuration file with the new Swagger.
+- Call the script specifying your already existing branch:
+`docker run --rm -v D:/restapi:/git-restapi -e GH_TOKEN lmazuel/swagger-to-sdk Azure/azure-sdk-for-python -v -b new_package_fabric -p fabric`
+
 # Create a new package
 
 - First, create a new branch (let's assume here "new_package_fabric"). Add your new Swagger in the configuration.

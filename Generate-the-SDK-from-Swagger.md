@@ -22,14 +22,15 @@ Note: the parameter to use for "-p" is the project name in your `swagger_to_sdk.
 
 # Update a SDK with a new APIVersion on an existing package
 
-- First, create a new branch (let's assume here "new_package_fabric"). Update your configuration file with the new Swagger.
+- First, create a new branch (let's assume here "new_package_fabric"). Update your configuration file with the new Swagger. Push the branch on Github.
 - Call the script specifying your already existing branch:
 `docker run --rm -v D:/restapi:/git-restapi -e GH_TOKEN lmazuel/swagger-to-sdk Azure/azure-sdk-for-python -v -b new_package_fabric -p fabric`
 
 # Create a new package
 
 - First, create a new branch (let's assume here "new_package_fabric"). Add your new Swagger in the configuration.
-- Install [cookiecutter](https://github.com/audreyr/cookiecutter) (you will need python to do so) or learn how to use the Docker container [here.](https://hub.docker.com/r/cookiecutter/cookiecutter/)
+- Install [cookiecutter](https://github.com/audreyr/cookiecutter) (you will need python to do so) or learn how to use the Docker container [here.](https://hub.docker.com/r/cookiecutter/cookiecutter/).
+- Push the branch on Github.
 - Use cookiecutter to create an empty package with this [template.](https://github.com/Azure/azure-sdk-for-python/tree/master/cookiecutter-swagger-package)
 - Commit this new package to your branch
 - Call the script specifying your already existing branch:

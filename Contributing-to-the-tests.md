@@ -1,3 +1,16 @@
+# Table of contents
+
+- [Overview](#overview)
+- [Authenticate](#authenticate)
+
+  - [Get a token with Azure Directory user/password](#get-a-token-with-azure-directory-userpassword)
+  - [Get a token with Active Directory application and service principal](#get-a-token-with-active-directory-application-and-service-principal)
+
+- [Using the Azure Python SDK framework](#using-the-azure-python-sdk-framework)
+
+  - [Write the tests](#write-the-tests)
+  - [Launch the tests](#launch-the-tests)
+
 # Overview
 
 This page is to help you writing tests for Azure Python SDK when these tests implies Azure HTTP requests. Our framework rests upon on a HTTP recording system ([vcr.py](https://pypi.python.org/pypi/vcrpy)).
@@ -61,6 +74,8 @@ credentials = ServicePrincipalCredentials(
 
 # Using the Azure Python SDK framework
 
+## Write the tests
+
 Tests are currently located in three folders:
 * azure-mgmt/tests
 * azure-servicebus/tests
@@ -96,3 +111,20 @@ def test_usage(self):
     usages = list(self.compute_client.usage.list(self.region))
     self.assertGreater(len(usages), 0)
 ```
+
+## Launch the tests
+
+The current test launcher recommendation is [nose](https://pypi.python.org/pypi/nose/). We built a nose alias script to simplify the launch of the tests:
+
+```Shell
+python .\azure_nosetests.py
+```
+
+This can be considered as an alias to the `nose`, where all the azure packages are pre-defined in the `sys.path`.
+
+Example:
+```Shell
+python .\azure_nosetests.py --tests=azure-mgmt/tests/test_mgmt_apps.py
+```
+
+Be careful that there is a `setup.cfg` at the root of the repo to set the default nose parameters.

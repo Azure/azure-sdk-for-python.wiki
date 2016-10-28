@@ -107,6 +107,7 @@ credentials = ServicePrincipalCredentials(
     ```
     cd azure-sdk-for-python
     pip install -r requirements.txt
+    pip install nose # Test launcher
     ```
 
 ## Write the tests

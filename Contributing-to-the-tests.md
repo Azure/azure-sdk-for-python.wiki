@@ -8,6 +8,7 @@
 
 - [Using the Azure Python SDK framework](#using-the-azure-python-sdk-framework)
 
+  - [Test env for Python beginners](#test-env-for-python-beginners)
   - [Write the tests](#write-the-tests)
   - [Launch the tests](#launch-the-tests)
 
@@ -73,6 +74,40 @@ credentials = ServicePrincipalCredentials(
 ```
 
 # Using the Azure Python SDK framework
+
+## Test env for Python beginners
+
+1. If you don't already have it, install Python:
+  
+  - Windows: https://www.python.org/downloads/
+  - Ubuntu/Debian `sudo apt-get install python3`
+  - RHEL/CentOS `sudo yum install python3`
+
+  Python is also available in Bash for Windows natively.
+
+2. We recommend using a [virtual environment](https://docs.python.org/3/tutorial/venv.html) to run the tests, but it's not mandatory. You can initialize a virtual environment this way:
+
+    ```
+    pip install virtualenv
+    virtualenv mytestenv
+    cd mytestenv
+
+    ./Scripts/activate # PowerShell
+    source ./bin/acticate #Linux
+    ```
+
+3. Clone the repository.
+
+    ```
+    git clone https://github.com/Azure/azure-sdk-for-python.git
+    ```
+
+4. Install the dependencies using pip.
+
+    ```
+    cd azure-sdk-for-python
+    pip install -r requirements.txt
+    ```
 
 ## Write the tests
 

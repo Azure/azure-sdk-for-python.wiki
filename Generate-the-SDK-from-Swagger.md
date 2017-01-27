@@ -35,7 +35,7 @@ docker run --rm -v D:/restapi:/git-restapi -e GH_TOKEN lmazuel/swagger-to-sdk Az
 - First, create a new branch (let's assume here `new_package_fabric`). Add your new Swagger in the configuration.
 - [Install Cookiecutter](http://cookiecutter.readthedocs.io/en/latest/installation.html) (you will need [Python](https://www.python.org/) to do so) or learn how to use the [Cookiecutter Docker container](https://hub.docker.com/r/cookiecutter/cookiecutter/).
 - Push the branch on GitHub.
-- Use Cookiecutter to create an empty package with [this template](https://github.com/Azure/azure-sdk-for-python/tree/master/cookiecutter-swagger-package).
+- Use Cookiecutter to create an empty package with [this template](https://github.com/Azure/cookiecutter-azuresdk-pypackage).
 - Commit this new package to your branch.
 - Call the script specifying your already existing branch:
 ```Shell

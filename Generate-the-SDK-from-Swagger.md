@@ -1,7 +1,7 @@
 This tutorial explains how to use the [SwaggerToSdk](https://github.com/lmazuel/swagger-to-sdk) script to generate the Azure SDK for Python using [Swagger](http://swagger.io/) files.
 Even though this tutorial is focusing in Python, this can be easily adapted to any language that is available in [Autorest](https://github.com/Azure/autorest/).
 
-# Preliminary step
+# Preliminary steps
 
 - Install [Docker](https://docs.docker.com/engine/installation/) (this tutorial was tested on both Ubuntu and Windows).
 - You need to clone the [RestAPI](https://github.com/Azure/azure-rest-api-specs) repository locally, or any fork/branch you want to use to generate the API. Let's assume that this is cloned in "D:/restapi" for this tutorial.

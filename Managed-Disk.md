@@ -10,6 +10,7 @@ You can easily create standalone Managed Disks in a variety of ways.
 
 Create an empty Managed Disk.
 
+```python
         from azure.mgmt.compute.models import DiskCreateOption
 
         async_creation = compute_client.disks.create_or_update(
@@ -24,9 +25,11 @@ Create an empty Managed Disk.
             }
         )
         disk_resource = async_creation.result()
+```
 
 Create a Managed Disk from Blob Storage.
 
+```python
         from azure.mgmt.compute.models import DiskCreateOption
 
         async_creation = compute_client.disks.create_or_update(
@@ -41,9 +44,11 @@ Create a Managed Disk from Blob Storage.
             }
         )
         disk_resource = async_creation.result()
+```
 
 Create a Managed Disk from an existing image.
 
+```python
         from azure.mgmt.compute.models import DiskCreateOption
 
         # If you don't know the id, do a 'get' like this to obtain it
@@ -60,6 +65,7 @@ Create a Managed Disk from an existing image.
             }
         )
         disk_resource = async_creation.result()
+```
 
 # Virtual Machine with Managed Disks
 
@@ -67,6 +73,7 @@ You can create a Virtual Machine with an implicit Managed Disk for a specific di
 
 A Managed Disk is created implicitly when creating VM from an OS image in Azure. In the `storage_profile` parameter, `os_disk` is now optional and you don't have to create a storage account as required precondition to create a Virtual Machine
 
+```python
            storage_profile = azure.mgmt.compute.models.StorageProfile(
                 image_reference = azure.mgmt.compute.models.ImageReference(
                     publisher='Canonical',
@@ -75,11 +82,13 @@ A Managed Disk is created implicitly when creating VM from an OS image in Azure.
                     version='latest'
                 )
             )
+```
 
 This `storage_profile` parameter is now valid. To get a complete example on how to create a VM in Python (including network, etc), check the full VM tutorial in Python [here](https://github.com/Azure-Samples/virtual-machines-python-manage).
 
 You can easily attach a previously provisioned Managed Disk.
 
+```python
             vm = compute.virtual_machines.get(
                 'my_resource_group',
                 'my_vm'
@@ -99,11 +108,13 @@ You can easily attach a previously provisioned Managed Disk.
                 vm,
             )
             async_update.wait()
+```
 
 #Other Operations with Managed Disks
 
 Resizing a managed disk from the Azure CLI is easy and straightforward.
 
+```python
         managed_disk = compute_client.disks.get('my_resource_group', 'myDisk')
         managed_disk.disk_size_gb = 25
         async_update = self.compute_client.disks.create_or_update(
@@ -112,9 +123,11 @@ Resizing a managed disk from the Azure CLI is easy and straightforward.
             managed_disk
         )
         async_update.wait()
+```
 
 You can also update the Storage Account type of the Managed Disks.
 
+```python
         from azure.mgmt.compute.models import StorageAccountTypes
 
         managed_disk = compute_client.disks.get('my_resource_group', 'myDisk')
@@ -125,9 +138,11 @@ You can also update the Storage Account type of the Managed Disks.
             managed_disk
         )
         async_update.wait()
+```
 
 Create an image from Blob Storage.
 
+```python
         async_create_image = compute_client.images.create_or_update(
             'my_resource_group',
             'myImage',
@@ -144,9 +159,11 @@ Create an image from Blob Storage.
             }
         )
         image = async_create_image.result()
+```
 
 Create a snapshot of a Managed Disk that is currently attached to a Virtual Machine.
 
+```python
         managed_disk = compute_client.disks.get('my_resource_group', 'myDisk')
         async_snapshot_creation = self.compute_client.snapshots.create_or_update(
                 'my_resource_group',
@@ -160,3 +177,4 @@ Create a snapshot of a Managed Disk that is currently attached to a Virtual Mach
                 }
             )
         snapshot = async_snapshot_creation.result()
+```

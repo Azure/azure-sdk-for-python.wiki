@@ -84,12 +84,13 @@ You can easily attach a previously provisioned Managed Disk.
                 'my_resource_group',
                 'my_vm'
             )
+            managed_disk = compute_client.disks.get('my_resource_group', 'myDisk')
             vm.storage_profile.data_disks.append({
                 'lun': 12, # You choose the value, depending of what is available for you
-                'name': disk_resource.name,
+                'name': managed_disk.name,
                 'create_option': DiskCreateOption.attach,
                 'managed_disk': {
-                    'id': disk_resource.id
+                    'id': managed_disk.id
                 }
             })
             async_update = compute_client.virtual_machines.create_or_update(

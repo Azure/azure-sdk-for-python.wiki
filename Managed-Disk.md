@@ -1,6 +1,6 @@
 The Python SDK has now support for Azure Managed Disks!
 
-Microsoft [annunced](https://azure.microsoft.com/en-us/blog/announcing-general-availability-of-managed-disks-and-larger-scale-sets/) the general availability of Azure Managed Disks – it simplifies the management and scaling of Virtual Machines.  The Managed Disks experience in Azure CLI is idomatic to the CLI experience in other cross-platform tools, and we know you will love it!
+Microsoft [announced](https://azure.microsoft.com/en-us/blog/announcing-general-availability-of-managed-disks-and-larger-scale-sets/) the general availability of Azure Managed Disks – it simplifies the management and scaling of Virtual Machines.  The Managed Disks experience in Azure CLI is idomatic to the CLI experience in other cross-platform tools, and we know you will love it!
 
 You can use the [Azure Python SDK](https://azure.microsoft.com/develop/python/) and the [azure-mgmt-compute package 0.33.0](https://pypi.python.org/pypi/azure-mgmt-compute) to administer Managed Disks. You can create a compute client using this [tutorial](http://azure-sdk-for-python.readthedocs.io/en/latest/resourcemanagementcomputenetwork.html). The complete API documentation is available on [ReadTheDocs](http://azure-sdk-for-python.readthedocs.io/en/latest/ref/azure.mgmt.compute.html).
 
@@ -71,7 +71,7 @@ Create a Managed Disk from an existing image.
 
 You can create a Virtual Machine with an implicit Managed Disk for a specific disk image. Creation is simplified with implicit creation of managed disks without specifying all the disk details. You do not have to worry about creating and managing Storage Accounts.
 
-A Managed Disk is created implicitly when creating VM from an OS image in Azure. In the `storage_profile` parameter, `os_disk` is now optional and you don't have to create a storage account as required precondition to create a Virtual Machine
+A Managed Disk is created implicitly when creating VM from an OS image in Azure. In the `storage_profile` parameter, `os_disk` is now optional and you don't have to create a storage account as required precondition to create a Virtual Machine.
 
 ```python
            storage_profile = azure.mgmt.compute.models.StorageProfile(

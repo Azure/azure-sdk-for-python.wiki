@@ -147,17 +147,16 @@ Create an image from Blob Storage.
 
 Create a snapshot of a Managed Disk that is currently attached to a Virtual Machine.
 
-        from azure.mgmt.compute.models import DiskCreateOption
-
-        async_creation = compute_client.disks.create_or_update(
-            'my_resource_group',
-            'myDisk',
-            {
-                'location': 'westus',
-                'disk_size_gb': 20,
-                'creation_data': {
-                    'create_option': DiskCreateOption.empty
+        managed_disk = compute_client.disks.get('my_resource_group', 'myDisk')
+        async_snapshot_creation = self.compute_client.snapshots.create_or_update(
+                'my_resource_group',
+                'mySnapshot',
+                {
+                    'location': 'westus',
+                    'creation_data': {
+                        'create_option': 'Copy',
+                        'source_uri': managed_disk.id
+                    }
                 }
-            }
-        )
-        disk_resource = async_creation.result()
+            )
+        snapshot = async_snapshot_creation.result()

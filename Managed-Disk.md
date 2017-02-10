@@ -98,3 +98,65 @@ You can easily attach a previously provisioned Managed Disk.
                 vm,
             )
             async_update.wait()
+
+#Other Operations with Managed Disks
+
+Resizing a managed disk from the Azure CLI is easy and straightforward.
+
+        managed_disk = compute_client.disks.get('my_resource_group', 'myDisk')
+        managed_disk.disk_size_gb = 25
+        async_update = self.compute_client.disks.create_or_update(
+            'my_resource_group',
+            'myDisk',
+            managed_disk
+        )
+        async_update.wait()
+
+You can also update the Storage Account type of the Managed Disks.
+
+        from azure.mgmt.compute.models import StorageAccountTypes
+
+        managed_disk = compute_client.disks.get('my_resource_group', 'myDisk')
+        managed_disk.account_type = StorageAccountTypes.standard_lrs
+        async_update = self.compute_client.disks.create_or_update(
+            'my_resource_group',
+            'myDisk',
+            managed_disk
+        )
+        async_update.wait()
+
+Create an image from Blob Storage.
+
+        async_create_image = compute_client.images.create_or_update(
+            'my_resource_group',
+            'myImage',
+            {
+                'location': 'westus',
+                'storage_profile': {
+                    'os_disk': {
+                        'os_type': 'Linux',
+                        'os_state': "Generalized",
+                        'blob_uri': 'https://bg09.blob.core.windows.net/vm-images/non-existent.vhd',
+                        'caching': "ReadWrite",
+                    }
+                }
+            }
+        )
+        image = async_create_image.result()
+
+Create a snapshot of a Managed Disk that is currently attached to a Virtual Machine.
+
+        from azure.mgmt.compute.models import DiskCreateOption
+
+        async_creation = compute_client.disks.create_or_update(
+            'my_resource_group',
+            'myDisk',
+            {
+                'location': 'westus',
+                'disk_size_gb': 20,
+                'creation_data': {
+                    'create_option': DiskCreateOption.empty
+                }
+            }
+        )
+        disk_resource = async_creation.result()

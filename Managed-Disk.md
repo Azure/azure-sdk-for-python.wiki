@@ -1,0 +1,100 @@
+The Python SDK has now support for Azure Managed Disks!
+
+Microsoft [annunced](https://azure.microsoft.com/en-us/blog/announcing-general-availability-of-managed-disks-and-larger-scale-sets/) the general availability of Azure Managed Disks – it simplifies the management and scaling of Virtual Machines.  The Managed Disks experience in Azure CLI is idomatic to the CLI experience in other cross-platform tools, and we know you will love it!
+
+You can use the [Azure Python SDK](https://azure.microsoft.com/develop/python/) and the [azure-mgmt-compute package 0.33.0](https://pypi.python.org/pypi/azure-mgmt-compute) to administer Managed Disks. You can create a compute client using this [tutorial](http://azure-sdk-for-python.readthedocs.io/en/latest/resourcemanagementcomputenetwork.html).
+
+# Standalone Managed Disks
+
+You can easily create standalone Managed Disks in a variety of ways.
+
+Create an empty Managed Disk.
+
+        from azure.mgmt.compute.models import DiskCreateOption
+
+        async_creation = compute_client.disks.create_or_update(
+            'my_resource_group',
+            'my_disk_name',
+            {
+                'location': 'westus',
+                'disk_size_gb': 20,
+                'creation_data': {
+                    'create_option': DiskCreateOption.empty
+                }
+            }
+        )
+        disk_resource = async_creation.result()
+
+Create a Managed Disk from Blob Storage.
+
+        from azure.mgmt.compute.models import DiskCreateOption
+
+        async_creation = compute_client.disks.create_or_update(
+            'my_resource_group',
+            'my_disk_name',
+            {
+                'location': 'westus',
+                'creation_data': {
+                    'create_option': DiskCreateOption.import_enum,
+                    'source_uri': 'https://bg09.blob.core.windows.net/vm-images/non-existent.vhd'
+                }
+            }
+        )
+        disk_resource = async_creation.result()
+
+Create a Managed Disk from an existing image.
+
+        from azure.mgmt.compute.models import DiskCreateOption
+
+        # If you don't know the id, do a 'get' like this to obtain it
+        managed_disk = compute_client.disks.get(self.group_name, 'myImageDisk')
+        async_creation = compute_client.disks.create_or_update(
+            'my_resource_group',
+            'my_disk_name',
+            {
+                'location': 'westus',
+                'creation_data': {
+                    'create_option': DiskCreateOption.copy,
+                    'source_resource_id': managed_disk.id
+                }
+            }
+        )
+        disk_resource = async_creation.result()
+
+# Virtual Machine with Managed Disks
+
+You can create a Virtual Machine with an implicit Managed Disk for a specific disk image. Creation is simplified with implicit creation of managed disks without specifying all the disk details. You do not have to worry about creating and managing Storage Accounts.
+
+A Managed Disk is created implicitly when creating VM from an OS image in Azure. In the `storage_profile` parameter, `os_disk` is now optional and you don't have to create a storage account as required precondition to create a Virtual Machine
+
+           storage_profile = azure.mgmt.compute.models.StorageProfile(
+                image_reference = azure.mgmt.compute.models.ImageReference(
+                    publisher='Canonical',
+                    offer='UbuntuServer',
+                    sku='16.04.0-LTS',
+                    version='latest'
+                )
+            )
+
+This `storage_profile` parameter is now valid. To get a complete example on how to create a VM in Python (including network, etc), check the full VM tutorial in Python [here](https://github.com/Azure-Samples/virtual-machines-python-manage).
+
+You can easily attach a previously provisioned Managed Disk.
+
+            vm = compute.virtual_machines.get(
+                'my_resource_group',
+                'my_vm'
+            )
+            vm.storage_profile.data_disks.append({
+                'lun': 12, # You choose the value, depending of what is available for you
+                'name': disk_resource.name,
+                'create_option': DiskCreateOption.attach,
+                'managed_disk': {
+                    'id': disk_resource.id
+                }
+            })
+            async_update = compute_client.virtual_machines.create_or_update(
+                'my_resource_group',
+                vm.name,
+                vm,
+            )
+            async_update.wait()

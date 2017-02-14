@@ -114,13 +114,10 @@ You can easily attach a previously provisioned Managed Disk.
 
 Before Managed Disks, you needed to create a storage account manually for all the VMs you wanted inside your Scale Set, and then use the list parameter `vhd_containers` to provide all the storage account name to the Scale Set RestAPI.
 
-Now with Managed Disk, you don't have to manage any storage account at all. If you're are used to the VMSS Python SDK, your `storage_profile` can now be simply:
+Now with Managed Disk, you don't have to manage any storage account at all. If you're are used to the VMSS Python SDK, your `storage_profile` can now be exactly the same as the one used in VM creation:
 
 ```python
                     'storage_profile': {
-                        'os_disk': {
-                            'create_option': 'FromImage'
-                        },
                         'image_reference': {
                             "publisher": "Canonical",
                             "offer": "UbuntuServer",

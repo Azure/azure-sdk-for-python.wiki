@@ -110,6 +110,79 @@ You can easily attach a previously provisioned Managed Disk.
             async_update.wait()
 ```
 
+# Virtual Machine Scale Sets with Managed Disks
+
+Before Managed Disks, you needed to create a storage account manually for all the VMs you wanted inside your Scale Set, and then use the list parameter `vhd_containers` to provide all the storage account name to the Scale Set RestAPI.
+
+Now with Managed Disk, you don't have to manage any storage account at all. If you're are used to the VMSS Python SDK, your `storage_profile` can now be simply:
+
+```python
+                    'storage_profile': {
+                        'os_disk': {
+                            'create_option': 'FromImage'
+                        },
+                        'image_reference': {
+                            "publisher": "Canonical",
+                            "offer": "UbuntuServer",
+                            "sku": "16.04.0-LTS",
+                            "version": "latest"
+                        }
+                    },
+```
+
+The full sample being:
+
+```python
+            naming_infix = "PyTestInfix"
+            vmss_parameters = {
+                'location': self.region,
+                "overprovision": True,
+                "upgrade_policy": {
+                    "mode": "Manual"
+                },
+                'sku': {
+                    'name': 'Standard_A1',
+                    'tier': 'Standard',
+                    'capacity': 5
+                },
+                'virtual_machine_profile': {
+                    'storage_profile': {
+                        'image_reference': {
+                            "publisher": "Canonical",
+                            "offer": "UbuntuServer",
+                            "sku": "16.04.0-LTS",
+                            "version": "latest"
+                        }
+                    },
+                    'os_profile': {
+                        'computer_name_prefix': naming_infix,
+                        'admin_username': 'Foo12',
+                        'admin_password': 'BaR@123!!!!',
+                    },
+                    'network_profile': {
+                        'network_interface_configurations' : [{
+                            'name': naming_infix + 'nic',
+                            "primary": True,
+                            'ip_configurations': [{
+                                'name': naming_infix + 'ipconfig',
+                                'subnet': {
+                                    'id': subnet.id
+                                } 
+                            }]
+                        }]
+                    }
+                }
+            }
+
+            # Create VMSS test
+            result_create = compute_client.virtual_machine_scale_sets.create_or_update(
+                'my_resource_group',
+                'my_scale_set',
+                vmss_parameters,
+            )
+            vmss_result = result_create.result()
+```
+
 #Other Operations with Managed Disks
 
 Resizing a managed disk from the Azure CLI is easy and straightforward.

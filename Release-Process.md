@@ -7,7 +7,6 @@ This article suppose you already have your code commited in the `master` branch 
 For all packages, you need to update the versions in:
 
 ```
-/README.rst
 /doc/installation.rst
 ```
 

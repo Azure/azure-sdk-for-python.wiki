@@ -17,7 +17,7 @@ The document provides instructions and guidelines on how to generate a Python SD
 
 Example: `autorest --version=latest -i myswagger.json -g Azure.Python -ft 2`
 
-And that's it, you have Python code ready to test. Note that this generation is for testing only and should not be sent to a client or publish to PyPI.
+And that's it, you have Python code ready to test. Note that this generation is for testing only and should not be sent to a customer or publish to PyPI.
 
 # Step 2: You want a real package to release
 

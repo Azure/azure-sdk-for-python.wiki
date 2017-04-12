@@ -49,4 +49,3 @@ To call Autorest, you need the following options:
 
 Example: `autorest --version=latest -i arm-compute/compositeComputeClient.json -g Azure.Python -ft 2 -Header MICROSOFT_MIT_NO_VERSION -Namespace azure.mgmt.compute -PackageName azure-mgmt-compute -PackageVersion 0.1.0`
 
-Please note that until this issue is fixed in Autorest, you need to ask 

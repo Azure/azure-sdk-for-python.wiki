@@ -21,3 +21,30 @@ And that's it, you have Python code ready to test. Note that this generation is 
 
 # Step 2: You want a real package to release
 
+First, your Swagger needs to ab at least a PR in the [official Microsoft Swagger RestAPI repo](https://github.com/Azure/azure-rest-api-specs). This allows to determine the name of your future package.
+
+- If your root folder is prefixed by `àrm-`:
+  - Your package name will be prefixed by `azure-mgmt-`
+  - Your namespace will `azure.mgmt`
+- If not:
+  - Your package name will be prefixed by `azure-`
+  - Your namespace will `azure`
+
+Example, the `arm-compute` folder will create the package `azure-mgmt-compute` and will contain the namespace `azure.mgmt.compute`.
+
+Let's assume from now that your Swagger is in `arm-compute`
+
+To call Autorest, you need the following options:
+
+  - Required parameters: 
+
+      `-ft 2 -Header MICROSOFT_MIT_NO_VERSION -Namespace azure.mgmt.compute -PackageName azure-mgmt-compute`
+
+  - If your endpoint is ARM, 
+
+     - add `-g Azure.Python`
+ 
+  - If not:
+    
+     - add `-g Python`
+     - If your client _might_ ask authentication, add `-AddCredentials true`

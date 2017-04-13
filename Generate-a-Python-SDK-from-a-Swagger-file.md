@@ -11,6 +11,8 @@ Table of contents:
 
 If you're discovering Python for the first time, we have great intros using [Notebooks on Azure](https://notebooks.azure.com/). Click the "Show me more samples" button to see them.
 
+Once you're comfortable with Python:
+
 - You need to install Autorest: [aka.ms/autorest/install](aka.ms/autorest/install)
 - To call Autorest, you need the following options:
 

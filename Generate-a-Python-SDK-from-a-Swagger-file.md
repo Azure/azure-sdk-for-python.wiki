@@ -2,7 +2,7 @@ The document provides instructions and guidelines on how to generate a Python SD
 
 Table of contents:
 - [Step 1: Local testing](#step-1-first-client-you-want-to-test-locally)
-- [Step 2: Create an Azure package](#step-2-first-client-you-want-a-real-package-to-release
+- [Step 2: Create an Azure package](#step-2-first-client-you-want-a-real-package-to-release)
 - [Step 3: Swagger update](#step-3-i-updated-my-swagger)
 - [Step 4: ApiVersion change or Swagger re-org](#step-4-i-have-a-new-apiversion-or-my-modeler-change-compositenot-composite)
 - [Step 5: Release on PyPI](#step-5-what-about-release)

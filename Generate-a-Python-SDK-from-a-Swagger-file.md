@@ -34,12 +34,12 @@ First, your Swagger needs to be at least a PR in the [official Microsoft Swagger
 
 - If your root folder is prefixed by `arm-`:
   - Your package name will be prefixed by `azure-mgmt-`
-  - Your namespace will `azure.mgmt`
+  - Your namespace will start by `azure.mgmt`
 - If not:
   - Your package name will be prefixed by `azure-`
-  - Your namespace will `azure`
+  - Your namespace will start by `azure`
 
-Example, the `arm-compute` folder will create the package `azure-mgmt-compute` and will contain the namespace `azure.mgmt.compute`.
+Example, the `arm-compute` folder will create the package `azure-mgmt-compute` and will use the namespace `azure.mgmt.compute`.
 
 Let's assume from now that your Swagger is in `arm-compute`
 

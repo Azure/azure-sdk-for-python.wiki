@@ -1,4 +1,4 @@
-The document provides instructions and guidelines on how to generate a Python SDK from a Swagger file. 
+This document provides instructions and guidelines on how to generate a Python SDK from a Swagger file. 
 
 Table of contents:
 - [Step 1: Local testing](#step-1-first-client-you-want-to-test-locally)
@@ -9,7 +9,7 @@ Table of contents:
 
 # Step 1: First client, you want to test locally
 
-If you're discovering Python, we have great intros using [Notebooks on Azure](https://notebooks.azure.com/). Click the "Show me more samples" button to see them.
+If you're discovering Python for the first time, we have great intros using [Notebooks on Azure](https://notebooks.azure.com/). Click the "Show me more samples" button to see them.
 
 - You need to install Autorest: [aka.ms/autorest/install](aka.ms/autorest/install)
 - To call Autorest, you need the following options:
@@ -24,24 +24,24 @@ If you're discovering Python, we have great intros using [Notebooks on Azure](ht
 
 Example: `autorest --version=latest -i myswagger.json -g Azure.Python -ft 2`
 
-And that's it, you have Python code ready to test. Note that this generation is for testing only and should not be sent to a customer or published to PyPI.
+And that's it! You should now have Python code ready to test. Note that this generation is for testing only and should not be sent to a customer or published to PyPI.
 
 # Step 2: First client, you want an Azure package to release
 
 ## Generate a package
 
-First, your Swagger needs to be at least a PR in the [official Microsoft Swagger RestAPI repo](https://github.com/Azure/azure-rest-api-specs). This allows to determine the name of your future package.
+First, your Swagger needs to at least be a PR in the [official Microsoft Swagger RestAPI repo](https://github.com/Azure/azure-rest-api-specs). This allows you to determine the name of your future package.
 
 - If your root folder is prefixed by `arm-`:
-  - Your package name will be prefixed by `azure-mgmt-`
-  - Your namespace will start by `azure.mgmt`
+  - Your package name will be prefixed with `azure-mgmt-`
+  - Your namespace will start with `azure.mgmt`
 - If not:
-  - Your package name will be prefixed by `azure-`
-  - Your namespace will start by `azure`
+  - Your package name will be prefixed with `azure-`
+  - Your namespace will start with `azure`
 
-Example, the `arm-compute` folder will create the package `azure-mgmt-compute` and will use the namespace `azure.mgmt.compute`.
+For example, the `arm-compute` folder will create the package `azure-mgmt-compute` and will use the namespace `azure.mgmt.compute`.
 
-Let's assume from now that your Swagger is in `arm-compute`
+Let's assume for now that your Swagger is in `arm-compute`
 
 To call Autorest, you need the following options:
 
@@ -79,19 +79,19 @@ A typical new entry looks like this:
 ```
 This will be used by the CI to update your package automatically in the future.
 
-You're also encouraged to create tests for your package in the PR. We made a [contribute to the tests tutorial](https://github.com/Azure/azure-sdk-for-python/wiki/Contributing-to-the-tests).
+You're also encouraged to create tests for your package in the PR. We made a ["contribute to the tests" tutorial](https://github.com/Azure/azure-sdk-for-python/wiki/Contributing-to-the-tests).
 
 # Step 3: I updated my Swagger
 
-When you have a PR _merged_ on https://github.com/Azure/azure-rest-api-specs, if your configuration file is up to date, then a PR will be automatically created here. The link will appear in your Swagger PR. You can review the Python PR and comment it if necessary (even just a _LGTM_).
+When you have a PR _merged_ on https://github.com/Azure/azure-rest-api-specs, if your configuration file is up to date, then a PR will be automatically created here. The link will appear in your Swagger PR. You can review the Python PR and comment on it if necessary (even just a _LGTM_).
 
 # Step 4: I have a new ApiVersion, or my Modeler change (Composite/not-composite)
 
 Open a PR here with the update in the configuration file for your project.
 
-- If your Swagger PR is not merged yet, that's it: your package will be updated when the Swagger PR will be merged.
-- If your Swagger PR is already merged, there is no automatic way to regenerate your package. You can regenerate manually yourself and PR the change, or you can simulate the CI generation ([there is a process for that](https://github.com/Azure/azure-sdk-for-python/wiki/SDK-generation-using-CI)) or simply ask me @lmazuel to do it.
+- If your Swagger PR is not merged yet, that's it: your package will be updated when the Swagger PR is merged.
+- If your Swagger PR is already merged, there is no automatic way to regenerate your package. You can regenerate manually yourself and create a PR for the change, or you can simulate the CI generation ([there is a process for that](https://github.com/Azure/azure-sdk-for-python/wiki/SDK-generation-using-CI)) or simply ask me @lmazuel to do it.
 
 # Step 5: What about release?
 
-To insure all packages are released correctly and meets the quality we expect (for instance, there is some tricky configuration on how to build the package to improve the performance on the client machine), only us in the Python team can release on PyPI for now.
+To insure all packages are released correctly and meets the quality we expect (for instance, there is some tricky configuration details on how to build the package to improve the performance on the client machine), only us in the Python team can release on PyPI for now.

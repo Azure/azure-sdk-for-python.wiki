@@ -1,5 +1,12 @@
 The document provides instructions and guidelines on how to generate a Python SDK from a Swagger file. 
 
+Table of contents:
+- [Step 1: Local testing](#step-1-first-client-you-want-to-test-locally)
+- [Step 2: Create an Azure package](#step-2-first-client-you-want-a-real-package-to-release
+- [Step 3: Swagger update](#step-3-i-updated-my-swagger)
+- [Step 4: ApiVersion change or Swagger re-org](#step-4-i-have-a-new-apiversion-or-my-modeler-change-compositenot-composite)
+- [Step 5: Release on PyPI](#step-5-what-about-release)
+
 # Step 1: First client, you want to test locally
 
 If you're discovering Python, we have great intros using [Notebooks on Azure](https://notebooks.azure.com/#sample-redirect).
@@ -19,7 +26,7 @@ Example: `autorest --version=latest -i myswagger.json -g Azure.Python -ft 2`
 
 And that's it, you have Python code ready to test. Note that this generation is for testing only and should not be sent to a customer or published to PyPI.
 
-# Step 2: First client, you want a real package to release
+# Step 2: First client, you want an Azure package to release
 
 ## Generate a package
 

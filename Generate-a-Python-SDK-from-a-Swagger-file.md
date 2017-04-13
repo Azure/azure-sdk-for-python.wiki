@@ -7,7 +7,7 @@ Table of contents:
 - [Step 4: ApiVersion change or Swagger re-org](#step-4-i-have-a-new-apiversion-or-my-modeler-change-compositenot-composite)
 - [Step 5: Release on PyPI](#step-5-what-about-release)
 
-# Step 1: First client, you want to test locally
+# Step 1: Generating your first client for local testing
 
 If you're discovering Python for the first time, we have great intros using [Notebooks on Azure](https://notebooks.azure.com/). Click the "Show me more samples" button to see them.
 
@@ -26,7 +26,7 @@ Example: `autorest --version=latest -i myswagger.json -g Azure.Python -ft 2`
 
 And that's it! You should now have Python code ready to test. Note that this generation is for testing only and should not be sent to a customer or published to PyPI.
 
-# Step 2: First client, you want an Azure package to release
+# Step 2: Generating your first client that you want to release
 
 ## Generate a package
 
@@ -81,17 +81,17 @@ This will be used by the CI to update your package automatically in the future.
 
 You're also encouraged to create tests for your package in the PR. We made a ["contribute to the tests" tutorial](https://github.com/Azure/azure-sdk-for-python/wiki/Contributing-to-the-tests).
 
-# Step 3: I updated my Swagger
+# Step 3: Updating your Swagger
 
 When you have a PR _merged_ on https://github.com/Azure/azure-rest-api-specs, if your configuration file is up to date, then a PR will be automatically created here. The link will appear in your Swagger PR. You can review the Python PR and comment on it if necessary (even just a _LGTM_).
 
-# Step 4: I have a new ApiVersion, or my Modeler change (Composite/not-composite)
+# Step 4: Updating with new ApiVersion or Modeler change (Composite/not-composite)
 
 Open a PR here with the update in the configuration file for your project.
 
 - If your Swagger PR is not merged yet, that's it: your package will be updated when the Swagger PR is merged.
 - If your Swagger PR is already merged, there is no automatic way to regenerate your package. You can regenerate manually yourself and create a PR for the change, or you can simulate the CI generation ([there is a process for that](https://github.com/Azure/azure-sdk-for-python/wiki/SDK-generation-using-CI)) or simply ask me @lmazuel to do it.
 
-# Step 5: What about release?
+# Step 5: Releasing to PyPI
 
 To insure all packages are released correctly and meets the quality we expect (for instance, there is some tricky configuration details on how to build the package to improve the performance on the client machine), only us in the Python team can release on PyPI for now.

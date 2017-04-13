@@ -89,7 +89,7 @@ When you have a PR _merged_ on https://github.com/Azure/azure-rest-api-specs, if
 
 Open a PR here with the update in the configuration file for your project.
 
-- If your Swagger PR is not merged yet, that's it: your package will be updated
+- If your Swagger PR is not merged yet, that's it: your package will be updated when the Swagger PR will be merged.
 - If your Swagger is already merged, there is no automatic way to regenerate your package. You can regenerate manually yourself and PR the change, or you can simulate the CI ([there is a process for that](https://github.com/Azure/azure-sdk-for-python/wiki/SDK-generation-using-CI)) or simply ask me @lmazuel to do it.
 
 # Step 5: What about release?

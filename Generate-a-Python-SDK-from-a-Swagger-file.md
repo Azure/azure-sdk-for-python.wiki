@@ -30,7 +30,7 @@ And that's it, you have Python code ready to test. Note that this generation is 
 
 ## Generate a package
 
-First, your Swagger needs to ab at least a PR in the [official Microsoft Swagger RestAPI repo](https://github.com/Azure/azure-rest-api-specs). This allows to determine the name of your future package.
+First, your Swagger needs to be at least a PR in the [official Microsoft Swagger RestAPI repo](https://github.com/Azure/azure-rest-api-specs). This allows to determine the name of your future package.
 
 - If your root folder is prefixed by `arm-`:
   - Your package name will be prefixed by `azure-mgmt-`

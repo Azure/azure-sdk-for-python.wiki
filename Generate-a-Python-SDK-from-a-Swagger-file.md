@@ -9,7 +9,7 @@ Table of contents:
 
 # Step 1: First client, you want to test locally
 
-If you're discovering Python, we have great intros using [Notebooks on Azure](https://notebooks.azure.com/#sample-redirect).
+If you're discovering Python, we have great intros using [Notebooks on Azure](https://notebooks.azure.com/). Click the "Show me more samples" button to see them.
 
 - You need to install Autorest: [aka.ms/autorest/install](aka.ms/autorest/install)
 - To call Autorest, you need the following options:

@@ -24,9 +24,18 @@ Once you're comfortable with Python:
 
   - If your input is a Composite file, add `-Modeler CompositeSwagger`
 
-Example: `autorest --version=latest -i myswagger.json -g Azure.Python -ft 2`
-
 And that's it! You should now have Python code ready to test. Note that this generation is for testing only and should not be sent to a customer or published to PyPI.
+
+## Example
+
+ARM management Swagger (not composite):
+`autorest --version=latest -g Azure.Python -ft 2 -i myswagger.json`
+
+ARM management Swagger composite:
+`autorest --version=latest -g Azure.Python -ft 2 -Modeler CompositeSwagger -i myswagger.json`
+
+Not-ARM Swagger:
+`autorest --version=latest -g Python -ft 2 -AddCredentials true -i myswagger.json`
 
 # Step 2: Generating your first client that you want to release
 
@@ -58,7 +67,16 @@ To call Autorest, you need the following options:
 
   - About the modeler, if your file is Composite file, add `-Modeler CompositeSwagger`
 
-Example: `autorest --version=latest -i arm-compute/compositeComputeClient.json -g Azure.Python -ft 2 -Header MICROSOFT_MIT_NO_VERSION -Namespace azure.mgmt.compute -PackageName azure-mgmt-compute -PackageVersion 0.1.0 -Modeler CompositeSwagger`
+## Example
+
+ARM Swagger:
+
+`autorest --version=latest -g Azure.Python -ft 2 -Header MICROSOFT_MIT_NO_VERSION -Namespace azure.mgmt.storage -PackageName azure-mgmt-storage -PackageVersion 0.1.0 -i arm-storage/2016-12-01/swagger/storage.json`
+
+ARM composite Swagger:
+
+`autorest --version=latest -g Azure.Python -ft 2 -Header MICROSOFT_MIT_NO_VERSION -Namespace azure.mgmt.compute -PackageName azure-mgmt-compute -PackageVersion 0.1.0 -Modeler CompositeSwagger -i arm-compute/compositeComputeClient.json `
+
 
 ## Create a PR on the repo
 
@@ -74,6 +92,7 @@ A typical new entry looks like this:
       "swagger": "arm-logic/2016-06-01/swagger/logic.json",
       "autorest_options": {
         "Namespace": "azure.mgmt.logic",
+        "PackageName": "azure-mgmt-logic"
         "PackageVersion": "2.0.0"
       },
       "output_dir": "azure-mgmt-logic/azure/mgmt/logic"

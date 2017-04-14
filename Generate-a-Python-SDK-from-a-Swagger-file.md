@@ -3,8 +3,8 @@ This document provides instructions and guidelines on how to generate a Python S
 Table of contents:
 - [Step 1: Local testing](#step-1-generating-your-first-client-for-local-testing)
 - [Step 2: Create an Azure package](#step-2-generating-your-first-client-that-you-want-to-release)
-- [Step 3: Update](#step-3-i-updated-my-swagger)
-- [Step 4: Release on PyPI](#step-5-what-about-release)
+- [Step 3: Update](#step-3-updating-your-package)
+- [Step 4: Release on PyPI](#step-4-releasing-to-pypi)
 
 # Step 1: Generating your first client for local testing
 

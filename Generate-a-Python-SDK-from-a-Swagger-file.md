@@ -91,7 +91,7 @@ A typical new entry looks like this:
       "swagger": "arm-logic/2016-06-01/swagger/logic.json",
       "autorest_options": {
         "Namespace": "azure.mgmt.logic",
-        "PackageName": "azure-mgmt-logic"
+        "PackageName": "azure-mgmt-logic",
         "PackageVersion": "2.0.0"
       },
       "output_dir": "azure-mgmt-logic/azure/mgmt/logic"

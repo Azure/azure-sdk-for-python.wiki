@@ -12,7 +12,7 @@ If you're discovering Python for the first time, we have great intros using [Not
 
 Once you're comfortable with Python:
 
-- You need to install Autorest: [aka.ms/autorest/install](http://aka.ms/autorest/install)
+- You need to install Autorest: [aka.ms/autorest/install](http://aka.ms/autorest/install). **Minimal Autorest version is "1.0.1-20170416-2300-nightly".**
 - To call Autorest, you need the following options:
 
   - Required parameter: `-ft 2`

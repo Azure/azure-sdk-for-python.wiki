@@ -76,6 +76,12 @@ ARM composite Swagger:
 
 `autorest --version=latest -g Azure.Python -ft 2 -Header MICROSOFT_MIT_NO_VERSION -Namespace azure.mgmt.compute -PackageName azure-mgmt-compute -PackageVersion 0.1.0 -Modeler CompositeSwagger -i arm-compute/compositeComputeClient.json `
 
+## Testing 
+
+We recommend you to test your package. We made a tutorial to help you with this process:
+https://github.com/Azure/azure-sdk-for-python/wiki/Contributing-to-the-tests
+
+Note this is not mandatory, but testing is important, and Autorest has regularly issues that can only be seen in one specific client in one specific context (so code generation does not protect you from bugs) 
 
 ## Create a PR on the repo
 

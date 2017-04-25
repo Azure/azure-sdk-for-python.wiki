@@ -97,13 +97,14 @@ A typical new entry looks like this:
       "swagger": "arm-logic/2016-06-01/swagger/logic.json",
       "autorest_options": {
         "Namespace": "azure.mgmt.logic",
-        "PackageName": "azure-mgmt-logic",
         "PackageVersion": "2.0.0"
       },
       "output_dir": "azure-mgmt-logic/azure/mgmt/logic"
     },
 ```
 This will be used by the CI to update your package automatically in the future.
+
+Don't use PackageName in the configuration file, since this option is intended on package creation, not update.
 
 Note that the "setup.py" files will be replaced by more optimized files using a [CookieCutter](https://github.com/audreyr/cookiecutter) template published [here](https://github.com/Azure/cookiecutter-azuresdk-pypackage/).
 

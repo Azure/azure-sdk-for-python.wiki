@@ -12,7 +12,7 @@ If you're discovering Python for the first time, we have great intros using [Not
 
 Once you're comfortable with Python:
 
-- You need to install Autorest: [aka.ms/autorest/install](http://aka.ms/autorest/install). **Minimal Autorest version is "1.0.1-20170416-2300-nightly".**
+- You need to install Autorest: [aka.ms/autorest/install](http://aka.ms/autorest/install). **Minimal Autorest version is "1.0.1-20170501-2300-nightly".**
 - To call Autorest, you need the following options:
 
   - Required parameter: `-ft 2`
@@ -122,5 +122,9 @@ Open a PR here with the update in the configuration file for your project.
 - If your Swagger PR is already merged, there is no automatic way to regenerate your package. You can regenerate manually yourself and create a PR for the change, or you can simulate the CI generation ([there is a process for that](https://github.com/Azure/azure-sdk-for-python/wiki/SDK-generation-using-CI)) or simply ask me @lmazuel to do it.
 
 # Step 4: Releasing to PyPI
+
+We have no private server to mock PyPI for testing. However, Python is able to install a package "like it was in PyPI" from Github with the following command (example here for `azure-mgmt-consumption`)
+
+    pip install "git+https://github.com/Azure/azure-sdk-for-python#subdirectory=azure-mgmt-consumption&egg=azure-mgmt-consumption"
 
 To insure all packages are released correctly and meets the quality we expect (for instance, there is some tricky configuration details on how to build the package to improve the performance on the client machine), only us in the Python team can release on PyPI for now.

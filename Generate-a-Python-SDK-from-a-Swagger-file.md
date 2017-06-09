@@ -166,9 +166,9 @@ You must update in your PR the [package_service_mapping.json](https://github.com
 
 When you have a PR _merged_ on https://github.com/Azure/azure-rest-api-specs, if your configuration file is up to date, then a PR will be automatically created here. The link will appear in your Swagger PR. You can review the Python PR and comment on it if necessary (even just a _LGTM_).
 
-## New ApiVersion or Modeler change (Composite/not-composite)
+## New ApiVersion or not using MD file
 
-Open a PR here with the update in the configuration file for your project.
+Open a PR here with the correct updates of the configuration file.
 
 - If your Swagger PR is not merged yet, that's it: your package will be updated when the Swagger PR is merged.
 - If your Swagger PR is already merged, there is no automatic way to regenerate your package. You can regenerate manually yourself and create a PR for the change, or you can simulate the CI generation ([there is a process for that](https://github.com/Azure/azure-sdk-for-python/wiki/SDK-generation-using-CI)) or simply ask me @lmazuel to do it.

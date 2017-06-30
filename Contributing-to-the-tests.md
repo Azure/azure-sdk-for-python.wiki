@@ -186,9 +186,9 @@ Then make the following changes:
 
 To configure the tests to run in live mode, you have two options:
 
-*   Set the environment variable `AZURE_TEST_RUN_LIVE`.
-    Any value for this variable will cause the tests to run in live mode,
-    so if you want to go back to playback mode you must unset it entirely.
+*   Set the environment variable `AZURE_TEST_RUN_LIVE` to "true" or "yes".
+    If you want to go back to playback mode you can either unset it entirely
+    or set it to "false" or "no".
 *   Create a `testsettings_local.cfg` file in the same directory as
     `mgmt_settings_real.py`. It should look like the following:
     ```

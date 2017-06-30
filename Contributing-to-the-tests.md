@@ -422,6 +422,10 @@ Notes:
     Then, because `StorageAccountPreparer` needs a resource group,
     we need to let it know about the modified parameter name.
     We do so with the `resource_group_parameter_name` argument.
+    Finally, we pass a `name_prefix` to `StorageAccountPreparer`.
+    The names it generates by default include the fully qualified test name,
+    and so tend to be longer than is allowed for storage accounts.
+    You'll probably always need to use `name_prefix` with `StorageAccountPreparer`.
 3.  We want to ensure that the group retrieved by `get_properties`
     has a `kind` of `BlobStorage`.
     We create a `FakeStorageAccount` object with that attribute

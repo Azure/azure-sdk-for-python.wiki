@@ -432,13 +432,9 @@ Notes:
     and pass it to `StorageAccountPreparer`,
     and also pass the `kind` keyword argument to `StorageAccountPreparer`
     so that it will be passed through when a storage account is prepared for real.
-4.  We don't need the `location` of the resource group,
-    so we omit it from the parameter list.
-    The preparer will not attempt to pass it to the test method
-    if the corresponding parameter is absent.
-5.  Similarly to how a resource group parameter is added by `ResourceGroupPreparer`,
+4.  Similarly to how a resource group parameter is added by `ResourceGroupPreparer`,
     `StorageAccountPreparer` passes the model object for the created storage account
     as the `storage_account` parameter, and that parameter's name can be customized.
     `StorageAccountPreparer` also creates an account access key
-    and passes it into the test method through a parameter named
+    and passes it into the test method through a parameter whose name is formed
     by appending `_key` to the name of the parameter for the account itself.

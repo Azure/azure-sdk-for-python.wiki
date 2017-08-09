@@ -60,40 +60,28 @@ to choose which tests to run.
     git clone https://github.com/Azure/azure-sdk-for-python.git
     ```
 
-4.  Install the dependencies using pip.
+4.  Setup your env (installing dependencies, etc.)
 
     ```
     cd azure-sdk-for-python
-    pip install -r requirements.txt
-    pip install nose # Test launcher
+    python scripts/dev_setup.py
     ```
 
 ## Running the tests
 
-Azure SDK tests use the [nose](https://pypi.python.org/pypi/nose/) test runner.
-We built a nose alias script to simplify the launch of the tests.
-To run all the tests, you can use a wildcard as follows:
+Azure SDK tests use [pytest](https://docs.pytest.org/en/latest/) test runner.
+To run all the tests, you can use the following command:
 
 ```Shell
-python ./azure_nosetests.py */tests
+pytest
 ```
 
-`azure_nosetests.py` can be used as if it were an alias to the `nosetests` executable,
-but it also adds all the azure packages to `sys.path`
-to ensure that the tests can access them.
-
-You can provide directories or individual files as positional arguemnts
+You can provide directories or individual files as positional arguments
 to specify particular tests to run
 rather than running the entire test suite. For example:
 ```Shell
-python ./azure_nosetests.py azure-mgmt/tests/test_mgmt_apps.py
+pytest azure-mgmt/tests/test_mgmt_apps.py
 ```
-
-There should be a `setup.cfg` at the root of the repo to set
-the [nose parameters](http://nose.readthedocs.io/en/latest/api/commands.html),
-if you need to do so.
-But don't commit any changes to that file
-unless you have a very good reason!
 
 By default, tests run in playback mode,
 using recordings of HTTP interactions to simulate

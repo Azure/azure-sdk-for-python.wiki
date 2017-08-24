@@ -7,6 +7,20 @@ There is currently 5 multi-api packages:
 - azure-mgmt-network
 - azure-mgmt-containerregistry
 
+# How to regenerate the global Python client
+
+These packages all have a global Python client that manages the api-version:
+
+- azure.mgmt.compute.ComputeManagementClient
+- azure.mgmt.storage.StorageManagementClient
+- azure.mgmt.network.NetworkManagementClient
+- azure.mgmt.containerregistry.ContainerRegistryManagementClient
+- azure.mgmt.resource.
+- azure.mgmt.resource.
+- azure.mgmt.resource.
+- azure.mgmt.resource.
+- azure.mgmt.resource.
+
 # What is if there is an update in an already packaged version?
 
 - Generate the new code in the correct folder according to the API version

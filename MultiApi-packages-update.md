@@ -39,13 +39,13 @@ Respectively in order, the commands to generate the content:
 
 # What is if there is an update in an already packaged version?
 
-- Generate the new code in the correct folder according to the API version
+- Generate the new code in the correct folder according to the API version ([here](https://github.com/Azure/azure-sdk-for-python/wiki/Generate-a-Python-SDK-from-a-Swagger-file))
 - regenerate the global Python client
 
 # What is if there is a new api-version?
 
 - Copy on of the folder to the new name (i.e. copy v2017_06_01 to v2017_08_10).
-- Generate the new code in the newly created folder
+- Generate the new code in the newly created folder ([here](https://github.com/Azure/azure-sdk-for-python/wiki/Generate-a-Python-SDK-from-a-Swagger-file))
 - regenerate the global Python client
 
 # How to change the default api-version loaded?

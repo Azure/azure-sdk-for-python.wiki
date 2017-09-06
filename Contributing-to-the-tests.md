@@ -80,7 +80,7 @@ You can provide directories or individual files as positional arguments
 to specify particular tests to run
 rather than running the entire test suite. For example:
 ```Shell
-pytest azure-mgmt/tests/test_mgmt_apps.py
+pytest azure-mgmt-storage/tests/test_mgmt_storage.py
 ```
 
 By default, tests run in playback mode,

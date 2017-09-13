@@ -54,7 +54,7 @@ To call Autorest, you need the following options:
 
   - Required parameters: 
 
-      `--payload-flattening-threshold=2 --licence-header=MICROSOFT_MIT_NO_VERSION --namespace=azure.mgmt.compute --package-name=azure-mgmt-compute --package-version=0.1.0`
+      `--payload-flattening-threshold=2 --license-header=MICROSOFT_MIT_NO_VERSION --namespace=azure.mgmt.compute --package-name=azure-mgmt-compute --package-version=0.1.0`
 
   - About the generator:
   
@@ -65,7 +65,7 @@ To call Autorest, you need the following options:
 
 ARM Swagger:
 
-`autorest --version=latest --python --azure-arm=true --payload-flattening-threshold=2 --licence-header=MICROSOFT_MIT_NO_VERSION --namespace=azure.mgmt.storage --package-name=azure-mgmt-storage --package-version=0.1.0 --input-file=arm-storage/2016-12-01/swagger/storage.json`
+`autorest --version=latest --python --azure-arm=true --payload-flattening-threshold=2 --license-header=MICROSOFT_MIT_NO_VERSION --namespace=azure.mgmt.storage --package-name=azure-mgmt-storage --package-version=0.1.0 --input-file=arm-storage/2016-12-01/swagger/storage.json`
 
 ## Testing 
 

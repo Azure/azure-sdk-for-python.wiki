@@ -97,7 +97,7 @@ You can easily attach a previously provisioned Managed Disk.
             vm.storage_profile.data_disks.append({
                 'lun': 12, # You choose the value, depending of what is available for you
                 'name': managed_disk.name,
-                'create_option': DiskCreateOptionType.attach,
+                'create_option': DiskCreateOptionTypes.attach,
                 'managed_disk': {
                     'id': managed_disk.id
                 }

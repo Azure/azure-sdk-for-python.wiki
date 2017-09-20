@@ -80,13 +80,19 @@ You can create a PR on this repo with your package. If you called Autorest with 
 
 Example: if your package name is `azure-mgmt-logic`, Autorest will generate a `azure-mgmt-logic` folder in a way that `azure-mgmt-logic/setup.py` exists.
 
+You must update this file using a [CookieCutter](https://github.com/audreyr/cookiecutter) template published [here](https://github.com/Azure/cookiecutter-azuresdk-pypackage/). Command is (from the root of the repo):
+
+    cookiecutter.exe -f gh:Azure/cookiecutter-azuresdk-pypackage
+
+You will be told three questions. Question 1 must be the name of your package (i.e. `azure-mgmt-logic`), question 2 should be left at the default value, question 3 must be the "pretty name" of your package (i.e. Logic Management).
+
 In your PR, you need to update the configuration file called `swagger_to_sdk_config.json` as well.
 
 A typical new entry looks like this:
 ```json
    "logic": {
+      "markdown": "specification/logic/resource-manager/readme.md",
       "autorest_options": {
-        "input-file": "arm-logic/2016-06-01/swagger/logic.json",
         "namespace": "azure.mgmt.logic",
         "package-version": "2.0.0"
       },
@@ -95,83 +101,23 @@ A typical new entry looks like this:
     },
 ```
 
-Note that if you use the [new MD configuration file of Autorest](https://github.com/Azure/autorest/blob/master/docs/user/literate-file-formats/configuration.md), your configuration can be simplified to (see next section for the meaning of "generated_relative_base_directory"):
-```json
-   "logic": {
-      "markdown": "arm-logic/readme.md",
-      "output_dir": "azure-mgmt-logic/azure/mgmt/logic",
-      "build_dir": "azure-mgmt-logic",
-      "generated_relative_base_directory": "Generated/Python/azure/mgmt/logic",
-    },
-```
-
-The MD should have at least this structure:
-```md
-    ## Inputs
-
-    ``` yaml 
-    input-file:
-      - ./2016-12-01/swagger/backupManagement.json
-      - ./2016-08-10/swagger/operations.json
-    azure-arm: true
-    ```
-
-    ## Code Generation
-
-    ### C#
-
-    ```yaml $(csharp)
-    csharp:
-      namespace: Microsoft.Azure.Management.RecoveryServices.Backup
-      output-folder: $(output-folder)Generated/CSharp
-    ```
-
-    ### Python
-
-    ```yaml $(python)
-    python:
-      namespace: azure.mgmt.recoveryservicesbackup
-      package-version: 0.1.0
-      output-folder: $(output-folder)Generated/Python
-      payload-flattening-threshold: 2
-      license-header: MICROSOFT_MIT_NO_VERSION
-    ```
-
-    ```yaml $(python) && $(create)
-    python:
-      package-name: azure-mgmt-recoveryservicesbackup
-    ```
-```
-
-Important points:
-- prefix all "output-folder" in language section by `$(output-folder)` to allow the CI to customize the path, and configure "generated_relative_base_directory" accordingly.
-- Separate "package-name" in a different since this parameter should be used only creation of package (not update).
-
 This will be used by the CI to update your package automatically in the future.
-
-Note that the "setup.py" files will be replaced by more optimized files using a [CookieCutter](https://github.com/audreyr/cookiecutter) template published [here](https://github.com/Azure/cookiecutter-azuresdk-pypackage/).
 
 You must update in your PR the [package_service_mapping.json](https://github.com/Azure/azure-sdk-for-python/blob/master/package_service_mapping.json) to allow your documentation to be on docs.microsoft.com:
 
 ```json
 	"azure-mgmt-containerregistry": {
 		"service_name": "Container Registry",
-		"category ": "Management"
+		"category ": "Management",
+                "namespaces": [
+                    "azure.mgmt.containerregistry"
+                ]
 	},
 ```
 
 # Step 3: Updating your package
 
-## You changed the Swagger already used
-
 When you have a PR _merged_ on https://github.com/Azure/azure-rest-api-specs, if your configuration file is up to date, then a PR will be automatically created here. The link will appear in your Swagger PR. You can review the Python PR and comment on it if necessary (even just a _LGTM_).
-
-## New ApiVersion or not using MD file
-
-Open a PR here with the correct updates of the configuration file.
-
-- If your Swagger PR is not merged yet, that's it: your package will be updated when the Swagger PR is merged.
-- If your Swagger PR is already merged, there is no automatic way to regenerate your package. You can regenerate manually yourself and create a PR for the change, or you can simulate the CI generation ([there is a process for that](https://github.com/Azure/azure-sdk-for-python/wiki/SDK-generation-using-CI)) or simply ask me @lmazuel to do it.
 
 # Step 4: Releasing to PyPI
 

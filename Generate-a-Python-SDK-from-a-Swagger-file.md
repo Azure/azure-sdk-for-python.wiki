@@ -39,16 +39,16 @@ Not-ARM Swagger:
 
 First, your Swagger needs to at least be a PR in the [official Microsoft Swagger RestAPI repo](https://github.com/Azure/azure-rest-api-specs). This allows you to determine the name of your future package.
 
-- If your root folder is prefixed by `arm-`:
-  - Your package name will be prefixed with `azure-mgmt-`
-  - Your namespace will start with `azure.mgmt`
-- If not:
-  - Your package name will be prefixed with `azure-`
-  - Your namespace will start with `azure`
+- If your folder looks like `specifications/myservice/resource-manager`
+  - Your package name will be `azure-mgmt-myservice`
+  - Your namespace will be with `azure.mgmt.myservice`
+- If your folder looks like `specifications/myservice/data-plane`
+  - Your package name will be `azure-myservice`
+  - Your namespace will be with `azure.myservice`
 
-For example, the `arm-compute` folder will create the package `azure-mgmt-compute` and will use the namespace `azure.mgmt.compute`.
+For example, the `specification/compute/resource-manager` folder will create the package `azure-mgmt-compute` and will use the namespace `azure.mgmt.compute`.
 
-Let's assume for now that your Swagger is in `arm-compute`
+Let's assume for now that your Swagger is in `specification/compute/resource-manager`
 
 To call Autorest, you need the following options:
 
@@ -63,9 +63,13 @@ To call Autorest, you need the following options:
 
 ## Example
 
-ARM Swagger:
+ARM Swagger with MD (preferred syntax):
 
-`autorest --version=latest --python --azure-arm=true --payload-flattening-threshold=2 --license-header=MICROSOFT_MIT_NO_VERSION --namespace=azure.mgmt.storage --package-name=azure-mgmt-storage --package-version=0.1.0 --input-file=arm-storage/2016-12-01/swagger/storage.json`
+`autorest --version=latest specifications/storage/resource-manager/readme.md --python --azure-arm=true --payload-flattening-threshold=2 --license-header=MICROSOFT_MIT_NO_VERSION --namespace=azure.mgmt.storage --package-name=azure-mgmt-storage --package-version=0.1.0 `
+
+ARM Swagger without MD (if you have an excellent reason):
+
+`autorest --version=latest --python --azure-arm=true --payload-flattening-threshold=2 --license-header=MICROSOFT_MIT_NO_VERSION --namespace=azure.mgmt.storage --package-name=azure-mgmt-storage --package-version=0.1.0 --input-file=specifications/storage/resource-manager/Microsoft.Storage/2016-12-01/storage.json`
 
 ## Testing 
 
@@ -100,6 +104,8 @@ A typical new entry looks like this:
       "build_dir": "azure-mgmt-logic"
     },
 ```
+
+Do NOT add "package-name" in "autorest_options".
 
 This will be used by the CI to update your package automatically in the future.
 

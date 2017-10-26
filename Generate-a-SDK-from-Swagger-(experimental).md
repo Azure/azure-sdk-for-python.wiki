@@ -8,7 +8,7 @@ If you're discovering Python for the first time, we have great intros using [Not
 
 - You need to install Autorest: [aka.ms/autorest/install](http://aka.ms/autorest/install). **Minimal Autorest version is "2.0".** Please refer to the [Autorest CLI doc](https://github.com/Azure/autorest/blob/master/docs/user/cli.md) for details about parameters.
 
-- Git the SDK repo or you own fork, open a CMD/Powershell/Bash window on that folder
+- Git clone the SDK repo or you own fork, open a CMD/Powershell/Bash window on that folder.
 - `py -3.6 -m venv env3.6` # If this step fails, you probably don't have Python 3.6 installed.
 - `source env3.6/bin/activate` # Bash only
 - `.\env3.6\scripts\activate` # Powershell only

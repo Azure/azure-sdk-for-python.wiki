@@ -16,6 +16,11 @@ If you're discovering Python for the first time, we have great intros using [Not
 
 You invite should be prefixed by "(env3.6)"
 
+- `pip install -r ./scripts/packaging_requirements.txt`
+- `pip install git+https://github.com/lmazuel/swagger-to-sdk`
+
+# Step 2: Generate your SDK
+
 - `python ./scripts/build_sdk.py path_to_the_readme.md`
 
 Examples:

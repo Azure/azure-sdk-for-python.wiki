@@ -14,7 +14,7 @@ If you're discovering Python for the first time, we have great intros using [Not
 - `.\env3.6\scripts\activate` # Powershell only
 - `.\env3.6\scripts\activate.bat` # CMD only
 
-You invite should be prefixed by "(env3.6)"
+Your invite should be prefixed by "(env3.6)"
 
 - `pip install -r ./scripts/packaging_requirements.txt`
 - `pip install git+https://github.com/lmazuel/swagger-to-sdk`

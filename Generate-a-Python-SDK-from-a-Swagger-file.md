@@ -12,7 +12,7 @@ If you're discovering Python for the first time, we have great intros using [Not
 
 Once you're comfortable with Python:
 
-- You need to install Autorest: [aka.ms/autorest/install](http://aka.ms/autorest/install). **Minimal Autorest version is "1.2.1".** Please refer to the [Autorest CLI doc](https://github.com/Azure/autorest/blob/master/docs/user/cli.md) for details about parameters.
+- You need to install Autorest: [aka.ms/autorest/install](http://aka.ms/autorest/install). **Minimal Autorest version is "2.0".** Please refer to the [Autorest CLI doc](https://github.com/Azure/autorest/blob/master/docs/user/cli.md) for details about parameters.
 - To call Autorest, you need the following options:
 
   - Required parameter: `--payload-flattening-threshold=2`

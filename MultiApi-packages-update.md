@@ -22,8 +22,6 @@ These packages all have a global Python client that manages the api-version:
 - azure.mgmt.resource.SubscriptionClient
 - azure.mgmt.resource.ManagementLinkClient
 
-There is a script that generates **the last part of the file**. Meaning you still have to get the stdout and put it manually in the file, to replace the last part of the file.
-
 Respectively in order, the commands to generate the content:
 
 - python .\scripts\multiapi_init_gen.py azure-mgmt-compute
@@ -51,4 +49,5 @@ Respectively in order, the commands to generate the content:
 # How to change the default api-version loaded?
 
 - Update the "models.py"  file (e.g. https://github.com/Azure/azure-sdk-for-python/blob/master/azure-mgmt-storage/azure/mgmt/storage/models.py)
-- Update the "DEFAULT_API_VERSION" contstant (e.g. https://github.com/Azure/azure-sdk-for-python/blob/master/azure-mgmt-storage/azure/mgmt/storage/__init__.py)
+- Update the "DEFAULT_API_VERSION" constant (e.g. https://github.com/Azure/azure-sdk-for-python/blob/master/azure-mgmt-storage/azure/mgmt/storage/__init__.py)
+- Update the "DEFAULT_PROFILE" constant

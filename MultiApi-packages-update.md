@@ -26,7 +26,7 @@ There is a script that generates **the last part of the file**. Meaning you stil
 
 Respectively in order, the commands to generate the content:
 
-- python .\scripts\multiapi_init_gen.py azure-mgmt-compute#compute
+- python .\scripts\multiapi_init_gen.py azure-mgmt-compute
 - python .\scripts\multiapi_init_gen.py azure-mgmt-storage
 - python .\scripts\multiapi_init_gen.py azure-mgmt-network
 - python .\scripts\multiapi_init_gen.py azure-mgmt-containerregistry

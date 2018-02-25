@@ -28,7 +28,7 @@ In this document, we will describe:
 
 This section describes how to run the SDK tests,
 by installing dependencies into a virtual environment
-and using a helper script and the [nose](https://pypi.python.org/pypi/nose/) test runner
+and using a helper script and the [pytest](https://docs.pytest.org/en/latest/) test runner
 to choose which tests to run.
 
 ## Setting up a test environment

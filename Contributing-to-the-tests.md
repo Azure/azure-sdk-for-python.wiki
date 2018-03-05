@@ -354,7 +354,7 @@ Notes:
     If there's something wrong with the resource group creation,
     there should be a dedicated test for that.
 
-### Example 3: More compliated preparer usage
+### Example 3: More complicated preparer usage
 
 ```python
 from collections import namedtuple
@@ -426,3 +426,37 @@ Notes:
     `StorageAccountPreparer` also creates an account access key
     and passes it into the test method through a parameter whose name is formed
     by appending `_key` to the name of the parameter for the account itself.
+
+### Example 4: Different endpoint than public Azure (China, Dogfood, etc.)
+
+```python
+from azure.mgmt.sql import SqlManagementClient
+from devtools_testutils import AzureMgmtTestCase, ResourceGroupPreparer
+
+_CUSTOM_ENDPOINT = "https://api-dogfood.resources.windows-int.net/"
+
+class ExampleSqlServerTestCase(AzureMgmtTestCase):
+    def setUp(self):
+        super(ExampleSqlServerTestCase, self).setUp()
+        self.client = self.create_mgmt_client(
+            SqlManagementClient,
+            base_url=_CUSTOM_ENDPOINT
+        )
+
+    @ResourceGroupPreparer(client_kwargs={'base_url'=_CUSTOM_ENDPOINT})
+    def test_create_sql_server(self, resource_group, location):
+        test_server_name = self.get_resource_name('testsqlserver')
+        server_creation = self.client.servers.create_or_update(
+            resource_group.name,
+            test_server_name,
+            {
+                'location': location,
+                'version': '12.0',
+                'administrator_login': 'mysecretname',
+                'administrator_login_password': 'HusH_Sec4et'
+            }
+        )
+        server = server_creation.result()
+        self.assertEqual(server.name, test_server_name)
+```
+

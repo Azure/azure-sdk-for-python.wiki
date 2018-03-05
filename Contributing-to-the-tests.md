@@ -443,7 +443,7 @@ class ExampleSqlServerTestCase(AzureMgmtTestCase):
             base_url=_CUSTOM_ENDPOINT
         )
 
-    @ResourceGroupPreparer(client_kwargs={'base_url'=_CUSTOM_ENDPOINT})
+    @ResourceGroupPreparer(client_kwargs={'base_url':_CUSTOM_ENDPOINT})
     def test_create_sql_server(self, resource_group, location):
         test_server_name = self.get_resource_name('testsqlserver')
         server_creation = self.client.servers.create_or_update(

@@ -253,7 +253,7 @@ class ExampleResourceGroupTestCase(AzureMgmtTestCase):
             {'location': 'westus'}
         )
         self.assertEqual(group.name, test_group_name)
-        self.client.resource_groups.delete(group.name)
+        self.client.resource_groups.delete(group.name).wait()
 ```
 
 This simple test creates a resource group and checks that its name

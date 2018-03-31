@@ -357,8 +357,6 @@ Notes:
 ### Example 3: More complicated preparer usage
 
 ```python
-from collections import namedtuple
-
 from azure.mgmt.media import MediaServicesManagementClient
 from devtools_testutils import (
     AzureMgmtTestCase, ResourceGroupPreparer, StorageAccountPreparer, FakeResource
@@ -376,7 +374,7 @@ class ExampleMediaServiceTestCase(AzureMgmtTestCase):
     @StorageAccountPreparer(playback_fake_resource=FAKE_STORAGE,
                             name_prefix='testmedia',
                             resource_group_parameter_name='group')
-    def test_create_media_service(self, group, location, storage_account, storage_account_key):
+    def test_create_media_service(self, group, location, storage_account):
         test_media_name = self.get_resource_name('pymediatest')
         media_obj = self.client.media_service.create(
             group.name,

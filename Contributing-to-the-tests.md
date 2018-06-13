@@ -149,7 +149,7 @@ credentials = ServicePrincipalCredentials(
 
 When you run tests in playback mode,
 they use a fake credentials file,
-located at `azure-sdk-testutils/devtools_testutils/mgmt_settings_fake.py`,
+located at `azure-sdk-tools/devtools_testutils/mgmt_settings_fake.py`,
 to simulate authenticating with Azure.
 
 In live mode, you need to use actual credentials
@@ -209,7 +209,7 @@ providing several features useful for the SDK tests, for example:
 *   Patches for overriding functions and methods that don't work well with tests
     (such as long-running operations)
 
-Code in the [`azure-sdk-testutils/devtools_testutils`](azure-sdk-testutils/devtools_testutils) directory
+Code in the [`azure-sdk-tools/devtools_testutils`](azure-sdk-tools/devtools_testutils) directory
 provides concrete implementations of the features provided in `scenario_tests`
 that are oriented around use in SDK testing
 and that you can use directly in your unit tests.
@@ -223,7 +223,6 @@ for each test that has HTTP interactions to record.
 
 There are also legacy tests in the following three locations:
 
-*   azure-mgmt/tests
 *   azure-servicebus/tests
 *   azure-servicemanagement-legacy/tests
 

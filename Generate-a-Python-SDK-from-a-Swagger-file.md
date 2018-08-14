@@ -86,42 +86,6 @@ You can create a PR on this repo with your package. Submit at the root of the re
 
 Example: if your package name is `azure-mgmt-logic`, Autorest will generate a `azure-mgmt-logic` folder. Submit this folder at the root.
 
-You must update this file using a [CookieCutter](https://github.com/audreyr/cookiecutter) template published [here](https://github.com/Azure/cookiecutter-azuresdk-pypackage/). Command is (from the root of the repo):
-
-    cookiecutter.exe -f gh:Azure/cookiecutter-azuresdk-pypackage
-
-You will be told three questions. Question 1 must be the name of your package (i.e. `azure-mgmt-logic`), question 2 should be left at the default value, question 3 must be the "pretty name" of your package (i.e. Logic Management).
-
-In your PR, you need to update the configuration file called `swagger_to_sdk_config.json` as well.
-
-A typical new entry looks like this:
-```json
-   "logic": {
-      "markdown": "specification/logic/resource-manager/readme.md",
-      "autorest_options": {
-        "namespace": "azure.mgmt.logic",
-        "package-name" : "azure-mgmt-logic",
-        "package-version": "2.0.0"
-      },
-      "output_dir": "azure-mgmt-logic/azure/mgmt/logic",
-      "build_dir": "azure-mgmt-logic"
-    },
-```
-
-This will be used by the CI to update your package automatically in the future.
-
-You must update in your PR the [package_service_mapping.json](https://github.com/Azure/azure-sdk-for-python/blob/master/package_service_mapping.json) to allow your documentation to be on docs.microsoft.com:
-
-```json
-	"azure-mgmt-containerregistry": {
-		"service_name": "Container Registry",
-		"category ": "Management",
-                "namespaces": [
-                    "azure.mgmt.containerregistry"
-                ]
-	},
-```
-
 # Step 3: Updating your package
 
 When you have a PR _merged_ on https://github.com/Azure/azure-rest-api-specs, if your configuration file is up to date, then a PR will be automatically created here. The link will appear in your Swagger PR. You can review the Python PR and comment on it if necessary (even just a _LGTM_).

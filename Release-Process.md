@@ -29,9 +29,9 @@ For all packages, you need to update the `HISTORY.rst` file
 ```
 
 There is a preview tool to compute the HISTORY change (requires dev_setup loaded):
-```python
-python -m packaging_tools.code_report azure-mgmt-trafficmanager                        # Do this on master
-python -m packaging_tools.code_report -o report2.json azure-mgmt-trafficmanager        # Do this on feature branch
+```shell
+python -m packaging_tools.code_report azure-mgmt-myservice                  # Do this on master
+python -m packaging_tools.code_report -o report2.json azure-mgmt-myservice  # Do this on feature branch
 python -m packaging_tools.change_log report.json --package-print report2.json
 ```
 

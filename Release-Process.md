@@ -1,29 +1,50 @@
-This article suppose you already have your code commited in the `master` branch of the repository, with tests updated.
+All releases *must* come from a feature branch and be merged only when the content of the branch is the exact content to publish to PyPI.
 
-## Package update (version, change log, ...)
+## Autorest generated package
 
-Let's assume you want to release `azure-mgmt-webapp`.
+For Autorest generated packages, each service is supposed to have an automatic feature branch called "Service PR" (label on Github). Example:
+https://github.com/Azure/azure-sdk-for-python/pull/3097
 
-### Generic files (applicable to all packages)
+Look for the service PR of your service before anything else. Let's assume that your package is "azure-mgmt-myservice".
+
+### Update packaging information
+
+Checkout the branch of the service PR, load the [dev_setup](https://github.com/Azure/azure-sdk-for-python/wiki/Contributing-to-the-tests#setting-up-a-test-environment), and verify if the file "azure-mgmt-myservice/sdk_packaging.toml" exists.
+
+Then, execute this command:
+```shell
+python -m packaging_tools --build-conf azure-mgmt-web
+```
+
+If the file sdk_packaging.toml didn't exist, now one is created with default values. Update this file and update the default values to the one from this service. Once it's done, restart the same script.
+
+Your packaging info are up-to-date
+
+### History
 
 For all packages, you need to update the `HISTORY.rst` file
 
 ```
-/azure-mgmt-webapp/HISTORY.rst
+/azure-mgmt-myservice/HISTORY.rst
 ```
 
-The `ChangeLog.txt` at the root of the repo is deprecated and should not be updated.
-
-### Autorest generated package
-
-You need to check the versions in:
-```
-/azure-mgmt-webapp/azure/mgmt/webapp/version.py
+There is a preview tool to compute the HISTORY change (requires dev_setup loaded):
+```python
+python -m packaging_tools.code_report azure-mgmt-trafficmanager                        # Do this on master
+python -m packaging_tools.code_report -o report2.json azure-mgmt-trafficmanager        # Do this on feature branch
+python -m packaging_tools.change_log .\report.json --package-print report2.json
 ```
 
-Make a diff of your `setup.py` against [the reference](https://github.com/Azure/cookiecutter-azuresdk-pypackage/blob/master/%7B%7Bcookiecutter.package_name%7D%7D/setup.py) and update yours if necessary. Dependencies are critical.
+This will show a candidate changelog.
 
-### Manual package (azure, azure-servicebus, etc.)
+### Version
+
+You need to check the version in:
+```
+/azure-mgmt-myservice/azure/mgmt/myservice/version.py
+```
+
+## Manual package (azure, azure-servicebus, etc.)
 
 Update the version in the following files. Note that there may be multiple instances of the version in each of the files.
 
@@ -65,41 +86,14 @@ In any case, make sure that the tests succeed in playback mode after you've incr
 
 To build a package to check in your `setup.py` is correct:
 ```
-python .\build_package.py azure-mgmt-webapp
+python .\build_package.py azure-mgmt-myservice
 ```
 
 This requires `wheel` to work.
 
 ## Python Package Index
 
-Once you've uploaded to PyPI, there's no way to overwrite the package. In case of problems, you'll need to increment the version number. To make sure everything works fine, upload and then test installing from the test server first. Make sure you install the dependencies manually, as they won't be present on the test server.
-
-### Test server
-
-- Create an account for the test server
-- Update .pypirc:
-```
-[test]
-repository = https://testpypi.python.org/pypi
-username = <yourusername>
-password = <yourpassword>
-```
-
-To upload to the test server:
-```
-twine upload -r test azure-mgmt-compute\dist\*.zip
-twine upload -r test azure-mgmt-compute\dist\*.whl
-```
-
-Make sure you already have the non-azure dependencies installed, otherwise they may not be found on the test server.  Don't install using `--no-deps`. Use the `requirements.txt` to  install everything needed
-```
-pip install -r requirements.txt
-
-```
-To install from the test server:
-```
-pip install azure -i https://testpypi.python.org/pypi
-```
+Once you've uploaded to PyPI, there's no way to overwrite the package. In case of problems, you'll need to increment the version number.
 
 ### Production - Deploy with Travis
 
@@ -132,18 +126,3 @@ To install from production:
 ```
 pip install azure
 ```
-
-## Docs
-
-### docs.microsoft.com
-
-If you added a new namespace (i.e. multi-api version packages) or a new update, update `package_service_mapping.json` accordingly.
-
-### ReadTheDocs
-- Regenerate the technical documentation. Go to the `doc` folder and launch the `make.bat html`.
-
-- Trigger rebuild of readthedocs.org.  This should happen as part of a push, but if not you can post using the below:
-```
-curl -X POST http://azure-sdk-for-python.readthedocs.org
-```
-

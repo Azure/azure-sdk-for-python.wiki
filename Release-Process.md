@@ -106,6 +106,9 @@ The syntax HAS to be respected. Travis will build the package, check if the vers
 built and then upload to PyPI. This process is done by the "Python 3.6" job only (yes it's a waste of resources
 https://github.com/travis-ci/travis-ci/issues/7149)
 
+Note that the releases menu could be used, and it will tag for free:
+https://github.com/Azure/azure-sdk-for-python/releases
+
 ### Production - Deploy manually
 
 - Update .pypirc:

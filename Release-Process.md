@@ -32,7 +32,7 @@ There is a preview tool to compute the HISTORY change (requires dev_setup loaded
 ```python
 python -m packaging_tools.code_report azure-mgmt-trafficmanager                        # Do this on master
 python -m packaging_tools.code_report -o report2.json azure-mgmt-trafficmanager        # Do this on feature branch
-python -m packaging_tools.change_log .\report.json --package-print report2.json
+python -m packaging_tools.change_log report.json --package-print report2.json
 ```
 
 This will show a candidate changelog.

@@ -104,4 +104,4 @@ _MODEL_PARAM_ADD_REQUIRED = "Model {} has a new required parameter {}"
 _MODEL_PARAM_CHANGE_REQUIRED = "Parameter {} of model {} is now required"
 ```
 
-We right now explore the JSON diff in Python, but this could be done with a set of JSON path rule to be more generic if necessary.
+We right now explore the JSON diff in Python, but this could be done with a set of JSON path rules to be more generic if necessary.

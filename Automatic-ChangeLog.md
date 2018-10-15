@@ -80,9 +80,28 @@ This library provides the diff which is the most simple to parse and interpret.
 
 Roughly, this provides an array of tuple:
 - Case 1 is the JSON path to apply it on file 1
-- Case 2 is the change itself
+- Case 2 is the change itself to replace in this JSON path.
 
-
+Then, if case 2 is empty, this means deletion.
 
 ## Creating the ChangeLog
 
+Then we have a set of rules that we apply for each entry in the diff. Currently templated rules are:
+
+```python
+## Features
+_ADD_OPERATION_GROUP = "Added operation group {}"
+_ADD_OPERATION = "Added operation {}.{}"
+_MODEL_PARAM_ADD = "Model {} has a new parameter {}"
+
+## Breaking Changes
+_REMOVE_OPERATION_GROUP = "Removed operation group {}"
+_REMOVE_OPERATION = "Removed operation {}.{}"
+_SIGNATURE_CHANGE = "Operation {}.{} has a new signature"
+_MODEL_SIGNATURE_CHANGE = "Model {} has a new signature"
+_MODEL_PARAM_DELETE = "Model {} no longer has parameter {}"
+_MODEL_PARAM_ADD_REQUIRED = "Model {} has a new required parameter {}"
+_MODEL_PARAM_CHANGE_REQUIRED = "Parameter {} of model {} is now required"
+```
+
+We right now explore the JSON diff in Python, but this could be done with a set of JSON path rule to be more generic if necessary.

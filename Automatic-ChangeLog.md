@@ -1,6 +1,6 @@
 # Automatic ChangeLog
 
-This article describe the automatic changelog system used to generated entries in the ChangeLog of every package. Even if the current implementation is specific to Autorest generated package, the logic inside is not, and could be adapted to other type of SDK or other packages
+This article describes the automatic changelog system used to generated entries in the ChangeLog of every package. Even if the current implementation is specific to Autorest generated package, the logic inside is not, and could be adapted to other type of SDK or other packages
 
 ## Overview
 

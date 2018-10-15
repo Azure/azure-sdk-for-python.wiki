@@ -4,7 +4,7 @@ This article describes the automatic changelog system used to generated entries 
 
 ## Overview
 
-In order to compute this ChangeLog, you do the following steps:
+In order to compute this ChangeLog, we do the following steps:
 - Build a JSON representation of a package. We describe the more precisely possible every methods, parameters, classes, etc. in a JSON format. We do this step for both the current candidate package and the last one released
 - We compute a JSON diff between these two outputs
 - We use a "rule" based engine to interpret all entries in the diff in terms of ChangeLog. For example, a node that disappears from the JSONs means a parameters or a methods disappeared.

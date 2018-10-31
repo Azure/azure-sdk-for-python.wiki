@@ -1,12 +1,12 @@
 # Disclaimer
 
-**If you are just using public Azure, and not Azure Stack or sovereign cloud (China, Government, etc.) importing from `models` will still work as expected. But this syntax will ONLY works on public Azure, where new syntax is portable whatever the cloud used.**
+**If you are only using public Azure, and not Azure Stack or a sovereign cloud (China, Government, etc.), importing from `models` will still work as expected. But this syntax will now ONLY work on public Azure, whereas the syntax described below is available across all cloud offerings.**
 
 # What is the problem then?
 
-Starting `azure-mgmt-compute` 4.0.0, Python package are allowed to work on several possible cloud, including public Azure, Azure Stack, or sovereign cloud (China, etc.).
+Starting with `azure-mgmt-compute` 4.0.0, some Azure SDK Python packages are compatible with several possible cloud offerings, including public Azure, Azure Stack, and sovereign clouds (China, etc.).
 
-This means this package is able to describe different Rest API version that exists including the latest one and the current one on Azure Stack. Meaning that it's important to understand that the package is wired by default to call public Azure
+This means these packages are able to describe different REST API versions that exist; including the latest one, and the current one on Azure Stack. Therefore it's important to understand that the package is wired by default to call the latest stable public Azure API version.
 
 See this code:
 ``` python
@@ -21,7 +21,7 @@ client.virtual_machines.create_or_update(  # Will implicitly call the operation 
 )
 ```
 
-Then, we could see the following code which tries to configure the client for Azure Stack, is actually incorrect:
+Now, let's see the following code which tries to configure the client for Azure Stack, and is actually incorrect:
 ``` python
 from azure.common.profile import KnownProfiles
 from azure.mgmt.compute import ComputeManagementClient
@@ -37,13 +37,13 @@ client.virtual_machines.create_or_update(  # Will implicitly call the operation 
 
 This will create a mismatch between the model we send to Azure, and the API called.
 
-# What can I do to fix that ? 
+# What can I do to fix that? 
 
-There is several ways to fix this issue:
+There are several ways to fix this issue:
 
-## Solution 1 : uses model from operation group
+## Solution 1 : Use models from the operation group
 
-Operation groups (e.g. `virtual_machines`) are already solved against the right api version.
+Operation groups (e.g. `virtual_machines`) are already resolved against the right API version.
 Example:
 ```python
 from azure.mgmt.compute import ComputeManagementClient
@@ -56,9 +56,9 @@ client.virtual_machines.create_or_update(
 )
 ```
 
-## Solution 2 : Do not use model at all as input
+## Solution 2 : Do not use a model as input at all
 
-You can pass a dictionary to any method, that will be translated into the correct class. These two codes are equivalent:
+You can pass a dictionary to any method, and it will be automatically translated into the correct class. These two code snippets are equivalent:
 ```python
 from azure.mgmt.resource import ResourceManagememtClient
 from azure.mgmt.resource.resources.models import ResourceGroup
@@ -82,7 +82,7 @@ client.resource_groups.create_or_update(
 )
 ```
 
-The second code is actually creating the right model implicitly using this:
+The second code snippet is actually creating the right model implicitly using this:
 ```python
 ResourceGroup.from_dict(
   {
@@ -90,5 +90,5 @@ ResourceGroup.from_dict(
   }
 )
 ```
-
-which means they are validated exactly in the same way, and will provide the exact same exceptions. But the dictionnary syntax allows you to NOT import any models at all, and let the SDK decide how to serialize it.
+The dictionary syntax allows you to NOT import any models at all, and let the SDK decide how to serialize it.
+This means they are validated in exactly the same way, and will provide the exact same exceptions.

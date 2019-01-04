@@ -138,6 +138,6 @@ This syntax works with setuptools >= 17.1 and pip >= 6.0, which is considered en
 
 # How can I check if my packages are built correctly?
 
-- wheels does NOT contain a `azure/__init__.py` file (you can open it with a zip util)
+- wheels must NOT contain a `azure/__init__.py` file (you can open it with a zip util to check)
 - wheels installs `azure-nskpg` ONLY on Python 2.
 - sdist must contains a `azure/__init__.py` file that declares the "azure" as a namespace package using the `pkgutil` syntax

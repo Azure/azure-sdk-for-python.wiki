@@ -82,29 +82,3 @@ The test recordings include the version number in the User-Agent header of each 
 
 In any case, make sure that the tests succeed in playback mode after you've incremented the version.
 
-## Build
-
-To build a package to check in your `setup.py` is correct:
-```
-python .\build_package.py azure-mgmt-myservice
-```
-
-This requires `wheel` to work.
-
-## Python Package Index
-
-Once you've uploaded to PyPI, there's no way to overwrite the package. In case of problems, you'll need to increment the version number.
-
-### Production - Deploy with Travis
-
-Travis is now looking at tags on Github to release for you. For instance, once `azure-mgmt-compute` 0.45.0 is ready
-to be release, just tag the corresponding commit this way:
-
-    azure-mgmt-webapp_0.45.0
-    
-The syntax HAS to be respected. Travis will build the package, check if the version in the tag is the version
-built and then upload to PyPI. This process is done by the "Python 3.6" job only (yes it's a waste of resources
-https://github.com/travis-ci/travis-ci/issues/7149)
-
-Note that the releases menu could be used, and it will tag for free:
-https://github.com/Azure/azure-sdk-for-python/releases

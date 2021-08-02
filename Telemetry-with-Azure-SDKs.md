@@ -32,3 +32,7 @@ with tracer.span(name="MyApplication") as span:
 ### Logging
 
 A detailed explanation with a sample for logging can be found on https://docs.microsoft.com/azure/azure-monitor/app/opencensus-python#logs
+
+### Metrics
+
+A detailed sample with explanation for collecting metrics can be found on https://docs.microsoft.com/azure/azure-monitor/app/opencensus-python#metrics

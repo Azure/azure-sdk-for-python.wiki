@@ -1,5 +1,3 @@
-# Telemetry with Azure SDKs
-
 All the Azure SDKs support distributed tracing, metric collection, and logging using the [OpenCensus](https://opencensus.io/) library. Through the use of [Azure Monitor exporter](https://github.com/census-instrumentation/opencensus-python/tree/master/contrib/opencensus-ext-azure), you will be able to send this collected telemetry to Application Insights.
 
 More info on this can be found [here](https://docs.microsoft.com/azure/azure-monitor/app/opencensus-python).
@@ -30,3 +28,7 @@ with tracer.span(name="MyApplication") as span:
     client = BlobServiceClient.from_connection_string('connectionstring')
     client.delete_container('mycontainer')  # Call will be traced
 ```
+
+### Logging
+
+A detailed explanation with a sample for logging can be found on https://docs.microsoft.com/azure/azure-monitor/app/opencensus-python#logs

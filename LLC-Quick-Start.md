@@ -66,7 +66,7 @@ After running the scripts successfully, it creates necessary files and common te
 
 The tool will create test framework. If you want to add  testcase, please reference [test guidance](https://github.com/Azure/azure-sdk-for-python/blob/main/doc/dev/tests.md).
 
-#### Sample
+### Sample
 
 This tool create blank sample file, feel free to add your own code or delete it if it is not needed.
 

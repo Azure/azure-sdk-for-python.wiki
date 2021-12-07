@@ -33,7 +33,7 @@ assume work path is `D:\`
 
 # Generate code(Windows)
 
-If it is the first time for service to generate SDK, you need the [script](llc_initial.py) to help generate necessary files(setup.py, CHANGELOG.md, etc) which are necessary for a complete Python package, and go to [Create](#Create);If you just want to update code, go to [Update](#Update)
+If it is the first time for service to generate SDK, you need the [script](https://github.com/Azure/azure-sdk-for-python/blob/main/scripts/quickstart_tooling_llc/llc_initial.py) to help generate necessary files(setup.py, CHANGELOG.md, etc) which are necessary for a complete Python package, and go to [Create](#Create);If you just want to update code, go to [Update](#Update)
 
 ## Create
 

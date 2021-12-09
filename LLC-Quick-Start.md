@@ -98,7 +98,7 @@ autorest --version=latest --python --use=@autorest/python@latest  README.md
 
    `setup.py`: most important files about dependency and supported version for Python.
 
-   Usually, you at least need to edit `CHANGELOG.md`, `README.md`, `setup.py`, `sdk_packaging.toml` according to specific info of your own service. Here is reference: [webpubsub](https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/webpubsub/azure-messaging-webpubsubservice)
+   Usually, you at least need to edit `CHANGELOG.md`, `README.md`, `setup.py`, `sdk_packaging.toml` according to specific info of your own service. Here is [template files](https://github.com/Azure/azure-sdk-for-python/tree/main/scripts/quickstart_tooling_llc/template) and you can also reference existing service: [webpubsub](https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/webpubsub/azure-messaging-webpubsubservice)
 
 # How to write test
 

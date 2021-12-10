@@ -1,4 +1,4 @@
-Getting Started - Generate SDK With LLC
+Getting Started - Generate SDK With Dataplane Codegen
 ================================================================
 
 # Prerequisites
@@ -37,7 +37,7 @@ Before we start, we probably should get to know the project folder for [SDK repo
 - **${PROJECT_ROOT}**`/samples`: folder of sample files 
 - `azure-{servicename}-{modulename}`: package name. Usually, package name is same with part of **${PROJECT_ROOT} folder**. After release, you can find it in pypi. For example: you can find [azure-messaging-webpubsubservice](https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/webpubsub/azure-messaging-webpubsubservice) in [pypi](https://pypi.org/project/azure-messaging-webpubsubservice/).
 
-# How to generate SDK code with LLC
+# How to generate SDK code with Dataplane Codegen
 
 We are working on to automatically generate everything right now, but currently we still need some manual work to get a releasable package. Here're the steps of how to get the package.
 
@@ -103,7 +103,7 @@ autorest --version=latest --python --use=@autorest/python@latest  README.md
 
 # How to write test
 
-Here is the [LLC Quick Start for Test](https://github.com/Azure/azure-sdk-for-python/wiki/LLC-Quick-Start-for-Test) about how to write and run test.
+Here is the [Dataplane Codegen Quick Start for Test](https://github.com/Azure/azure-sdk-for-python/wiki/Dataplane-Codegen-Quick-Start-for-Test) about how to write and run test.
 
 # How to write sample
 
@@ -175,4 +175,4 @@ Usually, `Artifacts name` is same with `package name` and remove `-`  in `Artifa
 
 # Next steps
 
-It is a little troublesome when you generate code and add files manually for total new package. So just have a try to use tools to create LLC code very quickly. Here is the guidance: [LLC-Quick-Start-with-tools](https://github.com/Azure/azure-sdk-for-python/wiki/LLC-Quick-Start-with-tools).
+It is a little troublesome when you generate code and add files manually for total new package. So just have a try to use tools to create LLC code very quickly. Here is the guidance: [Dataplane-Codegen-Quick-Start-with-tools](https://github.com/Azure/azure-sdk-for-python/wiki/Dataplane-Codegen-Quick-Start-with-tools).

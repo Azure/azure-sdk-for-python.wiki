@@ -1,4 +1,4 @@
-The documentation describes how to generate LLC code with tools quickly.
+The documentation describes how to generate Dataplane Codegen code with tools quickly.
 
 # Prerequisites
 

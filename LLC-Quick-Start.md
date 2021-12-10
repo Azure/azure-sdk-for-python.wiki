@@ -69,8 +69,7 @@ We are working on to automatically generate everything right now, but currently 
    credential-scopes: https://webpubsub.azure.com/.default
    ```
    ````
-
-   Here, we need to replace the value in `package-name`, `title`,  `input-file`, `package-version`, `credential-scopes` into **your own service's** `package-name`, `title`etc.
+   There are some configuration in the template and you could reference [autorest/flags](https://github.com/Azure/autorest/blob/main/docs/generate/flags.md) to get more info. We need to replace the value in `package-name`, `title`,  `input-file`, `package-version`, `credential-scopes`, `output-folder` into **your own service's** `package-name`, `title`etc.
 
 2. **Run autorest to generate the SDK**
 

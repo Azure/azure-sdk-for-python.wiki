@@ -3,7 +3,7 @@ Getting Started - Generate SDK With Dataplane Codegen
 
 # Prerequisites
 
-- [Python 3.6](https://www.python.org/downloads/windows/) or later is required
+- [Python 3.7](https://www.python.org/downloads/windows/) or later is required
 
 - [Nodejs 14.x.x](https://nodejs.org/download/release/latest-v14.x/) or later is required
 
@@ -92,8 +92,6 @@ autorest --version=latest --python --use=@autorest/python@latest  README.md
   `dev_requirements.txt`: claims some package which is needed to run test
 
   `sdk_packaging.toml`: configuration file to decide which file will be included in package.
-
-  `setup.cfg`: necessary file but usually needn't change it.
 
   `setup.py`: most important files about dependency and supported version for Python.
 

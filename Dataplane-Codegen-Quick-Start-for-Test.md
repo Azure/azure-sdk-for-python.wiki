@@ -11,7 +11,7 @@ It is recommended to do your development work in Python3
 ```cmd
 C:\Users> python -m venv env
 C:\Users> env\scripts\activate       # PowerShell only
-C:\Users> source env\bin\activate    # Linux shell (Bash, ZSH, etc.) only
+C:\Users> source env/bin/activate    # Linux shell (Bash, ZSH, etc.) only
 C:\Users> env\scripts\activate.bat   # Windows CMD only
 (env)C:\Users>
 ```
@@ -19,7 +19,7 @@ C:\Users> env\scripts\activate.bat   # Windows CMD only
 
 # Dependency installation
 
-Our SDK will have dependencies on other packages in the Azure Python SDK ecosystem. In order to run our tests and samples, we will need to setup our virtual environment to be able to find these external dependencies within the repo. We use the `dev_requirements.txt` ([template](https://github.com/Azure/azure-sdk-for-python/blob/update-dev-requirements-2021-12-10/sdk/template/azure-template/dev_requirements.txt))to list these dependencies as relative paths (along with any other external packages that should be installed from [Pypi](https://pypi.org/)).
+Our SDK will have dependencies on other packages in the Azure Python SDK ecosystem. In order to run our tests and samples, we will need to setup our virtual environment to be able to find these external dependencies within the repo. We use the `dev_requirements.txt` ([template](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/template/azure-template/dev_requirements.txt)) to list these dependencies as relative paths (along with any other external packages that should be installed from [Pypi](https://pypi.org/)).
 The libraries currently listed in this file include `azure-core` and `azure-identity` as well as some internal tooling packages and our testing framework libraries.
 These dependencies can be installed with the following command:
 

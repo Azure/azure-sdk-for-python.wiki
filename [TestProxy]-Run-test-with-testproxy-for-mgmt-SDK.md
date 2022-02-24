@@ -5,7 +5,7 @@ Getting Started - Run test with testproxy for mgmt SDK
 
 - [Python 3.7](https://www.python.org/downloads/windows/) or later is required
 
-- [Docker](https://www.docker.com/get-started)
+- install [Docker](https://www.docker.com/get-started)
 
 
 - create virtual environment

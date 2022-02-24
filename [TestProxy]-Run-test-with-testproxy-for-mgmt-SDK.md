@@ -11,7 +11,7 @@ Getting Started - Run test with testproxy for mgmt SDK
 - create virtual environment
 
   ```
-  python -m venv venv-dev
+  python -m venv venv
   .\venv-dev\Scripts\Activate.ps1
   ```
 
@@ -29,6 +29,23 @@ Getting Started - Run test with testproxy for mgmt SDK
   ```
 
 # How to Run Test
+
+- Setting environment variables
+
+  run following command
+  ```
+  set AZURE_TENANT_ID="xxxxxxxxxxxxxxxx"
+  set AZURE_CLIENT_ID="xxxxxxxxxxxxxxxx"
+  set AZURE_CLIENT_SECRET="xxxxxxxxxxxxxxxx"
+  set AZURE_SUBSCRIPTION_ID="xxxxxxxxxxxxxxxx"
+  ```
+
+- Setting the necessary configuration
+  
+  1. Copy [mgmt_settings_real_.py](https://github.com/msyyc/azure-sdk-for-python/blob/auto-migrate-testcases/scripts/migrate_testcases/mgmt_settings_real_.py) `tools\azure-sdk-tools\devtools_testutils` and name it `mgmt_settings_real.py`
+
+  2. Change the `SUBSCRIPTION_ID`, `CLIENT_ID`, `CLIENT_SECRET`, `TENANT_ID` variabless on lines 13 to 18 of this file.
+  
 
 - Preparation dependence
 

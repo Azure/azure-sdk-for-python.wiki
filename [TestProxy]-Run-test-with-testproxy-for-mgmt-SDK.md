@@ -21,12 +21,14 @@ Getting Started - Run test with testproxy for mgmt SDK
   git clone https://github.com/Azure/azure-sdk-for-python.git
   ```
 
-- prepare TestProxy if needed. ([more details](https://github.com/Azure/azure-sdk-for-python/blob/main/doc/dev/test_proxy_migration_guide.md#powershell))
+- prepare Docker with TestProxy if needed. ([more details](https://github.com/Azure/azure-sdk-for-python/blob/main/doc/dev/test_proxy_migration_guide.md#powershell))
   
-  Run the following command to download and run the docker image with Testproxy.
+  Run the following command to download and run the docker image with Testproxy.(Note: the first running this command will download docker. And in future tests, the test results will be recorded in the service under this path)
   ```
+  cd D:\azure-sdk-for-python
   .\eng\common\testproxy\docker-start-proxy.ps1 "start"
   ```
+  
 
 # How to Run Test
 
@@ -34,17 +36,18 @@ Getting Started - Run test with testproxy for mgmt SDK
 
   run following command
   ```
-  set AZURE_TENANT_ID="xxxxxxxxxxxxxxxx"
-  set AZURE_CLIENT_ID="xxxxxxxxxxxxxxxx"
-  set AZURE_CLIENT_SECRET="xxxxxxxxxxxxxxxx"
-  set AZURE_SUBSCRIPTION_ID="xxxxxxxxxxxxxxxx"
+  $env:AZURE_TENANT_ID="xxxxxxxxxxxxxxxx"
+  $env:AZURE_CLIENT_ID="xxxxxxxxxxxxxxxx"
+  $env:AZURE_CLIENT_SECRET="xxxxxxxxxxxxxxxx"
+  $env:AZURE_SUBSCRIPTION_ID="xxxxxxxxxxxxxxxx"
   ```
 
 - Setting the necessary configuration
   
-  1. Copy [mgmt_settings_real_.py](https://github.com/msyyc/azure-sdk-for-python/blob/auto-migrate-testcases/scripts/migrate_testcases/mgmt_settings_real_.py) `tools\azure-sdk-tools\devtools_testutils` and name it `mgmt_settings_real.py`
+  1. Copy [mgmt_settings_real_.py](https://github.com/Azure/azure-sdk-for-python/blob/main/scripts/auto_release/mgmt_settings_real_.py) to `tools\azure-sdk-tools\devtools_testutils` and name it `mgmt_settings_real.py`
 
-  2. Change the `SUBSCRIPTION_ID`, `CLIENT_ID`, `CLIENT_SECRET`, `TENANT_ID` variables on lines 13 to 18 of this file.
+  2. Replace the `ENV_SUBSCRIPTION_ID`, `ENV_CLIENT_ID`, `ENV_CLIENT_SECRET`, `ENV_TENANT_ID` to your available values in this file.
+     (Note: some values appear multiple times and need to be replaced completely)
   
 
 - Preparation dependence

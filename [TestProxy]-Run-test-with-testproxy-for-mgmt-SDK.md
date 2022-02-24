@@ -44,7 +44,7 @@ Getting Started - Run test with testproxy for mgmt SDK
 
   Copy [certificate](https://github.com/Azure/azure-sdk-for-python/blob/main/eng/common/testproxy/dotnet-devcert.crt) to `cacert.pem` in `venv\Lib\site-packages\certifi\`
 
-- Then run test command.like this:
+- Then run test command. Like this:
   ```
   (venv) D:\azure-sdk-for-python\sdk\servicebus\azure-mgmt-servicebus>pytest tests
   ```

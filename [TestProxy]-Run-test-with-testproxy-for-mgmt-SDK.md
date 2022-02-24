@@ -44,7 +44,7 @@ Getting Started - Run test with testproxy for mgmt SDK
   
   1. Copy [mgmt_settings_real_.py](https://github.com/msyyc/azure-sdk-for-python/blob/auto-migrate-testcases/scripts/migrate_testcases/mgmt_settings_real_.py) `tools\azure-sdk-tools\devtools_testutils` and name it `mgmt_settings_real.py`
 
-  2. Change the `SUBSCRIPTION_ID`, `CLIENT_ID`, `CLIENT_SECRET`, `TENANT_ID` variabless on lines 13 to 18 of this file.
+  2. Change the `SUBSCRIPTION_ID`, `CLIENT_ID`, `CLIENT_SECRET`, `TENANT_ID` variables on lines 13 to 18 of this file.
   
 
 - Preparation dependence

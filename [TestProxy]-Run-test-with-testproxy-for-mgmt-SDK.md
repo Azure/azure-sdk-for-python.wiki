@@ -52,5 +52,9 @@ Getting Started - Run test with testproxy for mgmt SDK
 - Check the test results
 ![MicrosoftTeams-image (4)](https://user-images.githubusercontent.com/51037443/155467310-9a60232c-a140-45d2-8bce-c0103d71f22f.png)
 
+- Complete migration guide
+
+  FYR: https://github.com/Azure/azure-sdk-for-python/blob/main/doc/dev/test_proxy_migration_guide.md#guide-for-migrating-to-the-test-proxy-from-vcrpy
+
 
 

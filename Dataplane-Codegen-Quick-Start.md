@@ -7,7 +7,7 @@ Getting Started - Generate SDK With Dataplane Codegen
 
 - [Nodejs 14.x.x](https://nodejs.org/download/release/latest-v14.x/) or later is required
 
-- [Autorest][https://github.com/Azure/autorest/blob/main/docs/install/readme.md]
+- [Autorest](https://github.com/Azure/autorest/blob/main/docs/install/readme.md)
 
 ## Setup your repo
 
@@ -119,7 +119,9 @@ autorest --version=latest --python --use=@autorest/python@latest README.md
 
 ## How to add convenience code
 
-**TODO** We need to tell teams how to add convenience / "grow up" code. There are certainly right and wrong ways to do this, so we need to give service teams some guidance on this. We could just give the basics here and then point to another document with full details, since most service teams won't bother to add convenience code, but we need the information here in case they do.
+Usually, we don't advise to add convenience code. Instead, we hope you change [swagger definition](https://github.com/Azure/azure-rest-api-specs/tree/main/specification) or use [directives](https://github.com/Azure/autorest/blob/main/docs/generate/built-in-directives.md). But if you have to, please see the following guidance:
+- https://github.com/Azure/autorest.python/blob/autorestv3/docs/customizations.md
+- https://github.com/Azure/azure-sdk-for-python/blob/main/doc/dev/customize_code/how-to-patch-sdk-code.md
 
 ## How to write tests
 

@@ -109,13 +109,13 @@ autorest --version=latest --python --use=@autorest/python@latest README.md
 
    - `dev_requirements.txt`: claims some package which is needed to run test
 
-   - `sdk_packaging.toml`: configuration file to decide which file will be included in package.
+   - `MANIFEST.in`: configuration file to decide which file will be included in package.
 
    - `setup.py`: most important files about dependency and supported version for Python.
 
   
 
-   Here is [template files](https://github.com/Azure/azure-sdk-for-python/tree/main/scripts/quickstart_tooling_llc/template), and you at least need to edit item (like `{{pakcage_name}}`, `{{package_pprint_name}}`, etc) in `CHANGELOG.md`, `README.md`, `setup.py`, `sdk_packaging.toml` according to specific info of your own service.  It is easier to understand how to edit the files with reference existing service: [webpubsub](https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/webpubsub/azure-messaging-webpubsubservice)
+   Here is [template files](https://github.com/Azure/azure-sdk-for-python/tree/main/scripts/quickstart_tooling_llc/template), and you at least need to edit item (like `{{pakcage_name}}`, `{{package_pprint_name}}`, etc) in `CHANGELOG.md`, `README.md`, `setup.py`, `MANIFEST.in` according to specific info of your own service.  It is easier to understand how to edit the files with reference existing service: [webpubsub](https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/webpubsub/azure-messaging-webpubsubservice)
 
 ## How to add convenience code
 
@@ -184,10 +184,8 @@ extends:
   parameters:
     ServiceDirectory: {service_name}
     Artifacts:
-    - name: azure-mgmt-webpubsub
-      safeName: azuremgmtwebpubsub
-    - name: azure-messaging-webpubsubservice
-      safeName: azuremessagingwebpubsubservice
+    - name: { package_name }
+      safeName: { safeName }
 ```
 
 Please change the `{service_name}`, `Artifacts name` and `safeName` into yours.

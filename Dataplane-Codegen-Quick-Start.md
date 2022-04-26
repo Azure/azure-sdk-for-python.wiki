@@ -1,6 +1,10 @@
 Getting Started - Generate SDK With Dataplane Codegen
 ================================================================
 
+# Support
+
+For more questions and general overview of the process, please refer to https://aka.ms/azsdk/dpcodegen 
+
 # Prerequisites
 
 - [Python 3.7](https://www.python.org/downloads/windows/) or later is required

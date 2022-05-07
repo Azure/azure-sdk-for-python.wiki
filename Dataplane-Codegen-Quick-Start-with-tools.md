@@ -69,7 +69,7 @@ This tool create blank sample file, feel free to add your own code or delete it 
 After [Create](#Create), there will be `READMD.md` under `swagger` folder of `output_folder`. If need to update the code, run the following command:
 
 ```
-autorest --version=latest --python --use=@autorest/python@latest --python-mode=update D:\azure-sdk-for-python\sdk\dpgexample\azure-messaging-webpubsubserviceexample\swagger\README.md
+autorest --version=3.7.2 --use=@autorest/python@5.16.0 --use=@autorest/modelerfour@4.19.3 D:\azure-sdk-for-python\sdk\dpgexample\azure-messaging-webpubsubserviceexample\swagger\README.md
 ```
 
 ## 

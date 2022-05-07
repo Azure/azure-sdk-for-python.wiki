@@ -85,23 +85,22 @@ We are working on to automatically generate everything right now, but currently 
    license-header: MICROSOFT_MIT_NO_VERSION
    clear-output-folder: true
    no-namespace-folders: true
-   python: true
    title: WebPubSubServiceClient
    version-tolerant: true
    package-version: 1.0.0b1
-   add-credential: true
-   credential-scopes: https://webpubsub.azure.com/.default
+   security: AADToken
+   security-scopes: https://webpubsub.azure.com/.default
    ```
    ````
 
-   There are some configuration in the template and you could reference [autorest/flags](https://github.com/Azure/autorest/blob/main/docs/generate/flags.md) to get more info. We need to replace the value in `package-name`, `title`,  `input-file`, `package-version`, `credential-scopes`, `output-folder` into **your own service's** `package-name`, `title`etc.
+   There are some configuration in the template and you could reference [autorest/flags](https://github.com/Azure/autorest/blob/main/docs/generate/flags.md) to get more info. We need to replace the value in `package-name`, `title`,  `input-file`, `package-version`, `security-scopes`, `output-folder` into **your own service's** `package-name`, `title`etc.
 
 3. **Run autorest to generate the SDK**
 
    Now you can run this command in swagger folder you just created.
 
 ```
-autorest --version=latest --python --use=@autorest/python@latest README.md
+autorest --version=3.7.2 --use=@autorest/python@5.16.0 --use=@autorest/modelerfour@4.19.3 README.md
 ```
 
 4. **Add necessary files under  ${PROJECT_ROOT}**
@@ -122,7 +121,7 @@ autorest --version=latest --python --use=@autorest/python@latest README.md
 
   
 
-   Here is [template files](https://github.com/Azure/azure-sdk-for-python/tree/main/scripts/quickstart_tooling_llc/template), and you at least need to edit item (like `{{pakcage_name}}`, `{{package_pprint_name}}`, etc) in `CHANGELOG.md`, `README.md`, `setup.py`, `MANIFEST.in` according to specific info of your own service.  It is easier to understand how to edit the files with reference existing service: [webpubsub](https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/webpubsub/azure-messaging-webpubsubservice)
+   Here is [template files](https://github.com/Azure/azure-sdk-for-python/tree/main/scripts/quickstart_tooling_dpg/template), and you at least need to edit item (like `{{pakcage_name}}`, `{{package_pprint_name}}`, etc) in `CHANGELOG.md`, `README.md`, `setup.py`, `MANIFEST.in` according to specific info of your own service.  It is easier to understand how to edit the files with reference existing service: [webpubsub](https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/webpubsub/azure-messaging-webpubsubservice)
 
 ## How to add convenience code
 

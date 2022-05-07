@@ -113,22 +113,18 @@ autorest --version=3.7.2 --use=@autorest/python@5.16.0 --use=@autorest/modelerfo
    For a complete package, there are some other files you need to add:
 
    - `CHANGELOG.md`: introduce the release history and important change for each release.
-
    - `LICENSE`: license file
-
    - `README.md`: import files which introduce what the service is and how to use this package
-
    - `dev_requirements.txt`: claims some package which is needed to run test
-
    - `MANIFEST.in`: configuration file to decide which file will be included in package.
-
    - `setup.py`: most important files about dependency and supported version for Python.
+   - `__init__.py`: it is used when package the SDK code. Please manually copy [__init__.py](https://github.com/Azure/azure-sdk-for-python/blob/main/scripts/quickstart_tooling_dpg/template/__init__.py) under **${PROJECT_ROOT}/{folder_first}** and  **${PROJECT_ROOT}/{folder_second}**
 
    Here is [template files](https://github.com/Azure/azure-sdk-for-python/tree/main/scripts/quickstart_tooling_dpg/template), and you at least need to edit item (like `{{pakcage_name}}`, `{{package_pprint_name}}`, etc) in `CHANGELOG.md`, `README.md`, `setup.py`, `MANIFEST.in` according to specific info of your own service.  It is easier to understand how to edit the files with reference existing service: [webpubsub](https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/webpubsub/azure-messaging-webpubsubservice). 
 
 Notes:
 
-- `folder_first`, `folder_second`: if `package-name` is `azure-messaging-webpubsubservice`, `folder_first` is `azure` and `folder_second` is messaging
+- `folder_first`, `folder_second`: if `package-name` is `azure-messaging-webpubsubservice`, `folder_first` is `azure` and `folder_second` is messaging. Because package name shall start with `azure`, `folder_first` is always `azure`.
 - `package_pprint_name`: The short description for the package.
 
 ## How to add convenience code

@@ -6,6 +6,7 @@ Getting Started - Generate SDK With Dataplane Codegen
 For more questions and general overview of the process, please refer to https://aka.ms/azsdk/dpcodegen 
 
 # Foreword
+
 We advise use [Dataplane-Codegen-Quick-Start-with-tools](https://github.com/Azure/azure-sdk-for-python/wiki/Dataplane-Codegen-Quick-Start-with-tools) to generate SDK code which is very convenient. Of course, if you want to know more details about how to generate SDK code with DPG, please go ahead for next part.
 
 # Prerequisites
@@ -48,12 +49,12 @@ Before we start, we probably should get to know the project folder for [SDK repo
 Normally, the folder structure would be something like:
 
 - `sdk/{service_name}/{package_name}`:  **the PROJECT_ROOT folder**
-   - `azure/{service_name}/{module_name}` : folder where generated code is.
-   - `/swagger`: folder of configuration file which is used to generate SDK code with autorest
-   - `/tests`: folder of test files 
-   - `/samples`: folder of sample files 
-   - `azure-{service_name}-{module_name}`: package name. Usually, package name is same with part of **${PROJECT_ROOT} folder**. After release, you can find it in pypi. For example: you can find [azure-messaging-webpubsubservice](https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/webpubsub/azure-messaging-webpubsubservice) in [pypi](https://pypi.org/project/azure-messaging-webpubsubservice/).
-   - there are also some other files (like setup.py, README.md, etc) which are necessary for a complete package.
+  - `azure/{service_name}/{module_name}` : folder where generated code is.
+  - `/swagger`: folder of configuration file which is used to generate SDK code with autorest
+  - `/tests`: folder of test files 
+  - `/samples`: folder of sample files 
+  - `azure-{service_name}-{module_name}`: package name. Usually, package name is same with part of **${PROJECT_ROOT} folder**. After release, you can find it in pypi. For example: you can find [azure-messaging-webpubsubservice](https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/webpubsub/azure-messaging-webpubsubservice) in [pypi](https://pypi.org/project/azure-messaging-webpubsubservice/).
+  - there are also some other files (like setup.py, README.md, etc) which are necessary for a complete package.
 
 More details on the structure of Azure SDK repos is available in the [Azure SDK common repo](https://github.com/Azure/azure-sdk/blob/main/docs/policies/repostructure.md#sdk-directory-layout).
 
@@ -126,6 +127,7 @@ autorest --version=3.7.2 --use=@autorest/python@5.16.0 --use=@autorest/modelerfo
 ## How to add convenience code
 
 Usually, we don't advise to add convenience code. Instead, we hope you change [swagger definition](https://github.com/Azure/azure-rest-api-specs/tree/main/specification) or use [directives](https://github.com/Azure/autorest/blob/main/docs/generate/built-in-directives.md). But if you have to, please see the following guidance:
+
 - https://github.com/Azure/autorest.python/blob/autorestv3/docs/customizations.md
 - https://github.com/Azure/azure-sdk-for-python/blob/main/doc/dev/customize_code/how-to-patch-sdk-code.md
 
@@ -148,7 +150,8 @@ If you want to run sample with dev mode, just run `pip install -e .`([detail doc
 
 If you want to create a private package, go to **${PROJECT_ROOT} folder** and run:
 
-```
+```python
+pip install wheel
 python setup.py bdist_wheel
 ```
 
@@ -201,16 +204,21 @@ If there's already a `ci.yml` file in your project path. then the only thing you
 Usually, `Artifacts name` is same with `package name` and remove `-`  in `Artifacts name` to get `safeName`. Example: [webpubwub](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/webpubsub/ci.yml), [purview](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/purview/ci.yml)
 
 ## Release
+
 Here is the [Release Checklist](https://dev.azure.com/azure-sdk/internal/_wiki/wikis/internal.wiki/8/Release-Checklist?anchor=prepare-release-script) you should know before release. Once ready, make the PR to https://github.com/Azure/azure-sdk-for-python. After the PR is merged, it is time to release package.
 
 ### Make PR
+
 DPG can only help you generate SDK code, there is something you need to update manually:
 
 #### CHANGELOG.md
+
 CHANGELOG can help customers know the change of new version quicky, so you need to update the it according to the change of this new version. It is also necessary to update release date like `1.0.0b1 (2022-02-02)`(rough time is fine and no need to be very accurate)
 
 #### Version Number
+
 You shall update the version number according to [package version rule](https://github.com/Azure/azure-sdk-for-python/blob/main/doc/dev/package_version/package_version_rule.md)
 
 #### Test recordings
+
 To check whether the new content works well, it is better to run [live test](https://github.com/Azure/azure-sdk-for-python/wiki/Dataplane-Codegen-Quick-Start-for-Test). If the result is successful, there shall be recording files(*.yml) updated. Please commit them together with your code.

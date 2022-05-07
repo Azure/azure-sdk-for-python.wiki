@@ -5,6 +5,9 @@ Getting Started - Generate SDK With Dataplane Codegen
 
 For more questions and general overview of the process, please refer to https://aka.ms/azsdk/dpcodegen 
 
+# Foreword
+We advise use [Dataplane-Codegen-Quick-Start-with-tools](https://github.com/Azure/azure-sdk-for-python/wiki/Dataplane-Codegen-Quick-Start-with-tools) to generate SDK code which is very convenient. Of course, if you want to know more details about how to generate SDK code with DPG, please go ahead for next part.
+
 # Prerequisites
 
 - [Python 3.7](https://www.python.org/downloads/windows/) or later is required
@@ -212,8 +215,3 @@ You shall update the version number according to [package version rule](https://
 
 #### Test recordings
 To check whether the new content works well, it is better to run [live test](https://github.com/Azure/azure-sdk-for-python/wiki/Dataplane-Codegen-Quick-Start-for-Test). If the result is successful, there shall be recording files(*.yml) updated. Please commit them together with your code.
-
-
-## Next steps
-
-It is a little troublesome when you generate code and add files manually for total new package. So just have a try to use tools to create LLC code very quickly. Here is the guidance: [Dataplane-Codegen-Quick-Start-with-tools](https://github.com/Azure/azure-sdk-for-python/wiki/Dataplane-Codegen-Quick-Start-with-tools).

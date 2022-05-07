@@ -2,35 +2,28 @@ The documentation describes how to generate Dataplane Codegen code with tools qu
 
 # Prerequisites
 
-- Python 3.6 or later is required
+- [Python 3.7](https://www.python.org/downloads/windows/) or later is required
 
-- Nodejs 14.x.x or later is required
+- [Nodejs 14.x.x](https://nodejs.org/download/release/latest-v14.x/) or later is required
 
+- [Autorest](https://github.com/Azure/autorest/blob/main/docs/install/readme.md)
 
-# Prepare Environment(Windows)
+# Setup your repo
+
+- Fork and clone the [azure-sdk-for-python](https://github.com/Azure/azure-sdk-for-python) repo.
+
+- Create a branch to work in.
+
+# Prepare Python Dev Environment(Windows)
 
 assume work path is `D:\`
 
-1. create virtual environment
+- create virtual environment
 
    ```
    python -m venv venv-dev
    .\venv-dev\Scripts\Activate.ps1
    ```
-
-2. prepare SDK repo if needed
-
-   ```
-   git clone https://github.com/Azure/azure-sdk-for-python.git
-   ```
-
-3. prepare autorest
-
-   ```
-   npm install -g autorest
-   ```
-
-
 # Generate code(Windows)
 
 If it is the first time for service to generate SDK, you need the [script](https://github.com/Azure/azure-sdk-for-python/blob/main/scripts/quickstart_tooling_llc/llc_initial.py) to help generate necessary files(setup.py, CHANGELOG.md, etc) which are necessary for a complete Python package, and go to [Create](#Create);If you just want to update code, go to [Update](#Update)

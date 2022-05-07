@@ -94,7 +94,11 @@ We are working on to automatically generate everything right now, but currently 
    ```
    ````
 
-   There are some configuration in the template and you could reference [autorest/flags](https://github.com/Azure/autorest/blob/main/docs/generate/flags.md) to get more info. We need to replace the value in `package-name`, `title`,  `input-file`, `package-version`, `security-scopes`, `output-folder` into **your own service's** `package-name`, `title`etc.
+   There are some configuration in the template and you could reference [autorest/flags](https://github.com/Azure/autorest/blob/main/docs/generate/flags.md) to get more info. We need to replace the value of `package-name`, `title`,  `input-file`, `package-version`, `security-scopes`, `output-folder` into **your own service's** `package-name`, `title`etc. Notes:
+
+   - `output-folder`: it is path where SDK code will be generated. And it shall be relative path based on `${PROJECT_ROOT}/swagger` folder. For example, if `package-name` is `azure-messaging-webpubsubservice`, replace `-` with `/` to compose `output-folder` like: `../azure/messaging/webpubsubservice`
+
+   
 
 3. **Run autorest to generate the SDK**
 

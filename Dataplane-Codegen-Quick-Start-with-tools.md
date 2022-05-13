@@ -46,13 +46,25 @@ The scripts needs necessary parameters to generate SDK code:
 - `--package-name`: package name. For example: "azure-messaging-webpubsub"
 - `--package-pprint-name`: print name of the package. For example: "Azure Web PubSub Service"
 - `--client-name`: client name. For example: "WebPubSubServiceClient"
-- `--security-scope`: each service for data plan has specific scopes. For example: " https://webpubsub.azure.com/.default"
+- `--security-scope`/`--security-header-name`: If authentication is AADToken, `security-scope` is needed， like: https://webpubsub.azure.com/.default"; if authentication is api key, `security-header-name` is needed. See [authentication](https://github.com/Azure/autorest/blob/main/docs/generate/authentication.md)
 
-Here is the example, just try to run it:
+Here is the example, just try to run :
+
+- AADToken authentication
 
 ```
 python D:\azure-sdk-for-python\scripts\quickstart_tooling_dpg\main.py --output-folder D:\azure-sdk-for-python\sdk\dpgexample\azure-messaging-webpubsubservic --input-file https://raw.githubusercontent.com/Azure/azure-rest-api-specs/main/specification/webpubsub/data-plane/WebPubSub/stable/2021-10-01/webpubsub.json --security-scope https://webpubsub.azure.com/.default --package-name azure-messaging-webpubsubserviceexample --package-pprint-name "Azure WebPubSub Service" --client-name WebPubSubServiceClient
 ```
+
+Or
+
+- Api key authentication
+
+  ```
+  python D:\azure-sdk-for-python\scripts\quickstart_tooling_dpg\main.py --output-folder D:\azure-sdk-for-python\sdk\dpgexample\azure-messaging-webpubsubservic --input-file https://raw.githubusercontent.com/Azure/azure-rest-api-specs/main/specification/webpubsub/data-plane/WebPubSub/stable/2021-10-01/webpubsub.json --security-header-name ApiKeyHeader --package-name azure-messaging-webpubsubserviceexample --package-pprint-name "Azure WebPubSub Service" --client-name WebPubSubServiceClient
+  ```
+
+  
 
 After running the scripts successfully, it creates necessary files and common test framework. **But remember to edit `README.md`, test files under `tests` and sample files under `samples`  since customers need more info to understand the package.** You don't need it anymore after one-time successful run. Go to [Update](#Update) if you need to regenerate code.([webpubsub](https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/webpubsub/azure-messaging-webpubsubservice) is a good example)
 
@@ -71,5 +83,3 @@ After [Create](#Create), there will be `READMD.md` under `swagger` folder of `ou
 ```
 autorest --version=3.7.2 --use=@autorest/python@5.16.0 --use=@autorest/modelerfour@4.19.3 README.md
 ```
-
-## 

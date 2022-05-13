@@ -98,7 +98,14 @@ We are working on to automatically generate everything right now, but currently 
 
    - `output-folder`: it is path where SDK code will be generated. And it shall be relative path based on `${PROJECT_ROOT}/swagger` folder. For example, if `package-name` is `azure-messaging-webpubsubservice`, replace `-` with `/` to compose `output-folder` like: `../azure/messaging/webpubsubservice`
 
-   
+   - `security` and `security-scopes`: if authentication is api key, the `security`and `security-scopes` shall be replaced with:
+
+     ```
+     security: AzureKey
+     security-header-name: real-service-header-name
+     ```
+
+     For more details, see [authentication](https://github.com/Azure/autorest/blob/main/docs/generate/authentication.md)
 
 3. **Run autorest to generate the SDK**
 

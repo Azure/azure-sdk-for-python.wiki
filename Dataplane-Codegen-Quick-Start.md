@@ -133,6 +133,10 @@ Notes:
 
 - `package_pprint_name`: The short description for the package.
 
+## How to write README.md
+
+README.md is very useful doc for customers to learn more about your service, which appeals to users to use your service and SDK. After generation, please write more info in README.md and you could refer to [webpubsub](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/webpubsub/azure-messaging-webpubsubservice/README.md)
+
 ## How to add convenience code
 
 Usually, we don't advise to add convenience code. Instead, we hope you change [swagger definition](https://github.com/Azure/azure-rest-api-specs/tree/main/specification) or use [directives](https://github.com/Azure/autorest/blob/main/docs/generate/built-in-directives.md). But if you have to, please see the following guidance:

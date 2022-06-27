@@ -80,14 +80,11 @@ We are working on to automatically generate everything right now, but currently 
    
    ```yaml
    input-file: https://raw.githubusercontent.com/Azure/azure-rest-api-specs/main/specification/webpubsub/data-plane/WebPubSub/stable/2021-10-01/webpubsub.json
-   output-folder: ../azure/messaging/webpubsubservice
+   output-folder: ../
    namespace: azure.messaging.webpubsubservice
    package-name: azure-messaging-webpubsubservice
    license-header: MICROSOFT_MIT_NO_VERSION
-   clear-output-folder: true
-   no-namespace-folders: true
    title: WebPubSubServiceClient
-   version-tolerant: true
    package-version: 1.0.0b1
    security: AADToken
    security-scopes: https://webpubsub.azure.com/.default

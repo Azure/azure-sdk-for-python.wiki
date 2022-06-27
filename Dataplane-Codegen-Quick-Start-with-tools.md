@@ -81,5 +81,5 @@ This tool create blank sample file, feel free to add your own code or delete it 
 After [Create](#Create), there will be `READMD.md` under `swagger` folder of `output_folder`. If need to update the code, step into `swagger` folder and run the following command:
 
 ```
-autorest --version=3.8.1 --use=@autorest/python@5.17.0 --use=@autorest/modelerfour@4.23.5 README.md
+autorest --version=3.8.1 --use=@autorest/python@6.0.0 --use=@autorest/modelerfour@4.23.5 README.md
 ```

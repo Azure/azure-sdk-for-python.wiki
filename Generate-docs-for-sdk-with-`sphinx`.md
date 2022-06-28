@@ -34,9 +34,9 @@ $env:SPHINX_APIDOC_OPTIONS="members,undoc-members,inherited-members"
 (5) build doc api:
 ```
 sphinx-apidoc -f -o . ..\azure
-
+```
 (6) generate html doc
 ```
 sphinx-build -b html . _build
-
+```
 Then you can find there will be `index.html` in folder `_build`. Every time when you update your sdk code, just repeat (5) and (6) to update the doc

@@ -107,7 +107,7 @@ We are working on to automatically generate everything right now, but currently 
    Now you can run this command in swagger folder you just created.
 
 ```
-autorest --version=3.8.4 --use=@autorest/python@6.1.5 --use=@autorest/modelerfour@4.23.5 README.md
+autorest --version=3.8.4 --use=@autorest/python@6.1.6 --use=@autorest/modelerfour@4.23.5 README.md
 ```
 
 4. **Add necessary files under  ${PROJECT_ROOT}**

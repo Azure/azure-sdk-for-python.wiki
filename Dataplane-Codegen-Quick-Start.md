@@ -128,6 +128,10 @@ Notes:
 
 - `package_pprint_name`: The short description for the package.
 
+# What to do after generating the SDK code
+
+The generated code is not enough to release at once and you need to update it for better usage experience. Please follow the steps to check the code: 
+
 ## How to write README.md
 
 README.md is very useful doc for customers to learn more about your service, which appeals to users to use your service and SDK. After generation, please write more info in README.md and you could refer to [webpubsub](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/webpubsub/azure-messaging-webpubsubservice/README.md)

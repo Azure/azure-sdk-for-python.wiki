@@ -41,7 +41,7 @@ pip install -r D:\azure-sdk-for-python\scripts\quickstart_tooling_dpg\dev_requir
 
 The scripts needs necessary parameters to generate SDK code:
 
-- `--input-file`: absolute path or url path of swagger input file. For example: `https://raw.githubusercontent.com/Azure/azure-rest-api-specs/main/specification/webpubsub/data-plane/WebPubSub/stable/2021-10-01/webpubsub.json` or `D:\azure-rest-api-specs\specification\webpubsub\data-plane\WebPubSub\stable\2021-10-01\webpubsub.json`
+- `--input-file`: absolute path or url path of swagger input file. For example: `https://raw.githubusercontent.com/Azure/azure-rest-api-specs/main/specification/webpubsub/data-plane/WebPubSub/stable/2021-10-01/webpubsub.json` or `D:\azure-rest-api-specs\specification\webpubsub\data-plane\WebPubSub\stable\2021-10-01\webpubsub.json`. If there are multi files, the format is `file1,file2,...,fileN` and please make sure there is no space around `,`
 - `--output-folder`: absolute path where generated SDK package will be put
 - `--package-name`: package name. For example: "azure-messaging-webpubsub"
 - `--package-pprint-name`: print name of the package. For example: "Azure Web PubSub Service"

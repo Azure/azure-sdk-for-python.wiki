@@ -50,7 +50,7 @@ In the `tests` directory create a file with the naming pattern `test_<what_you_a
 import functools
 import pytest
 
-from devtools_testutils import AzureTestCase, PowerShellPreparer
+from devtools_testutils import AzureTestCase, PowerShellPreparer, recorded_by_proxy
 from azure.schemaregistry import SchemaRegistryClient
 
 SchemaRegistryPreparer = functools.partial(
@@ -71,6 +71,7 @@ class TestSchemaRegistry(AzureTestCase):
 
 # Write your tests
     @SchemaRegistryPreparer()
+    @recorded_by_proxy
     def test_client_creation(self, schemaregistry_endpoint):
         client = self.create_schemareg_client(schemaregistry_endpoint)
         assert client is not None
@@ -91,13 +92,15 @@ SCHEMAREGISTRY_GROUP=realgroup
 
 6. Run and record the test
 
+   When you run test for first time, you need to prepare environment of [test proxy](https://github.com/Azure/azure-sdk-for-python/blob/main/doc/dev/test_proxy_migration_guide.md)
+
    From your terminal run the `pytest` command to run all the tests that you have written so far.
 
    ```
    (env)azure-sdk-for-python\sdk\my-directory\my-library> pytest
    ```
 
-   Your update should run smooth and have green dots representing passing tests. Now if you look at the contents of your `tests` directory there should be a new directory called `recording` with four `.yaml` files. Each `yaml` file is a recording for a single test. To run a test in playback mode change the `AZURE_TEST_RUN_LIVE` in .env to `false` and rerun the tests with the same command. The test infrastructure will use the automatically created `.yaml` recordings to mock the HTTP traffic and run the tests.
+   Your update should run smooth and have green dots representing passing tests. Now if you look at the contents of your `tests` directory there should be a new directory called `recording` with four `.json` files. Each `json` file is a recording for a single test. To run a test in playback mode change the `AZURE_TEST_RUN_LIVE` in .env to `false` and rerun the tests with the same command. The test infrastructure will use the automatically created `.json` recordings to mock the HTTP traffic and run the tests.
 
 # An example test
 
@@ -108,6 +111,7 @@ class SchemaRegistryTestCase(AzureTestCase):
 
     ...
     @SchemaRegistryPreparer()
+    @recorded_by_proxy
     def test_schema_basic(self, schemaregistry_endpoint, schemaregistry_group):
         client = self.create_client(schemaregistry_endpoint)
         schema_name = self.get_resource_name('test-schema-basic')

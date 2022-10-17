@@ -50,7 +50,7 @@ In the `tests` directory create a file with the naming pattern `test_<what_you_a
 import functools
 import pytest
 
-from devtools_testutils import AzureTestCase, PowerShellPreparer, recorded_by_proxy
+from devtools_testutils import AzureRecordedTestCase, PowerShellPreparer, recorded_by_proxy
 from azure.schemaregistry import SchemaRegistryClient
 
 SchemaRegistryPreparer = functools.partial(
@@ -59,7 +59,7 @@ SchemaRegistryPreparer = functools.partial(
     schemaregistry_group="fakegroup"
 )
 
-class TestSchemaRegistry(AzureTestCase):
+class TestSchemaRegistry(AzureRecordedTestCase):
 
 # Start with any helper functions you might need, for example a client creation method:
     def create_schemareg_client(self, endpoint):

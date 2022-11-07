@@ -68,13 +68,9 @@ Or
 
 After running the scripts successfully, it creates necessary files and common test framework. **But remember to edit `README.md`, test files under `tests` and sample files under `samples`  since customers need more info to understand the package.** You don't need it anymore after one-time successful run. Go to [Update](#Update) if you need to regenerate code.([webpubsub](https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/webpubsub/azure-messaging-webpubsubservice) is a good example)
 
-### Test
+## What to do after generating the SDK code
 
-The tool will create test framework. If you want to add  testcase, please reference [test guidance](https://github.com/Azure/azure-sdk-for-python/blob/main/doc/dev/tests.md).
-
-### Sample
-
-This tool create blank sample file, feel free to add your own code or delete it if it is not needed.
+Please follow [what-to-do-after-generating-the-sdk-code](https://github.com/Azure/azure-sdk-for-python/wiki/Dataplane-Codegen-Quick-Start#what-to-do-after-generating-the-sdk-code)
 
 ## Update
 

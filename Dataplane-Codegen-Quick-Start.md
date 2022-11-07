@@ -11,7 +11,7 @@ We advise use [Dataplane-Codegen-Quick-Start-with-tools](https://github.com/Azur
 
 # Prerequisites
 
-- [Python 3.6](https://www.python.org/downloads/windows/) or later is required
+- [Python 3.7](https://www.python.org/downloads/windows/) or later is required
 
 - [Nodejs 14.x.x](https://nodejs.org/download/release/latest-v14.x/) or later is required
 

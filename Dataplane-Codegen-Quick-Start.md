@@ -234,3 +234,6 @@ You shall update the version number according to [package version rule](https://
 #### Test recordings
 
 To check whether the new content works well, it is better to run [live test](https://github.com/Azure/azure-sdk-for-python/wiki/Dataplane-Codegen-Quick-Start-for-Test). If the result is successful, there shall be recording files(*.yml) updated. Please commit them together with your code.
+
+### Fix CI for PR
+You may meet the CI failures after submitting the PR, so please refer to [How-to-fix-CI](https://github.com/Azure/azure-sdk-for-python/wiki/How-to-fix-CI) to fix it

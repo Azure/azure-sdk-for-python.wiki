@@ -67,7 +67,7 @@ We are working on to automatically generate everything right now, but currently 
      "@azure-tools/cadl-python": "latest"
    },
    ```
-   nit: you need to run `npm install` to install the package after updating it.
+   nit: you need to run `npm install` in this folder to install the package.
 
 2. **Configure python emitter in cadl-project.yaml**
 

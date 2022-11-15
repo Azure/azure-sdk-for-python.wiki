@@ -1,5 +1,7 @@
-Getting Started - Generate SDK With Dataplane Codegen
+Getting Started - Generate SDK With Dataplane Codegen and Cadl
 ================================================================
+
+Note: if you’re still generating SDK from Swagger with DPG, please read [Dataplane Codegen Quick Start For Swagger](https://github.com/Azure/azure-sdk-for-python/wiki/Dataplane-Codegen-Quick-Start-For-Swagger)
 
 # Support
 
@@ -94,7 +96,3 @@ We are working on to automatically generate everything right now, but currently 
 # What to do after generating the SDK code
 
 The generated code is not enough to release at once and you need to update it for better usage experience. Please follow [What to do after generating the SDK code with codegen](https://github.com/Azure/azure-sdk-for-python/wiki/What-to-do-after-generating-the-SDK-code-with-codegen) to check the code. 
-
-# Note:
-
-if you’re still generating SDK from Swagger with DPG, please read [Dataplane Codegen Quick Start For Swagger](https://github.com/Azure/azure-sdk-for-python/wiki/Dataplane-Codegen-Quick-Start-For-Swagger)

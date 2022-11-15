@@ -92,7 +92,7 @@ SCHEMAREGISTRY_GROUP=realgroup
 
 6. Run and record the test
 
-   When you run test for first time, you need to prepare environment of [test proxy](https://github.com/Azure/azure-sdk-for-python/blob/main/doc/dev/test_proxy_migration_guide.md)
+   When you run test for first time, you need to prepare environment of [test proxy](https://github.com/Azure/azure-sdk-for-python/wiki/Prepare-test-proxy-for-Python-SDK-test)
 
    From your terminal run the `pytest` command to run all the tests that you have written so far.
 

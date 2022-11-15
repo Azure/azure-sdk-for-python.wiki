@@ -55,7 +55,7 @@ Normally, the folder structure would be something like:
 
 More details on the structure of Azure SDK repos is available in the [Azure SDK common repo](https://github.com/Azure/azure-sdk/blob/main/docs/policies/repostructure.md#sdk-directory-layout).
 
-## How to generate SDK code with Dataplane Codegen and CADL
+## How to generate SDK code with Dataplane Codegen
 
 We are working on to automatically generate everything right now, but currently we still need some manual work to get a releasable package. Here're the steps of how to get the package.
 

@@ -10,7 +10,7 @@ It is recommended to do your development work in Python3
 
 ```cmd
 C:\Users> python -m venv env
-C:\Users> env\scripts\activate       # PowerShell only
+C:\Users> env\scripts\Activate.ps1       # PowerShell only
 C:\Users> source env/bin/activate    # Linux shell (Bash, ZSH, etc.) only
 C:\Users> env\scripts\activate.bat   # Windows CMD only
 (env)C:\Users>

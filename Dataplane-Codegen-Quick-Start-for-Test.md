@@ -13,7 +13,7 @@ C:\Users> python -m venv venv-sdk
 C:\Users> venv-sdk\scripts\Activate.ps1       # PowerShell only
 C:\Users> source venv-sdk/bin/activate    # Linux shell (Bash, ZSH, etc.) only
 C:\Users> venv-sdk\scripts\activate.bat   # Windows CMD only
-(env)C:\Users>
+(venv-sdk)C:\Users>
 ```
 
 

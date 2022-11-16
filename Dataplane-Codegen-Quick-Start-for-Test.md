@@ -24,14 +24,14 @@ The libraries currently listed in this file include `azure-core` and `azure-iden
 These dependencies can be installed with the following command:
 
 ```cmd
-(env)azure-sdk-for-python\sdk\my-directory\my-library> pip install pytest
-(env)azure-sdk-for-python\sdk\my-directory\my-library> pip install -r dev_requirements.txt
+(venv-sdk)azure-sdk-for-python\sdk\my-directory\my-library> pip install pytest
+(venv-sdk)azure-sdk-for-python\sdk\my-directory\my-library> pip install -r dev_requirements.txt
 ```
 
 Next we will install our Python SDK to the virtual environment as an 'editable install' - this means that as we work on the implementation, we will be able to run the package as it develops, as opposed to having to periodically rebuild and reinstall.
 
 ```cmd
-(env)azure-sdk-for-python\sdk\my-directory\my-library> pip install -e .
+(venv-sdk)azure-sdk-for-python\sdk\my-directory\my-library> pip install -e .
 ```
 
 # Prepare credentials
@@ -97,7 +97,7 @@ SCHEMAREGISTRY_GROUP=realgroup
    From your terminal run the `pytest` command to run all the tests that you have written so far.
 
    ```
-   (env)azure-sdk-for-python\sdk\my-directory\my-library> pytest
+   (venv-sdk)azure-sdk-for-python\sdk\my-directory\my-library> pytest
    ```
 
    Your update should run smooth and have green dots representing passing tests. Now if you look at the contents of your `tests` directory there should be a new directory called `recording` with four `.json` files. Each `json` file is a recording for a single test. To run a test in playback mode change the `AZURE_TEST_RUN_LIVE` in .env to `false` and rerun the tests with the same command. The test infrastructure will use the automatically created `.json` recordings to mock the HTTP traffic and run the tests.

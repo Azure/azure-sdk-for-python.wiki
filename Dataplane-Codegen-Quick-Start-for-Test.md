@@ -78,7 +78,7 @@ class TestSchemaRegistry(AzureRecordedTestCase):
 
 ```
 
-5. Set the environment variables with real value in `.env` file at the root of the repo. The format is like:
+5. Set the environment variables with real value in `.env` file outside repo. The format is like:
 
 ```
 AZURE_TEST_RUN_LIVE=true

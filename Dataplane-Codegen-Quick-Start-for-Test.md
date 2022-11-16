@@ -9,7 +9,7 @@ It is recommended to do your development work in Python3
 * Python 3.9: Use the [python website](https://www.python.org/downloads/) or the one-click experience from the [Windows store](https://www.microsoft.com/p/python-39/9p7qfqmjrfp7) (Windows only).
 
 ```cmd
-C:\Users> python -m venv env
+C:\Users> python -m venv venv-sdk
 C:\Users> env\scripts\Activate.ps1       # PowerShell only
 C:\Users> source env/bin/activate    # Linux shell (Bash, ZSH, etc.) only
 C:\Users> env\scripts\activate.bat   # Windows CMD only

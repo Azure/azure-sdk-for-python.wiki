@@ -10,9 +10,9 @@ It is recommended to do your development work in Python3
 
 ```cmd
 C:\Users> python -m venv venv-sdk
-C:\Users> env\scripts\Activate.ps1       # PowerShell only
-C:\Users> source env/bin/activate    # Linux shell (Bash, ZSH, etc.) only
-C:\Users> env\scripts\activate.bat   # Windows CMD only
+C:\Users> venv-sdk\scripts\Activate.ps1       # PowerShell only
+C:\Users> source venv-sdk/bin/activate    # Linux shell (Bash, ZSH, etc.) only
+C:\Users> venv-sdk\scripts\activate.bat   # Windows CMD only
 (env)C:\Users>
 ```
 

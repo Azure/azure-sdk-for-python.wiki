@@ -102,7 +102,10 @@ SCHEMAREGISTRY_GROUP=realgroup
 
    Your update should run smooth and have green dots representing passing tests. Now if you look at the contents of your `tests` directory there should be a new directory called `recording` with four `.json` files. Each `json` file is a recording for a single test. To run a test in playback mode change the `AZURE_TEST_RUN_LIVE` in .env to `false` and rerun the tests with the same command. The test infrastructure will use the automatically created `.json` recordings to mock the HTTP traffic and run the tests.
 
-7. Update ci.yml
+7. Hide sensitive info in recordings for security
+   Please follow [register-sanitizers](https://github.com/Azure/azure-sdk-for-python/blob/main/doc/dev/test_proxy_migration_guide.md#register-sanitizers) to avoid exposing secrets.
+
+8. Update ci.yml
 
    Please add `TestProxy: true` between `ServiceDirectory` and `Artifacts:` if it is not defined in ci.yml like [here](https://github.com/Azure/azure-sdk-for-python/blob/0e104a6c129c6c59309d4bfbe2d525dc1b71c1a7/sdk/purview/ci.yml#L31)
 

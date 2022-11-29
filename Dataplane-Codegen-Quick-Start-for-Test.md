@@ -104,7 +104,7 @@ SCHEMAREGISTRY_GROUP=realgroup
 
 7. Hide sensitive info in recordings for security
 
-   Please follow [register-sanitizers](https://github.com/Azure/azure-sdk-for-python/blob/main/doc/dev/test_proxy_migration_guide.md#register-sanitizers) to avoid exposing secrets.
+   Please follow [register-sanitizers](https://github.com/Azure/azure-sdk-for-python/blob/main/doc/dev/test_proxy_migration_guide.md#register-sanitizers) to avoid exposing secrets, and you can also refer to [other services](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/loadtestservice/azure-developer-loadtesting/tests/conftest.py).
 
 8. Update ci.yml
 

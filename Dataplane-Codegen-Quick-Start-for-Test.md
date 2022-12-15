@@ -78,7 +78,7 @@ class TestSchemaRegistry(AzureRecordedTestCase):
 
 ```
 
-5. Set the environment variables with real value in `.env` file outside repo. The format is like:
+5. Set the environment variables with real value in `.env` file which shall be put in same folder with `azure-sdk-for-python` repo. The format is like:
 
 ```
 AZURE_TEST_RUN_LIVE=true
@@ -88,6 +88,11 @@ SCHEMAREGISTRY_CLIENT_ID=0000000000000000000000000000
 SCHEMAREGISTRY_CLIENT_SECRET=000000000000000000000000000
 SCHEMAREGISTRY_ENDPOINT=real_resource.servicebus.windows.net
 SCHEMAREGISTRY_GROUP=realgroup
+```
+
+```
+|_ azure-sdk-for-python
+|_ .env
 ```
 
 6. Run and record the test

@@ -96,10 +96,16 @@ We are working on to automatically generate everything right now, but currently 
 
    We need to configure `python-sdk-folder` and generated code will be in `emitter-output-dir` configured in `cadl-project.yaml`.
 
-   Step into folder where `main.cadl` is and run the following cmd(please replace "YOUR_SDK_REPO_PATH" with your local sdk repo path like: "D:\\azure-sdk-for-python"):
+   Step into folder where `client.cadl` is and run the following cmd(please replace "YOUR_SDK_REPO_PATH" with your local sdk repo path like: "D:\\azure-sdk-for-python"):
+   ```
+   cadl compile client.cadl --emit @azure-tools/cadl-python --arg "python-sdk-folder=YOUR_SDK_REPO_PATH"
+   ```
+
+   If `client.cadl` doesn't exist, run:
    ```
    cadl compile main.cadl --emit @azure-tools/cadl-python --arg "python-sdk-folder=YOUR_SDK_REPO_PATH"
    ```
+
 # What to do after generating the SDK code
 
 The generated code is not enough to release at once and you need to update it for better usage experience. Please follow [What to do after generating the SDK code with codegen](https://github.com/Azure/azure-sdk-for-python/wiki/What-to-do-after-generating-the-SDK-code-with-codegen) to check the code. 

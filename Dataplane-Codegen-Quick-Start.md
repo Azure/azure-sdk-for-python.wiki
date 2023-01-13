@@ -76,23 +76,30 @@ We are working on to automatically generate everything right now, but currently 
    In Rest repo, There shall be `cadl-project.yaml` where `main.cadl` of your service is. Configure python emitter with template:
    
    ```yaml
-    emitters:
+    parameters:
+      "python-sdk-folder":
+        default: "{cwd}/azure-sdk-for-python/"
+      "service-directory-name":
+        default: "YOUR_SERVICE_DIRECRORY"
+
+    options:
       "@azure-tools/cadl-python":
-        "package-version": "1.0.0b1"
         "package-mode": "dataplane"
-        "package-name": "{package_name}"
+        "package-name": "YOUR_PACKAGE_NAME"
+        "emitter-output-dir": "{python-sdk-folder}/sdk/{service-directory-name}/{package-name}"
    ```
-   Update `{package_name}` with your package name.
+   Update `YOUR_PACKAGE_NAME` with your package name; update `YOUR_SERVICE_DIRECRORY` with real directly. For example, assume that package name is "azure-ai-anomalydetector" and you want to put it in folder "azure-sdk-for-python/sdk/anomalydetector", then replace "YOUR_PACKAGE_NAME" with "azure-ai-anomalydetector" and replace "YOUR_SERVICE_DIRECRORY" with "anomalydetector"
    
    nit: To avoid duplicated configuration, you can commit the change to Rest repo.
 
 3. **Run cmd to generate the SDK**
 
-   We need to configure `--output-dir` to put generated SDK code and `--output-dir` contains two parts: **{SDK_REPO_ROOT}** and **{PROJECT_ROOT}**. Step into folder where `main.cadl` is  and run the following cmd:
+   We need to configure `python-sdk-folder` and generated code will be in `emitter-output-dir` configured in `cadl-project.yaml`.
+
+   Step into folder where `main.cadl` is and run the following cmd(please replace "YOUR_SDK_REPO_PATH" with your local sdk repo path like: "D:\\azure-sdk-for-python"):
    ```
-   cadl compile main.cadl --emit=@azure-tools/cadl-python --output-dir={your-output-path}
+   cadl compile main.cadl --emit @azure-tools/cadl-python --arg="python-sdk-folder=YOUR_SDK_REPO_PATH"
    ```
-   nit: Assume **{SDK_REPO_ROOT}** is `D:\azure-sdk-for-python` and **{PROJECT_ROOT}** is `sdk\servicebus\azure-servicebus`, then it is `--output-dir=D:\azure-sdk-for-python\sdk\servicebus\azure-servicebus`
 # What to do after generating the SDK code
 
 The generated code is not enough to release at once and you need to update it for better usage experience. Please follow [What to do after generating the SDK code with codegen](https://github.com/Azure/azure-sdk-for-python/wiki/What-to-do-after-generating-the-SDK-code-with-codegen) to check the code. 

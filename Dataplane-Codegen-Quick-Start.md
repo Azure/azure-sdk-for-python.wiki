@@ -98,7 +98,7 @@ We are working on to automatically generate everything right now, but currently 
 
    Step into folder where `main.cadl` is and run the following cmd(please replace "YOUR_SDK_REPO_PATH" with your local sdk repo path like: "D:\\azure-sdk-for-python"):
    ```
-   cadl compile main.cadl --emit @azure-tools/cadl-python --arg="python-sdk-folder=YOUR_SDK_REPO_PATH"
+   cadl compile main.cadl --emit @azure-tools/cadl-python --arg "python-sdk-folder=YOUR_SDK_REPO_PATH"
    ```
 # What to do after generating the SDK code
 

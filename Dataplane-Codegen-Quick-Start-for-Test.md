@@ -141,3 +141,6 @@ class SchemaRegistryTestCase(AzureTestCase):
         with pytest.raises(HttpResponseError):
             client.get_schema('a' * 32)
 ```
+
+# Note
+For more info about test, please refer to https://github.com/Azure/azure-sdk-for-python/blob/main/doc/dev/tests.md

@@ -6,5 +6,19 @@ When you run SDK test for first time, please follow the steps to prepare environ
 .\eng\common\testproxy\docker-start-proxy.ps1 "start"
 ```
 ## 3. Setup certificate
+Run cmd:
+```
+python scripts\devops_tasks\trust_proxy_cert.py
+```
+The script will output like:
+```
+Set the following certificate paths:
+        SSL_CERT_DIR=C:\<YOUR DIRECTORY>\azure-sdk-for-python\.certificate
+        REQUESTS_CA_BUNDLE=C:\<YOUR DIRECTORY>\azure-sdk-for-python\.certificate\dotnet-devcert.pem
+```
+Persistently set these environment variables. In a Windows Powershell command prompt as an administrator, use the SETX command (not the SET command) to set these variables. Using the example above, you would run:
+```
+SETX SSL_CERT_DIR "C:\<YOUR DIRECTORY>\azure-sdk-for-python\.certificate"
+SETX REQUESTS_CA_BUNDLE "C:\<YOUR DIRECTORY>\azure-sdk-for-python\.certificate\dotnet-devcert.pem"
+```
 
-Assume your virtual environment folder is `D:\venv-python`, paste content of [dotnet-devcert.crt](https://github.com/Azure/azure-sdk-for-python/blob/main/eng/common/testproxy/dotnet-devcert.crt) at the bottom of `D:\venv-python\Lib\site-packages\certifi\cacert.pem`

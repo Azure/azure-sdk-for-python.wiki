@@ -70,7 +70,7 @@ After running the scripts successfully, it creates necessary files and common te
 
 ## What to do after generating the SDK code
 
-Please follow [what-to-do-after-generating-the-sdk-code](https://github.com/Azure/azure-sdk-for-python/wiki/Dataplane-Codegen-Quick-Start#what-to-do-after-generating-the-sdk-code)
+Please follow [What-to-do-after-generating-the-SDK-code-with-codegen](https://github.com/Azure/azure-sdk-for-python/wiki/What-to-do-after-generating-the-SDK-code-with-codegen)
 
 ## Update
 

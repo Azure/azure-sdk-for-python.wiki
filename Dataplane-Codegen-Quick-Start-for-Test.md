@@ -77,6 +77,7 @@ class TestSchemaRegistry(AzureRecordedTestCase):
         assert client is not None
 
 ```
+nit: class name begin withs `Test` and test case name begins with `test_`
 
 5. Set the environment variables with real value in `.env` file which shall be put in same folder with `azure-sdk-for-python` repo. The format is like:
 
@@ -120,9 +121,7 @@ SCHEMAREGISTRY_GROUP=realgroup
 An example test for schemaregistry looks like:
 
 ```python
-from devtools_testutils import PowerShellPreparer, AzureRecordedTestCase
-
-class TestSchemaRegistryCase(AzureRecordedTestCase):
+class TestSchemaRegistryCase(TestSchemaRegistry):
 
     ...
     @SchemaRegistryPreparer()

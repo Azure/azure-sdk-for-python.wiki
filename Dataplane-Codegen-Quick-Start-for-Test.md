@@ -70,6 +70,7 @@ class TestSchemaRegistry(AzureRecordedTestCase):
     ...
 
 # Write your tests
+class TestSchemaRegistryCase(TestSchemaRegistry):
     @SchemaRegistryPreparer()
     @recorded_by_proxy
     def test_client_creation(self, schemaregistry_endpoint):

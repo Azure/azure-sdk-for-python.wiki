@@ -74,7 +74,7 @@ class TestSchemaRegistryCase(TestSchemaRegistry):
     @SchemaRegistryPreparer()
     @recorded_by_proxy
     def test_client_creation(self, schemaregistry_endpoint):
-        client = self.create_schemareg_client(schemaregistry_endpoint)
+        client = self.create_client(schemaregistry_endpoint)
         assert client is not None
 
 ```

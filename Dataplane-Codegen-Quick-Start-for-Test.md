@@ -62,7 +62,7 @@ SchemaRegistryPreparer = functools.partial(
 class TestSchemaRegistry(AzureRecordedTestCase):
 
 # Start with any helper functions you might need, for example a client creation method:
-    def create_schemareg_client(self, endpoint):
+    def create_client(self, endpoint):
         credential = self.get_credential(SchemaRegistryClient)
         client = self.create_client_from_credential(SchemaRegistryClient, credential=credential, endpoint=endpoint)
         return client

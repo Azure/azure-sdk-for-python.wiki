@@ -4,10 +4,6 @@ Getting Started - Run test with testproxy for mgmt SDK
 # Prerequisites
 
 - [Python 3.7](https://www.python.org/downloads/windows/) or later is required
-
-- install [Docker](https://www.docker.com/get-started)
-
-
 - create virtual environment
 
   ```
@@ -21,14 +17,7 @@ Getting Started - Run test with testproxy for mgmt SDK
   git clone https://github.com/Azure/azure-sdk-for-python.git
   ```
 
-- prepare Docker with TestProxy if needed. ([more details](https://github.com/Azure/azure-sdk-for-python/blob/main/doc/dev/test_proxy_migration_guide.md#powershell))
-  
-  Run the following command to download and run the docker image with Testproxy.(Note: the first running of this command will download docker. And in the future, the test results will be recorded in the service under this path)
-  ```
-  cd D:\azure-sdk-for-python
-  .\eng\common\testproxy\docker-start-proxy.ps1 "start"
-  ```
-  
+- prepare [test proxy environment](https://github.com/Azure/azure-sdk-for-python/wiki/Prepare-test-proxy-for-Python-SDK-test)
 
 # How to Run Test
 

@@ -120,7 +120,9 @@ SCHEMAREGISTRY_GROUP=realgroup
 An example test for schemaregistry looks like:
 
 ```python
-class SchemaRegistryTestCase(AzureTestCase):
+from devtools_testutils import PowerShellPreparer, AzureRecordedTestCase
+
+class TestSchemaRegistryCase(AzureRecordedTestCase):
 
     ...
     @SchemaRegistryPreparer()

@@ -105,3 +105,11 @@ To check whether the new content works well, it is better to run [live test](htt
 
 ### Fix CI for PR
 You may meet the CI failures after submitting the PR, so please refer to [How-to-fix-CI](https://github.com/Azure/azure-sdk-for-python/wiki/How-to-fix-CI) to fix it
+
+### CC dpg-devs for review
+
+Please add below comment in your pr to include dpg-devs could review your pr timely.
+
+```
+cc @Azure/dpg-devs for awareness
+```

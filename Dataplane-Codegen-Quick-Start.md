@@ -1,4 +1,4 @@
-Getting Started - Generate SDK With Dataplane Codegen and Cadl
+Getting Started - Generate SDK With Dataplane Codegen and Typespec
 ================================================================
 
 Note: if you’re still generating SDK from Swagger with DPG, please read [Dataplane Codegen Quick Start For Swagger](https://github.com/Azure/azure-sdk-for-python/wiki/Dataplane-Codegen-Quick-Start-For-Swagger)
@@ -61,19 +61,19 @@ We are working on to automatically generate everything right now, but currently 
 
 1. **Configure python emitter in package.json**
    
-   In Rest repo, There shall be `packages.json` that is in same folder with `main.cadl`. Add dependency for python emitter:
+   In Rest repo, There shall be `packages.json` that is in same folder with `main.tsp`. Add dependency for python emitter:
    
    ```json
    "dependencies": {
      ...
-     "@azure-tools/cadl-python": "latest"
+     "@azure-tools/typespec-python": "latest"
    },
    ```
    nit: you need to run `npm install` in this folder to install the package.
 
-2. **Configure python emitter in cadl-project.yaml**
+2. **Configure python emitter in tspconfig.yaml**
 
-   In Rest repo, There shall be `cadl-project.yaml` where `main.cadl` of your service is. Configure python emitter with template:
+   In Rest repo, There shall be `tspconfig.yaml` where `main.tsp` of your service is. Configure python emitter with template:
    
    ```yaml
     parameters:
@@ -83,7 +83,7 @@ We are working on to automatically generate everything right now, but currently 
         default: "YOUR_SERVICE_DIRECRORY"
 
     options:
-      "@azure-tools/cadl-python":
+      "@azure-tools/typespec-python":
         "package-mode": "dataplane"
         "package-name": "YOUR_PACKAGE_NAME"
         "emitter-output-dir": "{python-sdk-folder}/sdk/{service-directory-name}/{package-name}"
@@ -94,16 +94,16 @@ We are working on to automatically generate everything right now, but currently 
 
 3. **Run cmd to generate the SDK**
 
-   We need to configure `python-sdk-folder` and generated code will be in `emitter-output-dir` configured in `cadl-project.yaml`.
+   We need to configure `python-sdk-folder` and generated code will be in `emitter-output-dir` configured in `tspconfig.yaml`.
 
-   Step into folder where `client.cadl` is and run the following cmd(please replace "YOUR_SDK_REPO_PATH" with your local sdk repo path like: "D:\\azure-sdk-for-python"):
+   Step into folder where `client.tsp` is and run the following cmd(please replace "YOUR_SDK_REPO_PATH" with your local sdk repo path like: "D:\\azure-sdk-for-python"):
    ```
-   cadl compile client.cadl --emit @azure-tools/cadl-python --arg "python-sdk-folder=YOUR_SDK_REPO_PATH"
+   typespec compile client.tsp --emit @azure-tools/typespec-python --arg "python-sdk-folder=YOUR_SDK_REPO_PATH"
    ```
 
-   If `client.cadl` doesn't exist, run:
+   If `client.tsp` doesn't exist, run:
    ```
-   cadl compile main.cadl --emit @azure-tools/cadl-python --arg "python-sdk-folder=YOUR_SDK_REPO_PATH"
+   typespec compile main.tsp --emit @azure-tools/typespec-python --arg "python-sdk-folder=YOUR_SDK_REPO_PATH"
    ```
 
 # What to do after generating the SDK code

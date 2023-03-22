@@ -76,17 +76,17 @@ We are working on to automatically generate everything right now, but currently 
    In Rest repo, There shall be `tspconfig.yaml` where `main.tsp` of your service is. Configure python emitter with template:
    
    ```yaml
-    parameters:
-      "python-sdk-folder":
-        default: "{cwd}/azure-sdk-for-python/"
-      "service-directory-name":
-        default: "YOUR_SERVICE_DIRECRORY"
+   parameters:
+     "python-sdk-folder":
+       default: "{cwd}/azure-sdk-for-python/"
+     "service-directory-name":
+       default: "YOUR_SERVICE_DIRECRORY"
 
-    options:
-      "@azure-tools/typespec-python":
-        "package-mode": "dataplane"
-        "package-name": "YOUR_PACKAGE_NAME"
-        "emitter-output-dir": "{python-sdk-folder}/sdk/{service-directory-name}/{package-name}"
+   options:
+     "@azure-tools/typespec-python":
+       "package-mode": "dataplane"
+       "package-name": "YOUR_PACKAGE_NAME"
+       "emitter-output-dir": "{python-sdk-folder}/sdk/{service-directory-name}/{package-name}"
    ```
    Update `YOUR_PACKAGE_NAME` with your package name; update `YOUR_SERVICE_DIRECRORY` with real directly. For example, assume that package name is "azure-ai-anomalydetector" and you want to put it in folder "azure-sdk-for-python/sdk/anomalydetector", then replace "YOUR_PACKAGE_NAME" with "azure-ai-anomalydetector" and replace "YOUR_SERVICE_DIRECRORY" with "anomalydetector"
    

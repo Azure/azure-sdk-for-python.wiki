@@ -98,12 +98,12 @@ We are working on to automatically generate everything right now, but currently 
 
    Step into folder where `client.tsp` is and run the following cmd(please replace "YOUR_SDK_REPO_PATH" with your local sdk repo path like: "D:\\azure-sdk-for-python"):
    ```
-   typespec compile client.tsp --emit @azure-tools/typespec-python --arg "python-sdk-folder=YOUR_SDK_REPO_PATH"
+   tsp compile client.tsp --emit @azure-tools/typespec-python --arg "python-sdk-folder=YOUR_SDK_REPO_PATH"
    ```
 
    If `client.tsp` doesn't exist, run:
    ```
-   typespec compile main.tsp --emit @azure-tools/typespec-python --arg "python-sdk-folder=YOUR_SDK_REPO_PATH"
+   tsp compile main.tsp --emit @azure-tools/typespec-python --arg "python-sdk-folder=YOUR_SDK_REPO_PATH"
    ```
 
 # What to do after generating the SDK code

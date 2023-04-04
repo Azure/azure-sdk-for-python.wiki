@@ -13,13 +13,15 @@ For more questions and general overview of the process, please refer to https://
 
 - [Node.js 16 LTS](https://nodejs.org/en/download/) or later is required
 
+- [Powershell 7+](https://learn.microsoft.com/shows/it-ops-talk/how-to-install-powershell-7)
+
 ## Setup your repo
 
-- Fork and clone the [azure-sdk-for-python](https://github.com/Azure/azure-sdk-for-python) repo (we call it's name `SDK repo` and it's absolute path **{SDK_REPO_ROOT}**)
+- Fork and clone the [azure-sdk-for-python](https://github.com/Azure/azure-sdk-for-python) repo (we call it's name `SDK repo` and it's absolute path)
 
 - Create a branch in SDK repo to work in
 
-- Fork and clone the [azure-rest-api-specs](https://github.com/Azure/azure-rest-api-specs) repo in the same folder with `SDK repo`(we call it `Rest repo`)
+- Make sure your typespec definition is merged into `main` branch of [public rest repo](https://github.com/Azure/azure-rest-api-specs) (we call it `rest repo`)
 
 ## Project service name and package name
 
@@ -47,11 +49,11 @@ Before we start, we probably should get to know the project folder for [SDK repo
 Normally, the folder structure would be something like:
 
 - `sdk/{service_name}/{package_name}`:  **the PROJECT_ROOT folder**
-  - `azure/{service_name}/{module_name}` : folder where generated code is.
-  - `/tests`: folder of test files 
-  - `/samples`: folder of sample files 
-  - `azure-{service_name}-{module_name}`: package name. Usually, package name is same with part of **${PROJECT_ROOT} folder**. After release, you can find it in pypi. For example: you can find [azure-messaging-webpubsubservice](https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/webpubsub/azure-messaging-webpubsubservice) in [pypi](https://pypi.org/project/azure-messaging-webpubsubservice/).
-  - there are also some other files (like setup.py, README.md, etc) which are necessary for a complete package.
+- `azure/{service_name}/{module_name}` : folder where generated code is.
+- `/tests`: folder of test files 
+- `/samples`: folder of sample files 
+- `azure-{service_name}-{module_name}`: package name. Usually, package name is same with part of **${PROJECT_ROOT} folder**. After release, you can find it in pypi. For example: you can find [azure-messaging-webpubsubservice](https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/webpubsub/azure-messaging-webpubsubservice) in [pypi](https://pypi.org/project/azure-messaging-webpubsubservice/).
+- there are also some other files (like setup.py, README.md, etc) which are necessary for a complete package.
 
 More details on the structure of Azure SDK repos is available in the [Azure SDK common repo](https://github.com/Azure/azure-sdk/blob/main/docs/policies/repostructure.md#sdk-directory-layout).
 
@@ -59,52 +61,49 @@ More details on the structure of Azure SDK repos is available in the [Azure SDK 
 
 We are working on to automatically generate everything right now, but currently we still need some manual work to get a releasable package. Here're the steps of how to get the package.
 
-1. **Configure python emitter in package.json**
-   
-   In Rest repo, There shall be `packages.json` that is in same folder with `main.tsp`. Add dependency for python emitter:
-   
-   ```json
-   "dependencies": {
-     ...
-     "@azure-tools/typespec-python": "latest"
-   },
-   ```
-   nit: you need to run `npm install` in this folder to install the package.
+### 1. Configure python emitter in tspconfig.yaml
 
-2. **Configure python emitter in tspconfig.yaml**
+In `rest repo`, there shall be `tspconfig.yaml` where `main.tsp` of your service is. Make sure there are configuration for Python SDK like:
 
-   In Rest repo, There shall be `tspconfig.yaml` where `main.tsp` of your service is. Configure python emitter with template:
-   
-   ```yaml
-   parameters:
-     "python-sdk-folder":
-       default: "{cwd}/azure-sdk-for-python/"
-     "service-directory-name":
-       default: "YOUR_SERVICE_DIRECRORY"
+```yaml
+parameters:
+  "python-sdk-folder":
+    default: "{cwd}/azure-sdk-for-python/"
+  "service-directory-name":
+    default: "YOUR_SERVICE_DIRECRORY"
 
-   options:
-     "@azure-tools/typespec-python":
-       "package-mode": "dataplane"
-       "package-name": "YOUR_PACKAGE_NAME"
-       "emitter-output-dir": "{python-sdk-folder}/sdk/{service-directory-name}/{package-name}"
-   ```
-   Update `YOUR_PACKAGE_NAME` with your package name; update `YOUR_SERVICE_DIRECRORY` with real directly. For example, assume that package name is "azure-ai-anomalydetector" and you want to put it in folder "azure-sdk-for-python/sdk/anomalydetector", then replace "YOUR_PACKAGE_NAME" with "azure-ai-anomalydetector" and replace "YOUR_SERVICE_DIRECRORY" with "anomalydetector"
-   
-   nit: To avoid duplicated configuration, you can commit the change to Rest repo.
+emit: [
+  "@azure-tools/typespec-python",
+]
 
-3. **Run cmd to generate the SDK**
+options:
+  "@azure-tools/typespec-python":
+    "package-mode": "dataplane"
+    "package-name": "YOUR_PACKAGE_NAME"
+    "emitter-output-dir": "{python-sdk-folder}/sdk/{service-directory-name}/{package-name}"
+```
 
-   We need to configure `python-sdk-folder` and generated code will be in `emitter-output-dir` configured in `tspconfig.yaml`.
+`YOUR_PACKAGE_NAME` is your package name; `YOUR_SERVICE_DIRECRORY` is SDK directory name. For example, assume that package name is "azure-ai-anomalydetector" and you want to put it in folder "azure-sdk-for-python/sdk/anomalydetector", then "YOUR_PACKAGE_NAME" is "azure-ai-anomalydetector" and "YOUR_SERVICE_DIRECRORY" is "anomalydetector"
 
-   Step into folder where `client.tsp` is and run the following cmd(please replace "YOUR_SDK_REPO_PATH" with your local sdk repo path like: "D:\\azure-sdk-for-python"):
-   ```
-   tsp compile client.tsp --emit @azure-tools/typespec-python --arg "python-sdk-folder=YOUR_SDK_REPO_PATH"
-   ```
+### 2. **Configure tsp-location.yaml**
 
-   If `client.tsp` doesn't exist, run:
-   ```
-   tsp compile main.tsp --emit @azure-tools/typespec-python --arg "python-sdk-folder=YOUR_SDK_REPO_PATH"
-   ```
+Make sure there are [tsp-location.yaml](https://github.com/Azure/azure-sdk-tools/blob/main/doc/common/Typespec-Project-Scripts.md#tsp-locationyaml) under your local `emitter-output-dir`. Example:
+
+```yaml
+cleanup: false
+commit: 75ece9197dbac70ac0ba651c53a79c1841944be2
+directory: specification/cognitiveservices/AnomalyDetector
+repo: Azure/azure-rest-api-specs
+```
+
+### 3. **Run cmd to generate the SDK**
+
+Step into root folder of `SDK repo` and replace `YOUR_TARGET_SDK_FOLDER` with your real SDK folder (like "sdk\anomalydetector\azure-ai-anomalydetector"), then run:
+
+``` yaml
+PS D:\dev\azure-sdk-for-python> pwsh eng\common\scripts\TypeSpec-Project-Sync.ps1 YOUR_TARGET_SDK_FOLDER
+PS D:\dev\azure-sdk-for-python> pwsh eng\common\scripts\TypeSpec-Project-Generate.ps1 YOUR_TARGET_SDK_FOLDER
+```
 
 # What to do after generating the SDK code
 

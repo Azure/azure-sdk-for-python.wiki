@@ -87,7 +87,7 @@ options:
 
 ### 2. **Configure tsp-location.yaml**
 
-Make sure there are [tsp-location.yaml](https://github.com/Azure/azure-sdk-tools/blob/main/doc/common/Typespec-Project-Scripts.md#tsp-locationyaml) under your local `emitter-output-dir`. Example:
+Make sure there are [tsp-location.yaml](https://github.com/Azure/azure-sdk-tools/blob/main/doc/common/Typespec-Project-Scripts.md#tsp-locationyaml) under your local `emitter-output-dir`(For new service, you may need to create the folder if it doesn't exist). Example:
 
 ```yaml
 cleanup: false

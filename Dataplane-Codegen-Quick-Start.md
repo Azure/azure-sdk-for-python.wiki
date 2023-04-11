@@ -9,7 +9,12 @@ For more questions and general overview of the process, please refer to https://
 
 # Prerequisites
 
-- [Python 3.7](https://www.python.org/downloads/windows/) or later is required
+- Python 3.7 or later is required
+  - [download for windows](https://www.python.org/downloads/windows/)
+  - linux
+    - sudo apt install python3
+    - sudo apt install python3-pip
+    - sudo apt install python3.{?}-venv explicitly if needed
 
 - [Node.js 16 LTS](https://nodejs.org/en/download/) or later is required
 
@@ -49,11 +54,11 @@ Before we start, we probably should get to know the project folder for [SDK repo
 Normally, the folder structure would be something like:
 
 - `sdk/{service_name}/{package_name}`:  **the PROJECT_ROOT folder**
-- `azure/{service_name}/{module_name}` : folder where generated code is.
+- `/azure/{service_name}/{module_name}` : folder where generated code is.
 - `/tests`: folder of test files 
 - `/samples`: folder of sample files 
 - `azure-{service_name}-{module_name}`: package name. Usually, package name is same with part of **${PROJECT_ROOT} folder**. After release, you can find it in pypi. For example: you can find [azure-messaging-webpubsubservice](https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/webpubsub/azure-messaging-webpubsubservice) in [pypi](https://pypi.org/project/azure-messaging-webpubsubservice/).
-- there are also some other files (like setup.py, README.md, etc) which are necessary for a complete package.
+- there are also some other files (like setup.py, README.md, etc.) which are necessary for a complete package.
 
 More details on the structure of Azure SDK repos is available in the [Azure SDK common repo](https://github.com/Azure/azure-sdk/blob/main/docs/policies/repostructure.md#sdk-directory-layout).
 

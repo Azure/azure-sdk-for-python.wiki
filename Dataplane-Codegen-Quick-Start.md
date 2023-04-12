@@ -103,7 +103,7 @@ repo: Azure/azure-rest-api-specs
 
 ### 3. **Run cmd to generate the SDK**
 
-Step into root folder of `SDK repo` and replace `YOUR_TARGET_SDK_FOLDER` with your real SDK folder (like "sdk\anomalydetector\azure-ai-anomalydetector"), then run:
+Step into root folder of `SDK repo` and replace `YOUR_TARGET_SDK_FOLDER` with your real SDK folder (like "sdk\anomalydetector\azure-ai-anomalydetector"), then run. Be sure you have Powershell 7+ (https://aka.ms/PSWindows)
 
 ``` yaml
 PS D:\dev\azure-sdk-for-python> pwsh eng\common\scripts\TypeSpec-Project-Sync.ps1 YOUR_TARGET_SDK_FOLDER

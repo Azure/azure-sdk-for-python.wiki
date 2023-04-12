@@ -18,7 +18,7 @@ For more questions and general overview of the process, please refer to https://
 
 - [Node.js 16 LTS](https://nodejs.org/en/download/) or later is required
 
-- [Powershell 7+](https://learn.microsoft.com/shows/it-ops-talk/how-to-install-powershell-7)
+- [Powershell 7+](https://aka.ms/PSWindows)
 
 ## Setup your repo
 

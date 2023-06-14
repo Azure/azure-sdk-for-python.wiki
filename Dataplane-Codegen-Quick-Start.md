@@ -72,9 +72,7 @@ In `rest repo`, there shall be `tspconfig.yaml` where `main.tsp` of your service
 
 ```yaml
 parameters:
-  "python-sdk-folder":
-    default: "{cwd}/azure-sdk-for-python/"
-  "service-directory-name":
+  "service-dir":
     default: "YOUR_SERVICE_DIRECRORY"
 
 emit: [
@@ -83,31 +81,19 @@ emit: [
 
 options:
   "@azure-tools/typespec-python":
-    "package-mode": "dataplane"
-    "package-name": "YOUR_PACKAGE_NAME"
-    "emitter-output-dir": "{python-sdk-folder}/sdk/{service-directory-name}/{package-name}"
+    package-mode: "dataplane"
+    package-dir: "YOUR_PACKAGE_NAME"
+    package-name: "{package-dir}"
 ```
 
-`YOUR_PACKAGE_NAME` is your package name; `YOUR_SERVICE_DIRECRORY` is SDK directory name. For example, assume that package name is "azure-ai-anomalydetector" and you want to put it in folder "azure-sdk-for-python/sdk/anomalydetector", then "YOUR_PACKAGE_NAME" is "azure-ai-anomalydetector" and "YOUR_SERVICE_DIRECRORY" is "anomalydetector"
+`YOUR_PACKAGE_NAME` is your package name; `YOUR_SERVICE_DIRECRORY` is SDK directory name. For example, assume that package name is "azure-ai-anomalydetector" and you want to put it in folder "azure-sdk-for-python/sdk/anomalydetector", then "YOUR_PACKAGE_NAME" is "azure-ai-anomalydetector" and "YOUR_SERVICE_DIRECRORY" is "sdk/anomalydetector"
 
-### 2. **Configure tsp-location.yaml**
+### 2. **Run cmd to generate the SDK**
 
-Make sure there are [tsp-location.yaml](https://github.com/Azure/azure-sdk-tools/blob/main/doc/common/Typespec-Project-Scripts.md#tsp-locationyaml) under your local `emitter-output-dir`(For new service, you may need to create the folder if it doesn't exist). Example:
-
-```yaml
-cleanup: false
-commit: 75ece9197dbac70ac0ba651c53a79c1841944be2
-directory: specification/cognitiveservices/AnomalyDetector
-repo: Azure/azure-rest-api-specs
-```
-
-### 3. **Run cmd to generate the SDK**
-
-Step into root folder of `SDK repo` and replace `YOUR_TARGET_SDK_FOLDER` with your real SDK folder (like "sdk\anomalydetector\azure-ai-anomalydetector"), then run. Be sure you have Powershell 7+ (https://aka.ms/PSWindows)
+Step into root folder of `SDK repo` and replace `YOUR_REMOTE_TSPCONFIG_URL` with real value (like "https://github.com/Azure/azure-rest-api-specs/blob/main/specification/cognitiveservices/AnomalyDetector/tspconfig.yaml"), then run. Be sure you have Powershell 7+ (https://aka.ms/PSWindows)
 
 ``` yaml
-PS D:\dev\azure-sdk-for-python> pwsh eng\common\scripts\TypeSpec-Project-Sync.ps1 YOUR_TARGET_SDK_FOLDER
-PS D:\dev\azure-sdk-for-python> pwsh eng\common\scripts\TypeSpec-Project-Generate.ps1 YOUR_TARGET_SDK_FOLDER
+PS D:\dev\azure-sdk-for-python> pwsh eng\common\scripts\TypeSpec-Project-Sync.ps1 YOUR_REMOTE_TSPCONFIG_URL
 ```
 
 # What to do after generating the SDK code

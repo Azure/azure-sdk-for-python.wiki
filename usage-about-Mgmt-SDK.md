@@ -6,7 +6,8 @@ from azure.mgmt.network import NetworkManagementClient
 
 client = NetworkManagementClient(credential=DefaultAzureCredential(), subscription_id="subid")
 
-# 1: With native model
+# 1: with json-like object
+
 response = client.public_ip_addresses.begin_create_or_update(
     resource_group_name="rg1",
     public_ip_address_name="test-ip",
@@ -14,7 +15,7 @@ response = client.public_ip_addresses.begin_create_or_update(
 ).result()
 print(response.as_dict())
 
-# 2: with json-like object
+# 2: With native model
 from azure.mgmt.network.models import PublicIPAddress, PublicIPAddressDnsSettings
 parameters = PublicIPAddress(location="eastus", dns_settings=PublicIPAddressDnsSettings(domain_name_label="dnslbl"))
 response = client.public_ip_addresses.begin_create_or_update(

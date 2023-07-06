@@ -7,7 +7,6 @@ from azure.mgmt.network import NetworkManagementClient
 client = NetworkManagementClient(credential=DefaultAzureCredential(), subscription_id="subid")
 
 # 1: with json-like object
-
 response = client.public_ip_addresses.begin_create_or_update(
     resource_group_name="rg1",
     public_ip_address_name="test-ip",

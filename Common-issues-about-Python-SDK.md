@@ -25,12 +25,12 @@ An operation named `create_or_update/begin_create_or_update` of Python SDK usual
     ).result()
 ```
 
-Users may have confuse: **why can't I set the filed directly but have to get the existing resource filed?** Here is [guideline about PUT](https://www.geeksforgeeks.org/difference-between-put-and-patch-request/):
+Users may have confusion: **why can't I set the filed directly but have to get the existing resource filed?** Here is [guideline about PUT](https://www.geeksforgeeks.org/difference-between-put-and-patch-request/):
 ![image](https://github.com/Azure/azure-sdk-for-python/assets/70930885/a19c6ce3-53bf-472c-a255-cb5e17c00e67)
 
 So the question becomes: **Why does `PUT` has such strange limitations when update existing resource?** To explain the question, let us assume special scenarios:
 
-- User A want to delete a field X, so A doesn't set the filed X and think: **Now that I don't set X, service shall delete X**
-- User B want to delete a field X, so B doesn't set the filed X and think: **Now that I don't set X, service shall keep X same as before**
+- User A want to delete a field X, so A set the filed X with None and think: **Now that I set X with None, service shall delete X**
+- User B want to update a field Y, so B only set the filed Y and think: **Now that I don't set X and it shall be None, service shall keep X same as before**
 
-Why is there such ambiguity? **It is caused by the meaning of `None`**(in other language, it may be named `null`/`undefined`). `None` has two kinds of different meaning in nature: **delete it or keep it same as before**. To eliminate the ambiguity, `PUT` adopts meaning that `delete it` so if users want to update existing resource, they have to get all the filed of the resource and update specific feild.
+Why is there such ambiguity? **It is caused by the meaning of `None`**(in other language, it may be named `null`/`undefined`/...). `None` has two kinds of different meaning in nature: **delete it or keep it same as before**. To eliminate the ambiguity, `PUT` adopts meaning that `delete it` so if users want to update existing resource, they have to get all the filed of the resource and update specific feild.

@@ -30,5 +30,7 @@ Users may have confuse: **why can't I set the filed directly but have to get the
 
 So the question becomes: **Why does `PUT` has such strange limitations when update existing resource?** To explain the question, let us assume special scenarios:
 
-- User A want to delete a field X, so A doesn't set the filed X and think: **Now that I don't set X, server shall delete X**
-- User B want to delete a field X, so B doesn't set the filed X and think: **Now that I don't set X, server shall keep X same as before**
+- User A want to delete a field X, so A doesn't set the filed X and think: **Now that I don't set X, service shall delete X**
+- User B want to delete a field X, so B doesn't set the filed X and think: **Now that I don't set X, service shall keep X same as before**
+
+Why is there such ambiguity? **It is caused by the meaning of `None`**(in other language, it may be named `null`/`undefined`). `None` has two kinds of different meaning in nature: **delete it or keep it same as before**. To eliminate the ambiguity, `PUT` adopts meaning that `delete it` so if users want to update existing resource, they have to get all the filed of the resource and update specific feild.

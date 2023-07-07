@@ -35,7 +35,7 @@ So the question becomes: **Why does `PUT` has such strange limitations when upda
 
 Why is there such ambiguity? **It is caused by the meaning of `None`**(in other language, it may be named `null`/`undefined`/...). `None` has two kinds of different meaning in nature: **delete it or keep it same as before**. To eliminate the ambiguity, `PUT` adopts meaning that `delete it` so if users want to update existing resource, they have to get all the filed of the resource and update specific feild.
 
-# Operation 
+# Different ways to set body parameter of an operation 
 Usually, operation has a body parameter corresponding to http request body. For Python SDK users, there are 2 ways to set the body parameter.
 ```python
 from azure.identity import DefaultAzureCredential

@@ -1,0 +1,34 @@
+This doc clarify some common misunderstandings about Python SDK
+
+# How to update an existing resource with `create_or_update/begin_create_or_update`
+
+An operation named `create_or_update/begin_create_or_update` of Python SDK usually matches `PUT`. To update a filed of existing resource, users must do like:
+```python
+    ...
+    # get all fileds of existing resource
+    agent_pool = client.agent_pools.get(
+        resource_group_name="rg1",
+        resource_name="clustername1",
+        agent_pool_name="agentpool1",
+    )
+ 
+    agent_pool.max_count = 10
+    agent_pool.min_count = 1
+    # change any filed that you want
+    #...
+ 
+    response = client.agent_pools.begin_create_or_update(
+        resource_group_name="rg1",
+        resource_name="clustername1",
+        agent_pool_name="agentpool1",
+        parameters=agent_pool,
+    ).result()
+```
+
+Users may have confuse: **why can't I set the filed directly but have to get the existing resource filed?** Here is [guideline about PUT](https://www.geeksforgeeks.org/difference-between-put-and-patch-request/):
+![image](https://github.com/Azure/azure-sdk-for-python/assets/70930885/a19c6ce3-53bf-472c-a255-cb5e17c00e67).
+
+So the question becomes: **Why does `PUT` has such strange limitations when update existing resource?** To explain the question, let us assume special scenarios:
+
+- User A want to delete a field X, so A doesn't set the filed X and think: **Now that I don't set X, server shall delete X**
+- User B want to delete a field X, so B doesn't set the filed X and think: **Now that I don't set X, server shall keep X same as before**

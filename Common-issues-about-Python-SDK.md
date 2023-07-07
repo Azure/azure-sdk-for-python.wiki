@@ -1,4 +1,4 @@
-This doc clarify some common misunderstandings about Python SDK
+This doc clarify some common misunderstandings about Python SDK.
 
 # How to update an existing resource with `create_or_update/begin_create_or_update`
 
@@ -26,7 +26,7 @@ An operation named `create_or_update/begin_create_or_update` of Python SDK usual
 ```
 
 Users may have confuse: **why can't I set the filed directly but have to get the existing resource filed?** Here is [guideline about PUT](https://www.geeksforgeeks.org/difference-between-put-and-patch-request/):
-![image](https://github.com/Azure/azure-sdk-for-python/assets/70930885/a19c6ce3-53bf-472c-a255-cb5e17c00e67).
+![image](https://github.com/Azure/azure-sdk-for-python/assets/70930885/a19c6ce3-53bf-472c-a255-cb5e17c00e67)
 
 So the question becomes: **Why does `PUT` has such strange limitations when update existing resource?** To explain the question, let us assume special scenarios:
 

@@ -63,3 +63,26 @@ print(response.as_dict())
 ```
 
 In model, the signature name is snake-case like `domain_name_label`; in json-like object, the name is camel-case like `domainNameLabel`
+
+# Debug guide
+This guide is to help Python SDK users to get the process about how SDK call REST api
+(1) Copy the following code in your `.py` file
+
+```python
+import sys
+import logging
+
+logging.basicConfig(level=logging.DEBUG,
+                    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+                    stream=sys.stdout)
+```
+(2) set `logging_enable=True` when calling operation:
+```python
+client.operation_group.operation(..., logging_enable=True)
+```
+(3) Run your `.py` you could find the log info in screen. It is convenient to get the process about how SDK call REST api:
+
+![image](https://github.com/Azure/azure-sdk-for-python/assets/70930885/d88fd936-e46f-45a2-a180-1eed4712c41a)
+
+
+

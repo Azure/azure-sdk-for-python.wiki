@@ -65,7 +65,8 @@ print(response.as_dict())
 In model, the signature name is snake-case like `domain_name_label`; in json-like object, the name is camel-case like `domainNameLabel`
 
 # Debug guide
-This guide is to help Python SDK users to get the process about how SDK call REST api
+This guide is to help Python SDK users to get the process about how SDK call REST api.
+
 (1) Copy the following code in your `.py` file
 
 ```python

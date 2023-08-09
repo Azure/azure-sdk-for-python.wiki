@@ -77,5 +77,5 @@ Please follow [What-to-do-after-generating-the-SDK-code-with-codegen](https://gi
 After [Create](#Create), there will be `READMD.md` under `swagger` folder of `output_folder`. If need to update the code, step into `swagger` folder and run the following command:
 
 ```
-autorest --version=3.9.2 --use=@autorest/python@6.6.0 --use=@autorest/modelerfour@4.25.0 README.md
+autorest --version=3.9.7 --use=@autorest/python@6.7.1 --use=@autorest/modelerfour@4.26.2 README.md
 ```

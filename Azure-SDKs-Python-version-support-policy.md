@@ -9,3 +9,4 @@ This page describes the support policy of Azure SDK. End of support means in SDK
 | 3.9 ([PEP 596](https://www.python.org/dev/peps/pep-0596/#lifespan))  | October 2025     | April 2026     |
 | 3.10 ([PEP 619](https://www.python.org/dev/peps/pep-0619/#lifespan)) | October 2026     | April 2027     |
 | 3.11 ([PEP 664](https://www.python.org/dev/peps/pep-0664/#lifespan)) | October 2027     | April 2028     |
+| 3.12 ([PEP 693](https://www.python.org/dev/peps/pep-0693/#lifespan)) | October 2028     | April 2029     |

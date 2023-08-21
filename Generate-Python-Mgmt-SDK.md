@@ -11,7 +11,7 @@ If you want to generate SDK locally, follow the steps:
 ## Prepare environment
 - [install autorest with npm](https://github.com/Azure/autorest/tree/main/packages/apps/autorest)
 - [install Python 3.7 or later](https://www.python.org/downloads/)
-- clone OpenApi repo [azure-rest-api-specs](https://github.com/Azure/azure-rest-api-specs) locally
+- clone OpenApi repo [azure-rest-api-specs](https://github.com/Azure/azure-rest-api-specs) locally (make sure it contains your swagger content)
 - clone SDK repo [azure-sdk-for-python](https://github.com/Azure/azure-sdk-for-python) locally
 ## generate code
 Assume OpenApi repo and SDK repo are in folder `D:\` and your service name is `myservice`, run:

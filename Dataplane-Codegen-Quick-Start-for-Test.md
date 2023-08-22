@@ -113,6 +113,10 @@ SCHEMAREGISTRY_GROUP=realgroup
 
    Please follow [register-sanitizers](https://github.com/Azure/azure-sdk-for-python/blob/main/doc/dev/test_proxy_migration_guide.md#register-sanitizers) to avoid exposing secrets, and you can also refer to [other services](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/loadtestservice/azure-developer-loadtesting/tests/conftest.py).
 
+8. Migrate recording files out of SDK repo
+
+   Please follow https://github.com/Azure/azure-sdk-for-python/blob/main/doc/dev/recording_migration_guide.md to migrate the files out of SDK repo. If it has been complete, please follow https://github.com/Azure/azure-sdk-for-python/blob/main/doc/dev/tests.md#update-test-recordings to push your updated recording files.
+
 8. Update ci.yml
 
    Please add `TestProxy: true` between `ServiceDirectory` and `Artifacts:` if it is not defined in ci.yml like [here](https://github.com/Azure/azure-sdk-for-python/blob/0e104a6c129c6c59309d4bfbe2d525dc1b71c1a7/sdk/purview/ci.yml#L31)

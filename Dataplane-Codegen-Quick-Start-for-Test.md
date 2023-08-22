@@ -115,7 +115,7 @@ SCHEMAREGISTRY_GROUP=realgroup
 
 8. Migrate recording files out of SDK repo
 
-   Please follow https://github.com/Azure/azure-sdk-for-python/blob/main/doc/dev/recording_migration_guide.md to migrate the files out of SDK repo. If it has been complete, please follow https://github.com/Azure/azure-sdk-for-python/blob/main/doc/dev/tests.md#update-test-recordings to push your updated recording files.
+   Please follow [recording_migration_guide](https://github.com/Azure/azure-sdk-for-python/blob/main/doc/dev/recording_migration_guide.md) to migrate the files out of SDK repo. If it has been complete, please follow [update-test-recordings](https://github.com/Azure/azure-sdk-for-python/blob/main/doc/dev/tests.md#update-test-recordings) to push your updated recording files.
 
 8. Update ci.yml
 

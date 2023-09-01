@@ -90,7 +90,15 @@ options:
 
 ### 2. **Run cmd to generate the SDK**
 
-Step into root folder of `SDK repo` and replace `YOUR_REMOTE_TSPCONFIG_URL` with real value (like "https://github.com/Azure/azure-rest-api-specs/blob/ea224bf1a33940378b81a596b3d23e6dbf4af0f4/specification/cognitiveservices/AnomalyDetector/tspconfig.yaml"), then run. Be sure you have [Powershell 7+](https://aka.ms/PSWindows)
+Go into your SDK folder, and simply call:
+
+```shell
+tox -e run generate
+```
+
+Note: To know more about tox, read our [contributing guidelines](https://github.com/Azure/azure-sdk-for-python/blob/main/CONTRIBUTING.md#example-usage-of-the-common-azure-sdk-for-python-toxini)
+
+If you merged a new version of your TypeSpec and you want to reference it, first step into root folder of `SDK repo` and replace `YOUR_REMOTE_TSPCONFIG_URL` with real value (like "https://github.com/Azure/azure-rest-api-specs/blob/ea224bf1a33940378b81a596b3d23e6dbf4af0f4/specification/cognitiveservices/AnomalyDetector/tspconfig.yaml"), then run. Be sure you have [Powershell 7+](https://aka.ms/PSWindows)
 
 ``` yaml
 PS D:\dev\azure-sdk-for-python> pwsh eng\common\scripts\TypeSpec-Project-Process.ps1 YOUR_REMOTE_TSPCONFIG_URL

@@ -93,7 +93,7 @@ options:
 Go into your SDK folder, and simply call:
 
 ```shell
-tox -e run generate
+tox run -e generate
 ```
 
 Note: To know more about tox, read our [contributing guidelines](https://github.com/Azure/azure-sdk-for-python/blob/main/CONTRIBUTING.md#example-usage-of-the-common-azure-sdk-for-python-toxini)

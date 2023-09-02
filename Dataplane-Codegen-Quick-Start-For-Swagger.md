@@ -117,6 +117,8 @@ If you want to go run autorest post processing on your SDK, you'll need to add t
 autorest-post-process = true
 ```
 
+> Note: To learn more about tox, read our [contributing guidelines](https://github.com/Azure/azure-sdk-for-python/blob/main/CONTRIBUTING.md#example-usage-of-the-common-azure-sdk-for-python-toxini).
+
 4. **Add necessary files under  ${PROJECT_ROOT}**
 
    For a complete package, there are some other files you need to add:

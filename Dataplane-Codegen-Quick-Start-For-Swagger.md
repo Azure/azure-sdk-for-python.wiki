@@ -104,10 +104,17 @@ We are working on to automatically generate everything right now, but currently 
 
 3. **Run autorest to generate the SDK**
 
-   Now you can run this command in swagger folder you just created.
+   Now you can run this command using tox to generate your SDK:
 
 ```
-autorest --version=3.9.7 --use=@autorest/python@6.7.1 --use=@autorest/modelerfour@4.26.2 README.md
+tox run -e generate
+```
+
+
+If you want to go run autorest post processing on your SDK, you'll need to add the following configuration to your pyproject.toml:
+```
+[tool.generate]
+autorest-post-process = true
 ```
 
 4. **Add necessary files under  ${PROJECT_ROOT}**

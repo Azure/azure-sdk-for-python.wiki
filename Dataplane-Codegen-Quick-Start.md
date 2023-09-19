@@ -73,7 +73,7 @@ In `rest repo`, there shall be `tspconfig.yaml` where `main.tsp` of your service
 ```yaml
 parameters:
   "service-dir":
-    default: "YOUR_SERVICE_DIRECRORY"
+    default: "YOUR_SERVICE_DIRECTORY"
 
 emit: [
   "@azure-tools/typespec-python",
@@ -86,7 +86,7 @@ options:
     package-name: "{package-dir}"
 ```
 
-`YOUR_PACKAGE_NAME` is your package name; `YOUR_SERVICE_DIRECRORY` is SDK directory name. For example, assume that package name is "azure-ai-anomalydetector" and you want to put it in folder "azure-sdk-for-python/sdk/anomalydetector", then "YOUR_PACKAGE_NAME" is "azure-ai-anomalydetector" and "YOUR_SERVICE_DIRECRORY" is "sdk/anomalydetector"
+`YOUR_PACKAGE_NAME` is your package name; `YOUR_SERVICE_DIRECTORY` is SDK directory name. For example, assume that package name is "azure-ai-anomalydetector" and you want to put it in folder "azure-sdk-for-python/sdk/anomalydetector", then "YOUR_PACKAGE_NAME" is "azure-ai-anomalydetector" and "YOUR_SERVICE_DIRECTORY" is "sdk/anomalydetector"
 
 ### 2. **Run cmd to generate the SDK**
 

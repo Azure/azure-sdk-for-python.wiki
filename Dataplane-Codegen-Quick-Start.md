@@ -90,13 +90,13 @@ options:
 
 ### 2. **Run cmd to generate the SDK**
 
-For initial set up, call:
+For initial set up, from the root of the SDK repo, call:
 
 ``` yaml
 PS D:\dev\azure-sdk-for-python> pwsh eng\common\scripts\TypeSpec-Project-Process.ps1 YOUR_REMOTE_TSPCONFIG_URL
 ```
 
-Go into your SDK folder, and simply call:
+To update your TypeSpec generated SDK, from your SDK folder, call:
 
 ```shell
 tox run -e generate

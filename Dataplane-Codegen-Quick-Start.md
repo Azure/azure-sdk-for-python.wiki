@@ -111,7 +111,7 @@ D:\dev\azure-sdk-for-python\sdk\contoso\azure-contoso-widget> tox run -e generat
 
 Note: To know more about tox, read our [contributing guidelines](https://github.com/Azure/azure-sdk-for-python/blob/main/CONTRIBUTING.md#example-usage-of-the-common-azure-sdk-for-python-toxini)
 
-The `tox run -e generate` call will look for a `tsp-location.yaml` file in your local directory. `tsp-location.yaml` contains the configuration information that will be used to sync your TypeSpec project and generate your SDK. Please make sure that the commit is targeting the correct TypeSpec file updates you wish to generate your SDK from.
+The `tox run -e generate` call will look for a `tsp-location.yaml` file in your local directory. `tsp-location.yaml` contains the configuration information that will be used to sync your TypeSpec project and generate your SDK. Please make sure that the commit is targeting the correct TypeSpec project updates you wish to generate your SDK from.
 
 # What to do after generating the SDK code
 

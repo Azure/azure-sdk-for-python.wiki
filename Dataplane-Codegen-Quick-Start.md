@@ -90,22 +90,28 @@ options:
 
 ### 2. **Run cmd to generate the SDK**
 
-For initial set up, from the root of the SDK repo, call:
-
-``` yaml
-PS D:\dev\azure-sdk-for-python> pwsh eng\common\scripts\TypeSpec-Project-Process.ps1 YOUR_REMOTE_TSPCONFIG_URL
+Install `tsp-client` CLI tool:
+```
+npm install -g @azure-tools/typespec-client-generator-cli
 ```
 
-To update your TypeSpec generated SDK, from your SDK folder, call:
+For initial set up, from the root of the SDK repo, call:
 
 ```shell
-tox run -e generate
+D:\dev\azure-sdk-for-python> tsp-client init YOUR_REMOTE_TSPCONFIG_URL
+```
+
+> An example of YOUR_REMOTE_TSPCONFIG_URL is https://github.com/Azure/azure-rest-api-specs/blob/ea224bf1a33940378b81a596b3d23e6dbf4af0f4/specification/constoso/ContosoWidget/tspconfig.yaml
+
+To update your TypeSpec generated SDK, from your SDK folder using the configuration in your tsp-location.yaml, call:
+
+```shell
+D:\dev\azure-sdk-for-python\sdk\contoso\azure-contoso-widget> tox run -e generate -c ..\..\..\eng\tox\tox.ini --root .
 ```
 
 Note: To know more about tox, read our [contributing guidelines](https://github.com/Azure/azure-sdk-for-python/blob/main/CONTRIBUTING.md#example-usage-of-the-common-azure-sdk-for-python-toxini)
 
-If you merged a new version of your TypeSpec and you want to reference it, first step into root folder of `SDK repo` and replace `YOUR_REMOTE_TSPCONFIG_URL` with real value (like "https://github.com/Azure/azure-rest-api-specs/blob/ea224bf1a33940378b81a596b3d23e6dbf4af0f4/specification/cognitiveservices/AnomalyDetector/" where this url is pointing to the directory where your tspconfig.yaml is located), then run. Be sure you have [Powershell 7+](https://aka.ms/PSWindows)
-
+The `tox run -e generate` call will look for a `tsp-location.yaml` file in your local directory. `tsp-location.yaml` contains the configuration information that will be used to sync your TypeSpec project and generate your SDK. Please make sure that the commit is targeting the correct TypeSpec file updates you wish to generate your SDK from.
 
 # What to do after generating the SDK code
 

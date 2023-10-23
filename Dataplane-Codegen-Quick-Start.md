@@ -18,8 +18,6 @@ For more questions and general overview of the process, please refer to https://
 
 - [Node.js 16 LTS](https://nodejs.org/en/download/) or later is required
 
-- [Powershell 7+ on Windows](https://aka.ms/PSWindows). Also available on [Linux](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-linux).
-
 ## Setup your repo
 
 - Fork and clone the [azure-sdk-for-python](https://github.com/Azure/azure-sdk-for-python) repo (we call it's name `SDK repo` and it's absolute path)

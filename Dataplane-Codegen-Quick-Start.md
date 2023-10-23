@@ -103,7 +103,7 @@ D:\dev\azure-sdk-for-python> tsp-client init YOUR_REMOTE_TSPCONFIG_URL
 
 > An example of YOUR_REMOTE_TSPCONFIG_URL is https://github.com/Azure/azure-rest-api-specs/blob/ea224bf1a33940378b81a596b3d23e6dbf4af0f4/specification/constoso/ContosoWidget/tspconfig.yaml
 
-To update your TypeSpec generated SDK, from your SDK folder using the configuration in your tsp-location.yaml, call:
+To update your TypeSpec generated SDK, go to your SDK folder where your tsp-location.yaml is located, call:
 
 ```shell
 D:\dev\azure-sdk-for-python\sdk\contoso\azure-contoso-widget> tox run -e generate -c ..\..\..\eng\tox\tox.ini --root .

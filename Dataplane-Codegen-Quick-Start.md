@@ -16,7 +16,7 @@ For more questions and general overview of the process, please refer to https://
     - sudo apt install python3-pip
     - sudo apt install python3.{?}-venv explicitly if needed
 
-- [Node.js 16 LTS](https://nodejs.org/en/download/) or later is required
+- [Node.js 18.3 LTS](https://nodejs.org/en/download/) or later is required
 
 ## Setup your repo
 

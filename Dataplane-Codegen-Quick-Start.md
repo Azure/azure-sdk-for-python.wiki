@@ -32,7 +32,7 @@ Two key pieces of information for your project are the `service_name` and `packa
 
 The `service_name` is the short name for the Azure service. The `service_name` should match across all the SDK language repos
 and should be name of the directory in the specification folder of the azure-rest-api-specs repo that contains the REST API definition file.
-An example is Service Bus, whose API definitions are in the `specifications/servicebus` folder of the azure-rest-api-specs repo,
+An example is Service Bus, whose API definitions are in the `specification/servicebus` folder of the azure-rest-api-specs repo,
 and uses the `service_name` "servicebus".
 Not every service follows this convention, but it should be the standard unless there are strong reasons to deviate.
 

@@ -83,6 +83,10 @@ If there's already a `ci.yml` file in your project path. then the only thing you
 
 Usually, `safeName` is derived from `package name` by removing all `-`. For example: [webpubwub](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/webpubsub/ci.yml), [purview](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/purview/ci.yml)
 
+## Configuring CODEOWNERS
+
+If a new module group is being added, which requires adding a new sub-folder directory under `sdk`, you'll want to add a new entry to [CODEOWNERS](https://github.com/Azure/azure-sdk-for-python/blob/main/.github/CODEOWNERS). This allows GitHub to automatically assign the specified users as reviewers to all PRs opened against the new module group.
+
 ## Release
 
 Here is the [Release Checklist](https://dev.azure.com/azure-sdk/internal/_wiki/wikis/internal.wiki/8/Release-Checklist?anchor=prepare-release-script) you should know before release. Once ready, make the PR to https://github.com/Azure/azure-sdk-for-python. After the PR is merged, it is time to release package.

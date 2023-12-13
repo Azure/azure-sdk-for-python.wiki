@@ -35,7 +35,7 @@ pip install wheel
 python setup.py bdist_wheel
 ```
 
-## Create/Update the `ci.yaml`
+## Create/Update the `ci.yml`
 
 Now, if everything looks good to you, you can submit a PR in [azure-sdk-for-python](https://github.com/Azure/azure-sdk-for-python) repo with all the changes you made above. Before you do that, you need to add/update the `ci.yml` file. Depends on whether there's already one in `sdk/{servicename}` folder.
 
@@ -77,11 +77,11 @@ extends:
       safeName: { safeName }
 ```
 
-Please change the `{service_name}`, `Artifacts name` and `safeName` into yours.
+Please change the `{service_name}`, `{package_name}` and `{safeName}` into yours.
 
-If there's already a `ci.yml` file in your project path. then the only thing you need to do is to add the `Artifacts name` and `safeName` of yours into that `ci.yml`. 
+If there's already a `ci.yml` file in your project path. then the only thing you need to do is to add the `package_name` and `safeName` of yours into that `ci.yml`. 
 
-Usually, `Artifacts name` is same with `package name` and remove `-`  in `Artifacts name` to get `safeName`. Example: [webpubwub](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/webpubsub/ci.yml), [purview](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/purview/ci.yml)
+Usually, `safeName` is derived from `package name` by removing all `-`. For example: [webpubwub](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/webpubsub/ci.yml), [purview](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/purview/ci.yml)
 
 ## Release
 

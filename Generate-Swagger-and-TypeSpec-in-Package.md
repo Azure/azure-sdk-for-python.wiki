@@ -32,10 +32,10 @@ From the command line in your package folder (`../azure-sdk-for-python/sdk/packa
 To ensure that the Swagger generated code gets included in the package's API in `package-name/_patch.py` import the legacy code.
 
 `````
-`from ._legacy import (`
-`EventGridPublisherClient,`
-`SystemEvents,`
-`)`
+from ._legacy import (
+EventGridPublisherClient,
+SystemEvents,
+)
 `````
 
 An example beta package can be found [here](https://github.com/Azure/azure-sdk-for-python/tree/feature/eventgrid/sdk/eventgrid/azure-eventgrid)

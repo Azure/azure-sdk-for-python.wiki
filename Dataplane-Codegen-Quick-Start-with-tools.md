@@ -2,7 +2,7 @@ The documentation describes how to generate Dataplane Codegen code with tools qu
 
 # Prerequisites
 
-- [Python 3.7](https://www.python.org/downloads/windows/) or later is required
+- [Python 3.8](https://www.python.org/downloads/windows/) or later is required
 
 - [Nodejs 14.x.x](https://nodejs.org/download/release/latest-v14.x/) or later is required
 

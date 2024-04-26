@@ -85,5 +85,31 @@ client.operation_group.operation(..., logging_enable=True)
 
 ![image](https://github.com/Azure/azure-sdk-for-python/assets/70930885/d88fd936-e46f-45a2-a180-1eed4712c41a)
 
+# Build private package with PR
+
+This part will show how to build private package(e.g. `azure-mgmt-devcenter`) locally with a [PR](https://github.com/Azure/azure-sdk-for-python/pull/35049):
+
+1. Install dependencies
+```
+PS D:\dev\azure-sdk-for-python> pip install wheel
+```
+
+2. pull the target branch
+![image](https://github.com/Azure/azure-sdk-for-python/assets/70930885/a0762b7e-1b80-4a1c-958a-44c53b610928)
+Github shows the branch with `azure-sdk:t2-devcenter-2024-04-03-14415`, which contains remote repo name `azure-sdk` and branch name `t2-devcenter-2024-04-03-14415`
+```
+PS D:\dev\azure-sdk-for-python> git remote add azure-sdk https://github.com/azure-sdk/azure-sdk-for-python.git
+PS D:\dev\azure-sdk-for-python> git fetch azure-sdk t2-devcenter-2024-04-03-14415
+PS D:\dev\azure-sdk-for-python> git checkout t2-devcenter-2024-04-03-14415
+```
+
+3. Step into target package folder where `setup.py` is
+```
+PS D:\dev\azure-sdk-for-python\sdk\devcenter\azure-mgmt-devcenter> python setup.py bdist_wheel
+```
+Then you can get the private package at `dist` folder:
+![image](https://github.com/Azure/azure-sdk-for-python/assets/70930885/ef927e5b-b7c3-4cdc-941a-ab933299d40d)
+
+
 
 

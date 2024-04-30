@@ -104,8 +104,14 @@ PS D:\dev\azure-sdk-for-python> git checkout t2-devcenter-2024-04-03-14415
 ```
 
 3. Step into target package folder where `setup.py` is
+
+Run and get `.whl` 
 ```
 PS D:\dev\azure-sdk-for-python\sdk\devcenter\azure-mgmt-devcenter> python setup.py bdist_wheel
+```
+
+Run and get `.zip`
+```
 PS D:\dev\azure-sdk-for-python\sdk\devcenter\azure-mgmt-devcenter> python setup.py sdist --format=zip
 ```
 Then you can get the private package at `dist` folder:

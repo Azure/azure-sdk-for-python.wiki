@@ -71,6 +71,8 @@ options:
     package-dir: "YOUR_PACKAGE_NAME"
     package-name: "{package-dir}"
     flavor: "azure"
+    generate-test: true
+    generate-sample: true
 ```
 
 `YOUR_PACKAGE_NAME` is your package name; `YOUR_SERVICE_DIRECTORY` is SDK directory name. For example, assume that package name is "azure-mgmt-webpubsub" and you want to put it in folder "azure-sdk-for-python/sdk/webpubsub", then "YOUR_PACKAGE_NAME" is "azure-mgmt-webpubsub" and "YOUR_SERVICE_DIRECTORY" is "sdk/webpubsub"

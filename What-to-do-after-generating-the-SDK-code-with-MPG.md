@@ -74,7 +74,7 @@ Please change the `{service_name}`, `{package_name}` and `{safeName}` into yours
 
 If there's already a `ci.yml` file in your project path. then the only thing you need to do is to add the `package_name` and `safeName` of yours into that `ci.yml`. 
 
-Usually, `safeName` is derived from `package name` by removing all `-`. For example: [webpubwub](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/webpubsub/ci.yml), [purview](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/purview/ci.yml)
+Usually, `safeName` is derived from `package name` by removing all `-`. For example: [webpubwub](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/webpubsub/ci.yml).
 
 ## Configuring CODEOWNERS
 

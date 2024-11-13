@@ -90,11 +90,11 @@ DPG can only help you generate SDK code, there is something you need to update m
 
 #### CHANGELOG.md
 
-CHANGELOG can help customers know the change of new version quicky, so you need to update the it according to the change of this new version. It is also necessary to update release date like `1.0.0b1 (2022-02-02)`(rough time is fine and no need to be very accurate)
+CHANGELOG can help customers know the change of new version quicky, so you need to update the it according to the change of this new version. It is also necessary to update release date like `1.0.0b1 (2022-02-02)`(rough time is fine and no need to be very accurate).
 
 #### Version Number
 
-You shall update the version number according to [package version rule](https://github.com/Azure/azure-sdk-for-python/blob/main/doc/dev/package_version/package_version_rule.md)
+You shall update the version number according to [package version rule](https://github.com/Azure/azure-sdk-for-python/blob/main/doc/dev/package_version/package_version_rule.md).
 
 ### Fix CI for PR
-You may meet the CI failures after submitting the PR, so please refer to [How-to-fix-CI](https://github.com/Azure/azure-sdk-for-python/wiki/How-to-fix-CI) to fix it
+You may meet the CI failures after submitting the PR, so please refer to [How-to-fix-CI](https://github.com/Azure/azure-sdk-for-python/wiki/How-to-fix-CI) to fix it.

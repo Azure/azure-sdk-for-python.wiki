@@ -6,7 +6,7 @@ The doc will show how to add testcase for Management Plane Codegen SDK quickly.
 
 It is recommended to do your development work in Python3
 
-* Python 3.9: Use the [python website](https://www.python.org/downloads/) or the one-click experience from the [Windows store](https://www.microsoft.com/p/python-39/9p7qfqmjrfp7) (Windows only).
+* Python 3.8+: Use the [python website](https://www.python.org/downloads/) or the one-click experience from the [Windows store](https://www.microsoft.com/p/python-39/9p7qfqmjrfp7) (Windows only).
 
 ```cmd
 C:\Users> python -m venv venv-sdk
@@ -43,6 +43,7 @@ Prepare `subcription_id`, `tenant_id`, `client_id` and `client_secret` through [
 In the `tests` directory create a file with the naming pattern `test_<what_you_are_testing>.py`. The base of each testing file will be roughly the same:
 
 1. add `conftest.py`
+
 The content is:
 ```
 import os
@@ -78,13 +79,13 @@ def add_sanitizers(test_proxy):
 
 ```python
 import pytest
-from azure.mgmt.schemaregistry import SchemaRegistryClient
+from azure.mgmt.schemaregistry import SchemaRegistryMgmtClient
 
 from devtools_testutils import AzureMgmtRecordedTestCase, RandomNameResourceGroupPreparer, recorded_by_proxy
 
 class TestSchemaRegistry(AzureMgmtRecordedTestCase):
     def setup_method(self, method):
-        self.client = self.create_mgmt_client(SchemaRegistryClient)
+        self.client = self.create_mgmt_client(SchemaRegistryMgmtClient)
 
     @RandomNameResourceGroupPreparer(location="eastus")
     @recorded_by_proxy

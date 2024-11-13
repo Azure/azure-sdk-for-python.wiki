@@ -102,4 +102,4 @@ The `tsp-client update` call will look for a `tsp-location.yaml` file in your lo
 
 # What to do after generating the SDK code
 
-The generated code is not enough to release at once and you need to update it for better usage experience. Please follow [What to do after generating the SDK code with codegen](https://github.com/Azure/azure-sdk-for-python/wiki/What-to-do-after-generating-the-SDK-code-with-codegen) to check the code. 
+The generated code is not enough to release at once and you need to update it for better usage experience. Please follow [What to do after generating the SDK code with MPG](https://github.com/Azure/azure-sdk-for-python/wiki/What-to-do-after-generating-the-SDK-code-with-MPG) to check the code. 

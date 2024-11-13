@@ -1,0 +1,103 @@
+Getting Started - Generate MGMT SDK With MPG and Typespec
+================================================================
+
+# Prerequisites
+
+- Python 3.8 or later is required
+  - [download for windows](https://www.python.org/downloads/windows/)
+  - linux
+    - sudo apt install python3
+    - sudo apt install python3-pip
+    - sudo apt install python3.{?}-venv explicitly if needed
+
+- [Node.js 18.3 LTS](https://nodejs.org/en/download/) or later is required
+
+## Setup your repo
+
+- Fork and clone the [azure-sdk-for-python](https://github.com/Azure/azure-sdk-for-python) repo (we call it's name `SDK repo` and it's absolute path)
+
+- Create a branch in SDK repo to work in
+
+- Make sure your typespec definition is merged into `main` branch of [public rest repo](https://github.com/Azure/azure-rest-api-specs) (we call it `rest repo`)
+
+## Project service name and package name
+
+Two key pieces of information for your project are the `service_name` and `package_name`.
+
+The `service_name` is the short name for the Azure service. The `service_name` should match across all the SDK language repos
+and should be name of the directory in the specification folder of the azure-rest-api-specs repo that contains the REST API definition file.
+An example is Service Bus, whose API definitions are in the `specification/servicebus` folder of the azure-rest-api-specs repo,
+and uses the `service_name` "servicebus".
+Not every service follows this convention, but it should be the standard unless there are strong reasons to deviate.
+
+In Python, a project's `package name` is the name used to publish the package in [PyPI](https://pypi.org/).
+For management plane libraries, the `package_name` could be just `azure-mgmt-{service_name}`.
+An example is "azure-mgmt-servicebus".
+
+## Project folder structure
+
+Before we start, we probably should get to know the project folder for [SDK repo](https://github.com/Azure/azure-sdk-for-python).
+
+Normally, the folder structure would be something like:
+
+- `sdk/{service_name}/{package_name}`:  **the PROJECT_ROOT folder**
+- `/azure/mgmt/{module_name}` : folder where generated code is.
+- `/tests`: folder of test files 
+- `/samples`: folder of sample files 
+- `azure-mgmt-{module_name}`: package name. Usually, package name is same with part of **${PROJECT_ROOT} folder**. After release, you can find it in pypi. For example: you can find [azure-mgmt-webpubsub](https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/webpubsub/azure-mgmt-webpubsub) in [pypi](https://pypi.org/project/azure-mgmt-webpubsub/).
+- there are also some other files (like setup.py, README.md, etc.) which are necessary for a complete package.
+
+More details on the structure of Azure SDK repos is available in the [Azure SDK common repo](https://github.com/Azure/azure-sdk/blob/main/docs/policies/repostructure.md#sdk-directory-layout).
+
+## How to generate SDK code with MPG
+
+We are working on to automatically generate everything right now, but currently we still need some manual work to get a releasable package. Here're the steps of how to get the package.
+
+### 1. Configure python emitter in tspconfig.yaml
+
+In `rest repo`, there shall be `tspconfig.yaml` where `main.tsp` of your service is. Make sure there are configuration for Python SDK like:
+
+```yaml
+parameters:
+  "service-dir":
+    default: "YOUR_SERVICE_DIRECTORY"
+
+emit: [
+  "@azure-tools/typespec-python",
+]
+
+options:
+  "@azure-tools/typespec-python":
+    package-dir: "YOUR_PACKAGE_NAME"
+    package-name: "{package-dir}"
+    flavor: "azure"
+```
+
+`YOUR_PACKAGE_NAME` is your package name; `YOUR_SERVICE_DIRECTORY` is SDK directory name. For example, assume that package name is "azure-mgmt-webpubsub" and you want to put it in folder "azure-sdk-for-python/sdk/webpubsub", then "YOUR_PACKAGE_NAME" is "azure-mgmt-webpubsub" and "YOUR_SERVICE_DIRECTORY" is "sdk/webpubsub"
+
+### 2. **Run cmd to generate the SDK**
+
+Install `tsp-client` CLI tool:
+```
+npm install -g @azure-tools/typespec-client-generator-cli
+```
+
+For initial set up, from the root of the SDK repo, call:
+
+```shell
+D:\dev\azure-sdk-for-python> tsp-client init -c YOUR_REMOTE_TSPCONFIG_URL
+```
+
+> An example of YOUR_REMOTE_TSPCONFIG_URL is https://github.com/Azure/azure-rest-api-specs/blob/07c0f76f53ae661897e5eb3b47ec151dc2990c6b/specification/contosowidgetmanager/Contoso.Management/tspconfig.yaml
+
+To update your TypeSpec generated SDK, go to your SDK folder where your tsp-location.yaml is located, call:
+
+```shell
+D:\dev\azure-sdk-for-python\sdk\contoso\azure-mgmt-contoso> tsp-client update
+```
+
+The `tsp-client update` call will look for a `tsp-location.yaml` file in your local directory. `tsp-location.yaml` contains the configuration information that will be used to sync your TypeSpec project and generate your SDK. Please make sure that the commit is targeting the correct TypeSpec project updates you wish to generate your SDK from.
+
+# What to do after generating the SDK code
+
+The generated code is not enough to release at once and you need to update it for better usage experience. Please follow [What to do after generating the SDK code with codegen](https://github.com/Azure/azure-sdk-for-python/wiki/What-to-do-after-generating-the-SDK-code-with-codegen) to check the code. 

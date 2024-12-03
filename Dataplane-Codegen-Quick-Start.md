@@ -79,9 +79,9 @@ emit: [
 
 options:
   "@azure-tools/typespec-python":
-    package-mode: "dataplane"
     package-dir: "YOUR_PACKAGE_NAME"
     package-name: "{package-dir}"
+    flavor: "azure"
 ```
 
 `YOUR_PACKAGE_NAME` is your package name; `YOUR_SERVICE_DIRECTORY` is SDK directory name. For example, assume that package name is "azure-ai-anomalydetector" and you want to put it in folder "azure-sdk-for-python/sdk/anomalydetector", then "YOUR_PACKAGE_NAME" is "azure-ai-anomalydetector" and "YOUR_SERVICE_DIRECTORY" is "sdk/anomalydetector"

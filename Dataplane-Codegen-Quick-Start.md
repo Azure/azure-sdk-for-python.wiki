@@ -24,7 +24,7 @@ For more questions and general overview of the process, please refer to https://
 
 - Create a branch in SDK repo to work in
 
-- Make sure your typespec definition is merged into `main` branch of [public rest repo](https://github.com/Azure/azure-rest-api-specs) (we call it `rest repo`)
+- Make sure your typespec definition is merged into `main` branch of [public rest repo](https://github.com/Azure/azure-rest-api-specs) (we call it `rest repo`) or you already make a PR in `rest repo` so that you could get the github link of your typespec definition which contains commit id (e.g. https://github.com/Azure/azure-rest-api-specs/blob/46ca83821edd120552403d4d11cf1dd22360c0b5/specification/contosowidgetmanager/Contoso.WidgetManager/tspconfig.yaml)
 
 ## Project service name and package name
 

@@ -84,7 +84,7 @@ Before update the generated SDK code, it is better to know some key concepts abo
 ## Project service name and package name
 Two key pieces of information for your project are the service_name and package_name.
 
-The service_name is the short name for the Azure service. The service_name should match across all the SDK language repos and should be name of the directory in the specification folder of the azure-rest-api-specs repo that contains the REST API definition file. An example is Service Bus, whose API definitions are in the specification/servicebus folder of the azure-rest-api-specs repo, and uses the service_name "servicebus". Not every service follows this convention, but it should be the standard unless there are strong reasons to deviate.
+The `service_name` is the short name for the Azure service. The `service_name` should match across all the SDK language repos and should be name of the directory in the specification folder of the Rest repo that contains the REST API definition file. An example is Service Bus, whose API definitions are in the `specification/servicebus` folder of the Rest repo, and uses the service_name "servicebus". Not every service follows this convention, but it should be the standard unless there are strong reasons to deviate.
 
 In Python, a project's package name is the name used to publish the package in [PyPI](https://pypi.org/). For management plane libraries, the package_name could be just azure-mgmt-{service_name}. An example is "azure-mgmt-servicebus".
 
@@ -99,7 +99,7 @@ Normally, the folder structure would be something like:
 - /generated_tests: folder of auto-generated test files
 - /samples: folder of manual sample files
 - /generated_samples: folder of auto-generated sample files
-- azure-mgmt-{module_name}: package name. Usually, package name is same with part of ${PROJECT_ROOT} folder. After release, you can find it in pypi. For example: you can find azure-mgmt-webpubsub in pypi.
+- azure-mgmt-{module_name}: package name. Usually, package name is same with part of ${PROJECT_ROOT} folder. After release, you can find it in pypi. For example: you can find `azure-mgmt-webpubsub` in pypi.
 - there are also some other files (like setup.py, README.md, etc.) which are necessary for a complete package.
 
 More details on the structure of Azure SDK repos is available in the [Azure SDK common repo](https://github.com/Azure/azure-sdk/blob/main/docs/policies/repostructure.md#sdk-directory-layout).

@@ -1,56 +1,56 @@
-Getting Started - Generate MGMT SDK With MPG and Typespec
-================================================================
-
-# Prerequisites
-
-## Prepare basic environment
-- Python 3.8 or later is required
-  - [download for windows](https://www.python.org/downloads/windows/)
-  - linux
-    - sudo apt install python3
-    - sudo apt install python3-pip
-    - sudo apt install python3.{?}-venv explicitly if needed
-
-- [Node.js 18.3 LTS](https://nodejs.org/en/download/) or later is required
-
-## Setup your repo
-
-- Fork and clone the [azure-sdk-for-python](https://github.com/Azure/azure-sdk-for-python) repo (Let's call it `SDK repo`)
-- Fork and clone the [azure-rest-api-specs](https://github.com/Azure/azure-rest-api-specs) repo (Let's call it `Rest repo`)
-
-## Identify `tspconfig.yaml`
-
-Identify the tspconfig.yaml file for your package in the Rest repo and ensure there is a configuration for the Python SDK similar to that shown below and in [this example](https://github.com/Azure/azure-rest-api-specs/blob/85ed8fc06e19c902c95b531cbd8a643428d5f28d/specification/contosowidgetmanager/Contoso.Management/tspconfig.yaml#L18-L23)
-```yaml
-parameters:
-  "service-dir":
-    default: "sdk/SERVICE_DIRECTORY_NAME"
-options:
-  "@azure-tools/typespec-python":
-    package-dir: "azure-mgmt-PACKAGE_NAME"
-    package-name: "{package-dir}"
-    generate-test: true
-    generate-sample: true
-    flavor: "azure"
-```
-nit: please replace `SERVICE_DIRECTORY_NAME`/`PACKAGE_NAME` with real value as needed.
-
-## Install necessary dependencies
-1. Install `typespec-client-generator-cli` globally:
-```
-npm install -g @azure-tools/typespec-client-generator-cli
-```
-
-2. Create Python virtual environments and activate it:
-```
-PS C:\dev\azure-sdk-for-python> python -m venv .venv
-PS C:\dev\azure-sdk-for-python> .\.venv\Scripts\Activate.ps1 (Windows)
-   /C/dev/azure-sdk-for-python> source .venv/bin/activate (Linux)
-```
-3. Install Python dependencies:
-```
-(.venv) PS C:\dev\azure-sdk-for-python> python .\scripts\dev_setup.py -p azure-core
-(.venv) PS C:\dev\azure-sdk-for-python> pip install tox
+Getting Started - Generating Management SDK with MPG and Typespec  
+================================================================  
+   
+# Prerequisites  
+   
+## Setting Up Your Basic Environment  
+- Python 3.8 or newer is required  
+  - [Download for Windows](https://www.python.org/downloads/windows/)  
+  - For Linux:  
+    - Install Python 3 with `sudo apt install python3`  
+    - Install Python 3 Pip with `sudo apt install python3-pip`  
+    - If needed, install Python 3.{?}-venv with `sudo apt install python3.{?}-venv`  
+   
+- [Node.js 18.3 LTS](https://nodejs.org/en/download/) or newer is required  
+   
+## Preparing Your Repo  
+   
+- Fork and clone the [azure-sdk-for-python](https://github.com/Azure/azure-sdk-for-python) repo (Let's refer to it as the `SDK repo`)  
+- Fork and clone the [azure-rest-api-specs](https://github.com/Azure/azure-rest-api-specs) repo (We'll call this the `Rest repo`)  
+   
+## Identifying `tspconfig.yaml`  
+   
+Find the `tspconfig.yaml` file for your package in the Rest repo. Ensure there's a configuration for the Python SDK similar to the one shown below and in [this example](https://github.com/Azure/azure-rest-api-specs/blob/85ed8fc06e19c902c95b531cbd8a643428d5f28d/specification/contosowidgetmanager/Contoso.Management/tspconfig.yaml#L18-L23)  
+```yaml  
+parameters:  
+  "service-dir":  
+    default: "sdk/SERVICE_DIRECTORY_NAME"  
+options:  
+  "@azure-tools/typespec-python":  
+    package-dir: "azure-mgmt-PACKAGE_NAME"  
+    package-name: "{package-dir}"  
+    generate-test: true  
+    generate-sample: true  
+    flavor: "azure"  
+```  
+Note: Please replace `SERVICE_DIRECTORY_NAME`/`PACKAGE_NAME` with the actual values as needed.  
+   
+## Installing Necessary Dependencies  
+1. Install `typespec-client-generator-cli` globally:  
+```  
+npm install -g @azure-tools/typespec-client-generator-cli  
+```  
+   
+2. Create Python virtual environments and activate it:  
+```  
+PS C:\dev\azure-sdk-for-python> python -m venv .venv  
+PS C:\dev\azure-sdk-for-python> .\.venv\Scripts\Activate.ps1 (Windows)  
+   /C/dev/azure-sdk-for-python> source .venv/bin/activate (Linux)  
+```  
+3. Install Python dependencies:  
+```  
+(.venv) PS C:\dev\azure-sdk-for-python> python .\scripts\dev_setup.py -p azure-core  
+(.venv) PS C:\dev\azure-sdk-for-python> pip install tox  
 ```
 
 # Generate SDK
@@ -93,12 +93,12 @@ Before we start, we probably should get to know the project folder for SDK repo.
 
 Normally, the folder structure would be something like:
 
-- sdk/{service_name}/{package_name}: the PROJECT_ROOT folder.
-- /tests: folder of manual test files 
-- /generated_tests: folder of auto-generated test files
-- /samples: folder of manual sample files
-- /generated_samples: folder of auto-generated sample files
-- azure-mgmt-{module_name}: package name. Usually, package name is same with part of ${PROJECT_ROOT} folder. After release, you can find it in pypi. For example: you can find `azure-mgmt-webpubsub` in pypi.
+- `sdk/{service_name}/{package_name}`: the PROJECT_ROOT folder
+- `/tests`: folder of manual test files 
+- `/generated_tests`: folder of auto-generated test files
+- `/samples`: folder of manual sample files
+- `/generated_samples`: folder of auto-generated sample files
+- `azure-mgmt-{module_name}`: package name. Usually, package name is same with part of ${PROJECT_ROOT} folder. After release, you can find it in pypi. For example: you can find `azure-mgmt-webpubsub` in pypi.
 - there are also some other files (like setup.py, README.md, etc.) which are necessary for a complete package.
 
 More details on the structure of Azure SDK repos is available in the [Azure SDK common repo](https://github.com/Azure/azure-sdk/blob/main/docs/policies/repostructure.md#sdk-directory-layout).

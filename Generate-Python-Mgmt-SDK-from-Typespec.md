@@ -93,8 +93,7 @@ Before we start, we probably should get to know the project folder for SDK repo.
 
 Normally, the folder structure would be something like:
 
-- sdk/{service_name}/{package_name}: the PROJECT_ROOT folder
-/azure/mgmt/{module_name} : folder where generated code is.
+- sdk/{service_name}/{package_name}: the PROJECT_ROOT folder.
 - /tests: folder of manual test files 
 - /generated_tests: folder of auto-generated test files
 - /samples: folder of manual sample files

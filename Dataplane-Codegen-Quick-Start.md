@@ -74,7 +74,7 @@ parameters:
     default: "YOUR_SERVICE_DIRECTORY"
 
 emit: [
-  "@azure-tools/typespec-python",
+  "@azure-tools/typespec-autorest", // this value does not affect python code generation
 ]
 
 options:

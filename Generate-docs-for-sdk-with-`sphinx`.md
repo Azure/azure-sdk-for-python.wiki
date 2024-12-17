@@ -15,7 +15,7 @@ Project
 ```
 (1) create virtual environment, please refer to [venv](https://github.com/Azure/azure-sdk-for-python/wiki/Dataplane-Codegen-Quick-Start-with-tools#prepare-python-dev-environmentwindows) 
 
-(2) step into `Project`, download [docs.zip](https://github.com/user-attachments/files/18162132/docs.zip)
+(2) step into `Project`, download [docs.zip](https://github.com/user-attachments/files/18162132/docs.zip) and decompress it in your Project.
 
 (3) install your `Project` locally
 ```

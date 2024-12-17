@@ -15,28 +15,28 @@ Project
 ```
 (1) create virtual environment, please refer to [venv](https://github.com/Azure/azure-sdk-for-python/wiki/Dataplane-Codegen-Quick-Start-with-tools#prepare-python-dev-environmentwindows) 
 
-(2) step into `Project`, download [docs.zip](https://github.com/Azure/azure-sdk-for-python/files/9027362/docs.zip)
+(2) step into `Project`, download [docs.zip](https://github.com/user-attachments/files/18162132/docs.zip)
 
 (3) install your `Project` locally
 ```
-pip install -e .
+(venv) PS C:\dev\azure-sdk-for-python\sdk\apicenter\azure-mgmt-apicenter> pip install -e .
 ```
 
 (3) setp into `docs` and install dependency:
 ```
-pip install -r requirements.txt
+(venv) PS C:\dev\azure-sdk-for-python\sdk\apicenter\azure-mgmt-apicenter\docs> pip install -r requirements.txt
 ```
 (4) set environment variable:
 ```
-$env:SPHINX_APIDOC_OPTIONS="members,undoc-members,inherited-members"
+(venv) PS C:\dev\azure-sdk-for-python\sdk\apicenter\azure-mgmt-apicenter\docs> $env:SPHINX_APIDOC_OPTIONS="members,undoc-members,inherited-members"
 ```
 
 (5) build doc api:
 ```
-sphinx-apidoc -f -o . ..\azure
+(venv) PS C:\dev\azure-sdk-for-python\sdk\apicenter\azure-mgmt-apicenter\docs> sphinx-apidoc -f -o . ..\azure
 ```
 (6) generate html doc
 ```
-sphinx-build -b html . _build
+(venv) PS C:\dev\azure-sdk-for-python\sdk\apicenter\azure-mgmt-apicenter\docs>  sphinx-build -b html . _build
 ```
 Then you can find there will be `index.html` in folder `_build`. Every time when you update your sdk code, just repeat (5) and (6) to update the doc

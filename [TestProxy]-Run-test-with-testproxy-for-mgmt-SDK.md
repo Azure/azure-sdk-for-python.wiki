@@ -17,8 +17,6 @@ Getting Started - Run test with testproxy for mgmt SDK
   git clone https://github.com/Azure/azure-sdk-for-python.git
   ```
 
-- prepare [test proxy environment](https://github.com/Azure/azure-sdk-for-python/wiki/Prepare-test-proxy-for-Python-SDK-test)
-
 # How to Run Test
 
 - Setting environment variables (Powershell)

@@ -4,9 +4,9 @@ The doc will show how to add testcase for Dataplane Codegen SDK quickly.
 
 # Setup your development environment
 
-It is recommended to do your development work in Python3
+It is recommended to do your development work with the latest version of Python.
 
-* Python 3.9: Use the [python website](https://www.python.org/downloads/) or the one-click experience from the [Windows store](https://www.microsoft.com/p/python-39/9p7qfqmjrfp7) (Windows only).
+* Python 3.12: Use the [Python website](https://www.python.org/downloads/) or the one-click experience from the [Windows store](https://apps.microsoft.com/detail/9ncvdn91xzqp?hl=en-us&gl=US) (Windows only).
 
 ```cmd
 C:\Users> python -m venv venv-sdk
@@ -36,13 +36,15 @@ Next we will install our Python SDK to the virtual environment as an 'editable i
 
 # Prepare credentials
 
-Prepare `subcription_id`, `tenant_id`, `client_id` and `client_secret` through [Azure portal](https://portal.azure.com/) which is necessary to run live test.
+Use the `AzureRecordedTestCase.get_credential()` method in tests to fetch a client credential (see example below). See our [main test documentation](https://github.com/Azure/azure-sdk-for-python/blob/main/doc/dev/tests.md#configure-test-variables) for more details.
 
 # Writing New Tests
 
 In the `tests` directory create a file with the naming pattern `test_<what_you_are_testing>.py`. The base of each testing file will be roughly the same:
 
 1. Create Live Resources in [Azure portal](https://portal.azure.com/)
+
+2. Log into a development tool with your Azure account (e.g. log into Azure PowerShell with `Connect-AzAccount`)
 
 3. Write your test with the following structure
 
@@ -84,6 +86,7 @@ class TestSchemaRegistryCase(TestSchemaRegistry):
 
 ```
 AZURE_TEST_RUN_LIVE=true
+AZURE_TEST_USE_PWSH_AUTH=true
 SCHEMAREGISTRY_SUBSCRIPTION_ID=0000000000000000000000000000
 SCHEMAREGISTRY_TENANT_ID=000000000000000000000000000
 SCHEMAREGISTRY_CLIENT_ID=0000000000000000000000000000
@@ -99,8 +102,6 @@ SCHEMAREGISTRY_GROUP=realgroup
 
 6. Run and record the test
 
-   When you run test for first time, you need to prepare environment of [test proxy](https://github.com/Azure/azure-sdk-for-python/wiki/Prepare-test-proxy-for-Python-SDK-test)
-
    From your terminal run the `pytest` command to run all the tests that you have written so far.
 
    ```
@@ -111,7 +112,7 @@ SCHEMAREGISTRY_GROUP=realgroup
 
 7. Hide sensitive info in recordings for security
 
-   Please follow [register-sanitizers](https://github.com/Azure/azure-sdk-for-python/blob/main/doc/dev/test_proxy_migration_guide.md#register-sanitizers) to avoid exposing secrets, and you can also refer to [other services](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/loadtestservice/azure-developer-loadtesting/tests/conftest.py).
+   Please follow the [Sanitize secrets](https://github.com/Azure/azure-sdk-for-python/blob/main/doc/dev/tests.md#sanitize-secrets) documentation to avoid exposing secrets; you can also refer to [other services](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/loadtestservice/azure-developer-loadtesting/tests/conftest.py).
 
 8. Migrate recording files out of SDK repo
 

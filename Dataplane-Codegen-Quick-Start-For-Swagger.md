@@ -107,7 +107,7 @@ We are working on to automatically generate everything right now, but currently 
    Now you can run this command using tox to generate your SDK:
 
 ```
-tox run -e generate
+tox run -e generate -c ../../../eng/tox/tox.ini --root .
 ```
 
 

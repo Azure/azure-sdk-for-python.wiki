@@ -92,6 +92,7 @@ This part will show how to build private package(e.g. `azure-mgmt-devcenter`) lo
 1. Install dependencies
 ```
 PS D:\dev\azure-sdk-for-python> pip install wheel
+PS D:\dev\azure-sdk-for-python> pip install setuptools==70.0.0
 ```
 
 2. pull the target branch

@@ -104,12 +104,10 @@ D:\dev\azure-sdk-for-python> tsp-client init -c YOUR_REMOTE_TSPCONFIG_URL
 To update your TypeSpec generated SDK, go to your SDK folder where your tsp-location.yaml is located, call:
 
 ```shell
-D:\dev\azure-sdk-for-python\sdk\contoso\azure-contoso-widget> tox run -e generate -c ..\..\..\eng\tox\tox.ini --root .
+D:\dev\azure-sdk-for-python\sdk\contoso\azure-contoso-widget> tsp-client update
 ```
 
-Note: To know more about tox, read our [contributing guidelines](https://github.com/Azure/azure-sdk-for-python/blob/main/CONTRIBUTING.md#example-usage-of-the-common-azure-sdk-for-python-toxini)
-
-The `tox run -e generate` call will look for a `tsp-location.yaml` file in your local directory. `tsp-location.yaml` contains the configuration information that will be used to sync your TypeSpec project and generate your SDK. Please make sure that the commit is targeting the correct TypeSpec project updates you wish to generate your SDK from.
+tsp-client will look for a `tsp-location.yaml` file in your local directory. `tsp-location.yaml` contains the configuration information that will be used to sync your TypeSpec project and generate your SDK. Please make sure that the commit is targeting the correct TypeSpec project updates you wish to generate your SDK from.
 
 # What to do after generating the SDK code
 

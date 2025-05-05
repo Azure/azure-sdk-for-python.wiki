@@ -26,9 +26,9 @@ For more questions and general overview of the process, please refer to https://
 
 - Make sure your typespec definition is merged into `main` branch of [public rest repo](https://github.com/Azure/azure-rest-api-specs) (we call it `rest repo`) or you already make a PR in `rest repo` so that you could get the github link of your typespec definition which contains commit id (e.g. https://github.com/Azure/azure-rest-api-specs/blob/46ca83821edd120552403d4d11cf1dd22360c0b5/specification/contosowidgetmanager/Contoso.WidgetManager/tspconfig.yaml)
 
-## Project service name and package name
+## Project service name and namespace
 
-Two key pieces of information for your project are the `service_name` and `package_name`.
+Two key pieces of information for your project are the `service_name` and `namespace`.
 
 The `service_name` is the short name for the Azure service. The `service_name` should match across all the SDK language repos
 and should be name of the directory in the specification folder of the azure-rest-api-specs repo that contains the REST API definition file.
@@ -36,12 +36,12 @@ An example is Service Bus, whose API definitions are in the `specification/servi
 and uses the `service_name` "servicebus".
 Not every service follows this convention, but it should be the standard unless there are strong reasons to deviate.
 
-In Python, a project's `package name` is the name used to publish the package in [PyPI](https://pypi.org/).
-For data plane libraries (management plane uses a different convention), the `package_name` could be just `azure-{service_name}`.
+In Python, a project's `package name` is the name used to publish the package in [PyPI](https://pypi.org/). By default, the package name is derived from the `namespace`, just swapping the `.`s for `-`s. You can override the default `package-name` by passing in a different value in your `tspconfig.yaml`.
+For data plane libraries (management plane uses a different convention), the package name could be just `azure-{service_name}`.
 An example is "azure-servicebus".
 
-Some services may need several different packages. For these cases a third component, the `module_name`, is added to the `package_name`,
-as `azure-{service_name}-{module_name}`.
+Some services may need several different packages. For these cases a third component, the `module_name`, is added to the `namespace`,
+as `azure.{service_name}.{module_name}`. This change affects the default package name as well, which is needed in these cases.
 The `module_name` usually comes from the name of the REST API file itself or one of the directories toward the end of the file path.
 An example is the Synapse service, with packages `azure-synapse`, `azure-synapse-accesscontrol`, `azure-synapse-artifacts`, etc.
 
@@ -79,12 +79,12 @@ emit: [
 
 options:
   "@azure-tools/typespec-python":
-    package-dir: "YOUR_PACKAGE_NAME"
-    package-name: "{package-dir}"
+    package-dir: "YOUR-PACKAGE-DIR"
+    namespace: "YOUR.NAMESPACE.NAME"
     flavor: "azure"
 ```
 
-`YOUR_PACKAGE_NAME` is your package name; `YOUR_SERVICE_DIRECTORY` is SDK directory name. For example, assume that package name is "azure-ai-anomalydetector" and you want to put it in folder "azure-sdk-for-python/sdk/anomalydetector", then "YOUR_PACKAGE_NAME" is "azure-ai-anomalydetector" and "YOUR_SERVICE_DIRECTORY" is "sdk/anomalydetector"
+`YOUR_NAMESPACE_NAME` is your namespace name; `YOUR_PACKAGE_DIR` is your package directory; `YOUR_SERVICE_DIRECTORY` is SDK directory name. For example, assume that namespace is "azure.ai.anomalydetector" and you want to put it in folder "azure-sdk-for-python/sdk/anomalydetector", then "YOUR_NAMESPACE_NAME" is "azure.ai.anomalydetector", "YOUR_PACKAGE_DIR" is "azure-ai-anomalydetector" and "YOUR_SERVICE_DIRECTORY" is "sdk/anomalydetector"
 
 ### 2. **Run cmd to generate the SDK**
 

@@ -28,7 +28,7 @@ parameters:
 options:  
   "@azure-tools/typespec-python":  
     package-dir: "azure-mgmt-PACKAGE_NAME"  
-    package-name: "{package-dir}"  
+    namespace "azure.mgmt.PACKAGE_NAME"  
     generate-test: true  
     generate-sample: true  
     flavor: "azure"  

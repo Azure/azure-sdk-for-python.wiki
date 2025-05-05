@@ -27,13 +27,13 @@ parameters:
     default: "sdk/SERVICE_DIRECTORY_NAME"  
 options:  
   "@azure-tools/typespec-python":  
-    package-dir: "azure-mgmt-PACKAGE_NAME"  
-    namespace "azure.mgmt.PACKAGE_NAME"  
+    package-dir: "azure-mgmt-NAMESPACE"  
+    namespace "azure.mgmt.NAMESPACE"  
     generate-test: true  
     generate-sample: true  
     flavor: "azure"  
 ```  
-Note: Please replace `SERVICE_DIRECTORY_NAME`/`PACKAGE_NAME` with the actual values as needed.  
+Note: Please replace `SERVICE_DIRECTORY_NAME`/`NAMESPACE` with the actual values as needed.  
    
 ## Installing Necessary Dependencies  
 1. Install `typespec-client-generator-cli` globally:  
@@ -82,12 +82,13 @@ PS C:\dev\azure-sdk-for-python> .\.venv\Scripts\Activate.ps1 (Windows)
 
 Before update the generated SDK code, it is better to know some key concepts about Python SDK. If you already know, please skip this part.
 
-## Project service name and package name
-Two key pieces of information for your project are the service_name and package_name.
+## Project service name and namespace
+Two key pieces of information for your project are the service_name and namespace.
 
 The `service_name` is the short name for the Azure service. The `service_name` should match across all the SDK language repos and should be name of the directory in the specification folder of the Rest repo that contains the REST API definition file. An example is Service Bus, whose API definitions are in the `specification/servicebus` folder of the Rest repo, and uses the service_name "servicebus". Not every service follows this convention, but it should be the standard unless there are strong reasons to deviate.
 
-In Python, a project's package name is the name used to publish the package in [PyPI](https://pypi.org/). For management plane libraries, the package_name could be just azure-mgmt-{service_name}. An example is "azure-mgmt-servicebus".
+In Python, a project's `package name` is the name used to publish the package in [PyPI](https://pypi.org/). By default, the package name is derived from the `namespace`, just swapping the `.`s for `-`s. You can override the default `package-name` by passing in a different value in your `tspconfig.yaml`.
+For management plane libraries, the package_name could be just azure-mgmt-{service_name}. An example is "azure-mgmt-servicebus".
 
 ## Project folder structure
 Before we start, we probably should get to know the project folder for SDK repo.

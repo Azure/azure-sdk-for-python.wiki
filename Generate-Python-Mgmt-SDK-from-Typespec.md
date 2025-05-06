@@ -60,7 +60,6 @@ PS C:\dev\azure-sdk-for-python> .\.venv\Scripts\Activate.ps1 (Windows)
 
 ```json
    {
-     "dryRun": false,
      "specFolder": "LOCAL_AZURE-REST-API-SPECS_REPO_ROOT", // e.g. "C:/dev/azure-rest-api-specs"
      "headSha": "SHA_OF_AZURE-REST-API-SPECS_REPO", // use ' git rev-parse HEAD ' on the local rest repo root 
      "repoHttpsUrl": "https://github.com/Azure/azure-rest-api-specs",

@@ -4,14 +4,14 @@ Getting Started - Generating Management SDK with MPG and Typespec
 # Prerequisites  
    
 ## Setting Up Your Basic Environment  
-- Python 3.8 or newer is required  
+- Python 3.9 or newer is required  
   - [Download for Windows](https://www.python.org/downloads/windows/)  
   - For Linux:  
     - Install Python 3 with `sudo apt install python3`  
     - Install Python 3 Pip with `sudo apt install python3-pip`  
     - If needed, install Python 3.{?}-venv with `sudo apt install python3.{?}-venv`  
    
-- [Node.js 18.3 LTS](https://nodejs.org/en/download/) or newer is required  
+- [Node.js 20.x LTS](https://nodejs.org/en/download/) or newer is required  
    
 ## Preparing Your Repo  
    

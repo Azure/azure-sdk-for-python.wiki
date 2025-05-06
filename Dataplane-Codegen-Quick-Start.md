@@ -9,14 +9,14 @@ For more questions and general overview of the process, please refer to https://
 
 # Prerequisites
 
-- Python 3.8 or later is required
+- Python 3.9 or later is required
   - [download for windows](https://www.python.org/downloads/windows/)
   - linux
     - sudo apt install python3
     - sudo apt install python3-pip
     - sudo apt install python3.{?}-venv explicitly if needed
 
-- [Node.js 18.3 LTS](https://nodejs.org/en/download/) or later is required
+- [Node.js 20.x LTS](https://nodejs.org/en/download/) or later is required
 
 ## Setup your repo
 
@@ -71,7 +71,7 @@ In `rest repo`, there shall be `tspconfig.yaml` where `main.tsp` of your service
 ```yaml
 parameters:
   "service-dir":
-    default: "YOUR_SERVICE_DIRECTORY"
+    default: "YOUR-SERVICE-DIRECTORY"
 
 emit: [
   "@azure-tools/typespec-autorest", // this value does not affect python code generation
@@ -84,7 +84,7 @@ options:
     flavor: "azure"
 ```
 
-`YOUR_NAMESPACE_NAME` is your namespace name; `YOUR_PACKAGE_DIR` is your package directory; `YOUR_SERVICE_DIRECTORY` is SDK directory name. For example, assume that namespace is "azure.ai.anomalydetector" and you want to put it in folder "azure-sdk-for-python/sdk/anomalydetector", then "YOUR_NAMESPACE_NAME" is "azure.ai.anomalydetector", "YOUR_PACKAGE_DIR" is "azure-ai-anomalydetector" and "YOUR_SERVICE_DIRECTORY" is "sdk/anomalydetector"
+`YOUR.NAMESPACE.NAME` is your namespace name; `YOUR-PACKAGE-DIR` is your package directory; `YOUR-SERVICE-DIRECTORY` is SDK directory name. For example, assume that namespace is "azure.ai.anomalydetector" and you want to put it in folder "azure-sdk-for-python/sdk/anomalydetector", then "YOUR.NAMESPACE.NAME" is "azure.ai.anomalydetector", "YOUR_PACKAGE_DIR" is "azure-ai-anomalydetector" and "YOUR-SERVICE-DIRECTORY" is "sdk/anomalydetector"
 
 ### 2. **Run cmd to generate the SDK**
 

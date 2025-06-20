@@ -99,7 +99,7 @@ For initial set up, from the root of the SDK repo, call:
 D:\dev\azure-sdk-for-python> tsp-client init -c YOUR_REMOTE_TSPCONFIG_URL
 ```
 
-> An example of YOUR_REMOTE_TSPCONFIG_URL is https://github.com/Azure/azure-rest-api-specs/blob/46ca83821edd120552403d4d11cf1dd22360c0b5/specification/contosowidgetmanager/Contoso.WidgetManager/tspconfig.yaml
+> An example of YOUR_REMOTE_TSPCONFIG_URL is https://github.com/Azure/azure-rest-api-specs/blob/6bbc511b0a42f9ca9992ef16146a12f5cc2a171a/specification/contosowidgetmanager/Contoso.WidgetManager/tspconfig.yaml
 
 To update your TypeSpec generated SDK, go to your SDK folder where your tsp-location.yaml is located, call:
 

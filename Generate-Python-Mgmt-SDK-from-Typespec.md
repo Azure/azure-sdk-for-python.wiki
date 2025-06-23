@@ -71,8 +71,7 @@ PS C:\dev\azure-sdk-for-python> .\.venv\Scripts\Activate.ps1 (Windows)
 
 2. Run command to generate SDK
 ```
-(.venv) PS C:\dev\azure-sdk-for-python> python -m packaging_tools.sdk_generator ..\generatedInput.json ..\temp.json
-(.venv) PS C:\dev\azure-sdk-for-python> python -m packaging_tools.sdk_package ..\temp.json ..\generatedOutput.json
+(.venv) PS C:\dev\azure-sdk-for-python> python -m packaging_tools.sdk_generator ..\generatedInput.json ..\generatedOutput.json
 ```
 
 3. View information about the generated SDK in `generateOutput.json`

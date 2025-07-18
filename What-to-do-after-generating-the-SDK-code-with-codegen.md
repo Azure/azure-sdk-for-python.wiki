@@ -117,3 +117,7 @@ Please add below comment in your pr to include dpg-devs could review your pr tim
 ```
 cc @Azure/dpg-devs for awareness
 ```
+### APIView
+
+An APIView should automatically be generated from your PR. If you don't see a comment with a link to an auto-generated APIView within 10 mins, please create a post in the [APIView channel](https://teams.microsoft.com/l/channel/19%3A3adeba4aa1164f1c889e148b1b3e3ddd%40thread.skype/APIView?groupId=3e17dcb0-4257-4a30-b843-77f47f1d4121&tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47).
+###

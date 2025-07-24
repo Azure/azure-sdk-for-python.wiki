@@ -82,6 +82,19 @@ class TestSchemaRegistryCase(TestSchemaRegistry):
 ```
 **nit: test class name begins with `Test` and test case name begins with `test_`**
 
+4. Create a `conftest.py` file within your package's test directory (`sdk/{service}/{package}/tests`), and inside it add a session-level fixture that accepts the `test_proxy` fixture as a parameter (and has `autouse` set to True):
+
+```python
+import pytest
+
+# autouse=True will trigger this fixture on each pytest run, even if it's not explicitly used by a test method
+# test_proxy auto-starts the test proxy
+# patch_sleep and patch_async_sleep streamline tests by disabling wait times during LRO polling
+@pytest.fixture(scope="session", autouse=True)
+def start_proxy(test_proxy, patch_sleep, patch_async_sleep):
+    return
+```
+
 5. Set the environment variables with real value in `.env` file which shall be put in same folder with `azure-sdk-for-python` repo. The format is like:
 
 ```

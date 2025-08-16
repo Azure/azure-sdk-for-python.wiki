@@ -1,8 +1,3 @@
-### Note
-
-These testing instructions are outdated. Please see https://github.com/Azure/azure-sdk-for-python/blob/main/doc/dev/tests.md
-for the latest testing documentation.
-
 # Overview
 
 The doc will show how to add testcase for Dataplane Codegen SDK quickly.

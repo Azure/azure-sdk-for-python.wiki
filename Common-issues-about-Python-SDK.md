@@ -159,3 +159,9 @@ foo = Foo(prop="hello")
 subfoo = SubFoo(name="world")
 ```
 
+# Download private package from PR of `/Azure/azure-rest-api-specs` repo
+
+If you want to get a private package from PR of `/Azure/azure-rest-api-specs` repo, you could download it directly from CI by following steps:
+
+
+

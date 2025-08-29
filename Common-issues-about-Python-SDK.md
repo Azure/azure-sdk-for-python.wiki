@@ -91,8 +91,7 @@ This part will show how to build private package(e.g. `azure-mgmt-devcenter`) lo
 
 1. Install dependencies
 ```
-PS D:\dev\azure-sdk-for-python> pip install wheel
-PS D:\dev\azure-sdk-for-python> pip install setuptools==70.0.0
+PS D:\dev\azure-sdk-for-python> pip install wheel setuptools build
 ```
 
 2. pull the target branch
@@ -104,21 +103,15 @@ PS D:\dev\azure-sdk-for-python> git fetch azure-sdk t2-devcenter-2024-04-03-1441
 PS D:\dev\azure-sdk-for-python> git checkout t2-devcenter-2024-04-03-14415
 ```
 
-3. Step into target package folder where `setup.py` is
+3. Step into target package folder where `setup.py` or `pyproject.toml` is then run:
 
-Run and get `.whl` 
 ```
-PS D:\dev\azure-sdk-for-python\sdk\devcenter\azure-mgmt-devcenter> python setup.py bdist_wheel
+PS D:\dev\azure-sdk-for-python\sdk\devcenter\azure-mgmt-devcenter> python -m build
 ```
 
-Run and get `.zip`
-```
-PS D:\dev\azure-sdk-for-python\sdk\devcenter\azure-mgmt-devcenter> python setup.py sdist --format=zip
-```
 Then you can get the private package at `dist` folder:
-![image](https://github.com/Azure/azure-sdk-for-python/assets/70930885/260a3422-9b74-49c2-b52d-fc3b9b970e64)
 
-
+<img width="566" height="202" alt="image" src="https://github.com/user-attachments/assets/66dd017c-38a6-4c30-9019-54c159034376" />
 
 # Duplicated Models
 TypeSpec permits defining models with the same name in different namespaces:

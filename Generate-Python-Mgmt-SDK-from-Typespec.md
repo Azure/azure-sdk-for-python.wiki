@@ -27,7 +27,7 @@ parameters:
     default: "sdk/SERVICE_DIRECTORY_NAME"  
 options:  
   "@azure-tools/typespec-python":  
-    package-dir: "azure-mgmt-NAMESPACE"  
+    emitter-output-dir: "{output-dir}/{service-dir}/azure-mgmt-NAMESPACE"  
     namespace "azure.mgmt.NAMESPACE"  
     generate-test: true  
     generate-sample: true  

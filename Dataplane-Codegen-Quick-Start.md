@@ -79,7 +79,7 @@ emit: [
 
 options:
   "@azure-tools/typespec-python":
-    package-dir: "YOUR-PACKAGE-DIR"
+    emitter-output-dir: "{output-dir}/{service-dir}/YOUR-PACKAGE-DIR"
     namespace: "YOUR.NAMESPACE.NAME"
     flavor: "azure"
 ```

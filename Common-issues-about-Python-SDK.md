@@ -173,6 +173,72 @@ If you want to get a private package from PR of `/Azure/azure-rest-api-specs` re
 <img width="2001" height="624" alt="image" src="https://github.com/user-attachments/assets/6f7ab060-e14b-4d78-8359-d908c0183e07" />
 
 
-# Reanme property of anonymous model
+# Renaming Parameters Nested in Anonymous Models
 
-When using an anonymous model in a Typespec template, renaming its property via `@clientName` in `client.tsp` is difficult. To work around this, define an alias for the model—this makes renaming straightforward. (e.g. [here](https://azure.github.io/typespec-azure/playground/?options=%7B%22linterRuleSet%22%3A%7B%22extends%22%3A%5B%22%40azure-tools%2Ftypespec-azure-rulesets%2Fdata-plane%22%5D%7D%7D&c=aW1wb3J0ICJAdHlwZXNwZWMvaHR0cCI7CtIZcmVzdNUZdmVyc2lvbmluZ8wfYXp1cmUtdG9vbHMvyCstxhVjb3Jl3ytjLWNsaWVudC1nZW5lcmF0b3LINgp1c2luZyBIdHRwO8cMUmVzdMgMVukAjcgSQcReLkNvcmXSEi5UcmFpdHPPGcV6R8h5xzsKQHVzZUF1dGgoCiAgQXBpS2V5xA48xgtMb2NhdGlvbi5oZWFkZXIsICJhcGkta2V5Ij4gfCBPxCoyxS9bCiAgICB7xQYgIOQA7jrHH0Zsb3dUeXBlLmltcGxpY2l0LMclYXV0aG9yaXrFYVVybDogIuQBpXM6Ly9sb2dpbi5jb250b3NvLmNvbS9jb21tb24vb8Q1Mi92Mi4wL8hAZSLIUnNjb3BlczogW8lJd2lkZ2V0zUouZGVmYXVsdCJdxjd9CiAgXT4KKQpAc2VydmljZSgjeyB0aXRsZTogIkPGOSBXxUggTWFuYWdlciIgfccvZXLkATcie2VuZHBvaW50fcdy5QCT0D5BUElzxRnmAScvKiogClN1cOQCLmVkyCVT5gCFcyDIU3MgKHByb3RvY29sIGFuZCBob3N0bmFtZSwgZm9yIGV4YW1wbGU6CukA8mVzdHVzLmFwaS7yAP0pLgogKi%2FFfshfOiBzdHJpbmfkAJh95AEG5wL3ZWQo5wC%2FLuYAmucA%2FC7nAopzKQrkAIZzcGFjZSDVKjsKCuQA41RoySDvAUcg5wFxIMdzLuQAnGVudW3oAu5z5QEqxEXHESAyMDIyLTA4LTMxxCwgIGDJETBgLAp9CgpvcCBBZ2VudE9w5ALmaW9uPAogIFBhcmFtcyBleHRlbmRzIFJlZmxlY8QdLk1vZGVs5AD7UmVzcG9uc2UKPiBpc%2BwDSkZvdW5kxUpzLtNVzDwsCj47CgphbGlhcyBVcGRhdGXlAIvHfj3nAfdAcGF0aCBvcmlnaW5hbE5hbWUx6AGEOwp9OwoKaW50ZXJm5AFXTXlPcMU2QHBvc3TECHJvdXRlKCIv5AF7L3vNRX0iKQogIHXKeDHlAMrxAQ0g8gCc5gMJdm9pZAogIOQAxN9yxnIy0XIy2HLoBBjyAPwy6gD8xCF98ACLfQoKQEDmBTTELyjxALwuzE4xLCAibmV3xQsiKTsgLy8gT0sKCi8vIENhbid0IHdvcmsgc2luY2Ug5AST5AWRIGPFGnJlZmVyIHRvIHDEVmV0ZXIgZGVmaW5lZCBpbiBhxANvbnltb3VzIG3kAjQgdXNlZCBieSBUZW1wbGF0ZcRl7ACp5AG8LuwBHDo6yVvuALUy6gC1MuQAtQ%3D%3D&e=%40azure-tools%2Ftypespec-autorest&vs=%7B%7D)).
+**Scenario**
+
+The scenario involves renaming an input parameter in the generated Python SDK using `@@clientName` when the parameter is defined in an anonymous model used as the parameter type of an operation. TypeSpec currently does not allow direct references to such parameters because the anonymous model is not directly exposed.
+
+In the original attempt, the operation was defined as:
+
+```tsp
+interface Agents {
+  @post
+  @route("/agents/{agent_name}")
+  @tag("Agents")
+  updateAgent is AgentOperation<
+    {
+      @path
+      @clientName("name", "python")
+      agent_name: string;
+
+      ...UpdateAgentRequest;
+    },
+    AgentObject
+  >;
+}
+```
+
+and in `client.tsp`:
+
+```tsp
+@@clientName(Agents.updateAgent::parameters.agent_name, "name", "python");
+```
+
+When compiling, TypeSpec reports the following error:
+
+```text
+Model doesn't have member agent_name
+```
+
+This shows that the parameter defined in the anonymous model used as a template argument to `AgentOperation` is not directly addressable via `@@clientName`.
+
+**Resolution**
+
+To make the parameter accessible for renaming, the anonymous model is first factored out into a named alias. The pattern can be illustrated with the following simplified TypeSpec definitions:
+
+```tsp
+alias UpdateAgentParams = {
+	@path agent_name: string;
+};
+
+interface MyOp {
+  @post
+  @route("/agents/{agent_name}")
+  @tag("Agents")
+  updateAgent1 is AgentOperation<
+    {
+      UpdateAgentParams: UpdateAgentParams;
+
+      ...UpdateAgentRequest;
+    },
+    AgentObject
+  >;
+}
+```
+
+and in `client.tsp`:
+
+```tsp
+@@clientName(UpdateAgentParams.agent_name, "name")
+```

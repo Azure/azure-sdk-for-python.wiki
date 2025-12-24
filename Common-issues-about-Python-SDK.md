@@ -240,5 +240,5 @@ interface MyOp {
 and in `client.tsp`:
 
 ```tsp
-@@clientName(UpdateAgentParams.agent_name, "name")
+@@clientName(UpdateAgentParams.agent_name, "name", "python")
 ```
